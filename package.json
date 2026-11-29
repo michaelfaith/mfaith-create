@@ -76,7 +76,7 @@
     "zod-tsconfig": "^0.3.0"
   },
   "devDependencies": {
-    "@all-contributors/cli": "7.0.3",
+    "@all-contributors/cli": "7.1.0",
     "@arethetypeswrong/core": "0.18.5",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",

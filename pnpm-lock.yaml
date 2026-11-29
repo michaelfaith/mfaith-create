@@ -292,8 +292,8 @@ importers:
         version: 0.3.1(zod@4.6.7)
     devDependencies:
       '@all-contributors/cli':
-        specifier: 7.0.3
-        version: 7.0.3(@types/node@26.6.11)
+        specifier: 7.1.0
+        version: 7.1.0(@types/node@26.6.11)
       '@arethetypeswrong/core':
         specifier: 0.18.5
         version: 0.18.5
@@ -408,8 +408,8 @@ importers:
 
 packages:
 
-  '@all-contributors/cli@7.0.3':
-    resolution: {integrity: sha512-XqQ5g59n2oO3/z766pVzDxrMAtx/sO1iMENZcqzB9Mz2AMWh4n899JA+Douvl+UVEinVBWhBTuEIXGwK6Pb1SQ==}
+  '@all-contributors/cli@7.1.0':
+    resolution: {integrity: sha512-Thgs3+J8DzM7QtsxUekytv35hbPiRe3DBNikTMRzjjpkQbGI31GeasJ/9glpNxrwROHLcH/5WZmwyrRlQGpKaA==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -4123,7 +4123,7 @@ packages:
 
 snapshots:
 
-  '@all-contributors/cli@7.0.3(@types/node@26.6.11)':
+  '@all-contributors/cli@7.1.0(@types/node@26.6.11)':
     dependencies:
       eta: 4.6.0
       inquirer: 14.3.1(@types/node@26.6.11)
