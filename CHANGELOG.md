@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.10](https://github.com/michaelfaith/mfaith-create/compare/v0.11.9...v0.11.10) (2026-11-29)
+
+
+### 🩹 Bug Fixes
+
+* **ContributingDocs:** add exception for draft pr descriptions to AI policy ([#641](https://github.com/michaelfaith/mfaith-create/issues/641)) ([3e3acef](https://github.com/michaelfaith/mfaith-create/commit/3e3acef4e697f70119f29b09d1b8add72da36312))
+* **PRPreviewRelease:** add job-level permissions ([#646](https://github.com/michaelfaith/mfaith-create/issues/646)) ([499e291](https://github.com/michaelfaith/mfaith-create/commit/499e291908cd158f4ae649a833dc4f769ca53578))
+
 ## [0.11.9](https://github.com/michaelfaith/mfaith-create/compare/v0.11.8...v0.11.9) (2026-11-27)
 
 
