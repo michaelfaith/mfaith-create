@@ -129,6 +129,9 @@ AI-generated summaries tend to be long-winded, dense, and often inaccurate.
 Simplicity is an art.
 The goal is not to sound impressive, but to communicate clearly.
 
+> [!NOTE]
+> It's ok for _Draft_ PR descriptions to be fully AI-generated, as long as it's rewritten to use our template and has a description in your own words by the time it's marked as ready for review.
+
 ### Never Let an Agent Think for You
 
 Go ahead and use AI to explore the codebase, or to write the function or test you need.
