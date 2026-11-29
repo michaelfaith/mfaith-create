@@ -121,7 +121,7 @@ When maintainers read a comment, an issue, or a pull request from you, they want
 Grammar and spelling do not matter.
 What matters is real connection.
 
-- All comments, issues, and pull request descriptions should be written in your own voice
+- All comments, issues, and published pull request descriptions should be written in your own voice
 - We value clear, human communication over perfect grammar or spelling
 - Avoid copy-pasting AI-generated summaries that don't reflect your own understanding
 
