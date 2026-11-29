@@ -48,11 +48,15 @@ describe(prPreviewRelease, () => {
           branches:
             - main
 
+      permissions: {}
+
       jobs:
         publish:
           name: Publish Preview Package
           if: github.event.repository.fork != true
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           steps:
             - uses: $/.github/actions/setup
             - name: Publish
@@ -121,11 +125,15 @@ describe(prPreviewRelease, () => {
           branches:
             - main
 
+      permissions: {}
+
       jobs:
         publish:
           name: Publish Preview Package
           if: github.event.repository.fork != true
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           steps:
             - uses: $/.github/actions/setup
             - name: Build

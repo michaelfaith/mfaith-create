@@ -143,6 +143,7 @@ interface BaseWorkflow {
   concurrency?: WorkflowConcurrency;
   name: string;
   on?: WorkflowOn;
+  permissions?: WorkflowPermissions;
 }
 
 type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;

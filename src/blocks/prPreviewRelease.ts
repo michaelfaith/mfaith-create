@@ -51,10 +51,14 @@ export const prPreviewRelease: BlockWithProps<PrPreviewReleaseProps> = base.crea
                   branches: ['main'],
                 },
               },
+              permissions: {},
               job: {
                 id: 'publish',
                 name: 'Publish Preview Package',
                 if: 'github.event.repository.fork != true',
+                permissions: {
+                  contents: 'read',
+                },
                 steps: [
                   { uses: '$/.github/actions/setup' },
                   ...builders
