@@ -84,6 +84,7 @@ describe('integration', () => {
                 'mfaith',
                 'michaelfaith',
                 'mshick',
+                'octoguide',
                 'renovaterc',
                 'stefanzweifel',
                 'ts-prunerc',
