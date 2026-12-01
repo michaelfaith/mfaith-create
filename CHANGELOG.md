@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.11](https://github.com/michaelfaith/mfaith-create/compare/v0.11.10...v0.11.11) (2026-12-01)
+
+
+### 🚀 Features
+
+* **Vitest:** enable `vitest/require-top-level-describe` ([#653](https://github.com/michaelfaith/mfaith-create/issues/653)) ([a8b8c59](https://github.com/michaelfaith/mfaith-create/commit/a8b8c5921a79220ecc3e40ebb976d47247b4addf))
+
 ## [0.11.10](https://github.com/michaelfaith/mfaith-create/compare/v0.11.9...v0.11.10) (2026-11-29)
 
 
