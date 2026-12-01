@@ -8,6 +8,7 @@ import { getPackageDependencies } from '../data/packageData.ts';
 import { makeRelativePath } from '../utils/makeRelativePath.ts';
 import { srcToDist } from '../utils/srcToDist.ts';
 import type { BlockWithProps } from './Block.ts';
+import { cspell } from './cspell.ts';
 import { developmentDocs } from './developmentDocs.ts';
 import { eslint } from './eslint.ts';
 import { type ExportEntry, type Exports, exports as exportsBlock } from './exports.ts';
@@ -158,6 +159,7 @@ export const tsdown: BlockWithProps<TsdownProps> = base.createBlock({
 
     return {
       extensions: [
+        ...(attw ? [cspell({ words: ['attw'] })] : []),
         developmentDocs({
           sections: {
             Building: {

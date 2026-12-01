@@ -189,6 +189,14 @@ describe(tsdown, () => {
       {
         "extensions": [
           {
+            "block": "[Block CSpell]",
+            "props": {
+              "words": [
+                "attw",
+              ],
+            },
+          },
+          {
             "block": "[Block Development Docs]",
             "props": {
               "sections": {
