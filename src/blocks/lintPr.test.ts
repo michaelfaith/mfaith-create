@@ -1,42 +1,50 @@
 import { testBlock } from 'bingo-stratum-testers';
 import { describe, expect, test } from 'vitest';
 
-import { octoguide } from './octoguide.ts';
+import { lintPr } from './lintPr.ts';
 import { optionsBase } from './options.fakes.ts';
 
-describe(octoguide, () => {
+describe(lintPr, () => {
   test('production', () => {
-    const creation = testBlock(octoguide, {
+    const creation = testBlock(lintPr, {
       options: optionsBase,
     });
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block CSpell]",
+            "props": {
+              "words": [
+                "amannn",
+              ],
+            },
+          },
+        ],
         "files": {
           ".github": {
             "workflows": {
-              "octoguide.yml": "name: OctoGuide
+              "lint-pr.yml": "name: Lint PR
 
       on:
-        pull_request_target:
+        pull_request:
           types:
             - edited
             - opened
+            - reopened
 
       jobs:
-        octoguide:
+        validate_pr_title:
+          name: Validate PR Title
           if: \${{ !endsWith(github.actor, '[bot]') && !contains(github.event.pull_request.labels.*.name, 'autorelease') }}
-          runs-on: ubuntu-latest
+          runs-on: ubuntu-slim
           permissions:
-            pull-requests: write
+            pull-requests: read
           steps:
-            - uses: octoguide/bot@0.32.0
-              with:
-                github-token: \${{ secrets.GITHUB_TOKEN }}
-                rules: |-
-                  {
-                    "pr-title-conventional": true
-                  }
+            - uses: amannn/action-semantic-pull-request@v6.1.4
+              env:
+                GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
       ",
             },
           },
@@ -46,7 +54,7 @@ describe(octoguide, () => {
   });
 
   test('transition mode without files', () => {
-    const creation = testBlock(octoguide, {
+    const creation = testBlock(lintPr, {
       mode: 'transition',
       options: optionsBase,
     });
@@ -55,12 +63,21 @@ describe(octoguide, () => {
       {
         "extensions": [
           {
+            "block": "[Block CSpell]",
+            "props": {
+              "words": [
+                "amannn",
+              ],
+            },
+          },
+          {
             "block": "[Block Remove Files]",
             "props": {
               "files": [
                 ".github/workflows/accessibility-alt-text-bot.{yaml,yml}",
                 ".github/workflows/compliance.{yaml,yml}",
                 ".github/workflows/octoguide.yml",
+                ".github/workflows/octoguide.yaml",
               ],
             },
           },
@@ -68,28 +85,26 @@ describe(octoguide, () => {
         "files": {
           ".github": {
             "workflows": {
-              "octoguide.yml": "name: OctoGuide
+              "lint-pr.yml": "name: Lint PR
 
       on:
-        pull_request_target:
+        pull_request:
           types:
             - edited
             - opened
+            - reopened
 
       jobs:
-        octoguide:
+        validate_pr_title:
+          name: Validate PR Title
           if: \${{ !endsWith(github.actor, '[bot]') && !contains(github.event.pull_request.labels.*.name, 'autorelease') }}
-          runs-on: ubuntu-latest
+          runs-on: ubuntu-slim
           permissions:
-            pull-requests: write
+            pull-requests: read
           steps:
-            - uses: octoguide/bot@0.32.0
-              with:
-                github-token: \${{ secrets.GITHUB_TOKEN }}
-                rules: |-
-                  {
-                    "pr-title-conventional": true
-                  }
+            - uses: amannn/action-semantic-pull-request@v6.1.4
+              env:
+                GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
       ",
             },
           },

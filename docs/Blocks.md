@@ -36,10 +36,10 @@ This table summarizes each block and which base levels they're included in:
 | GitHub PR Template                 | `--add-github-pr-template`, `--exclude-github-pr-template`                                 | ✔️      | ✅     | 💯         |
 | Gitignore                          | `--add-gitignore`, `--exclude-gitignore`                                                   | ✔️      | ✅     | 💯         |
 | Knip                               | `--add-knip`, `--exclude-knip`                                                             |         |        | 💯         |
+| Lint PR                            | `--add-lint-pr`, `--exclude-lint-pr`                                                       |         | ✅     | 💯         |
 | MIT License                        | `--add-mit-license`, `--exclude-mit-license`                                               | ✔️      | ✅     | 💯         |
 | ncc                                | `--add-ncc`, `--exclude-ncc`                                                               |         |        |            |
 | nvmrc                              | `--add-nvmrc`, `--exclude-nvmrc`                                                           |         |        | 💯         |
-| OctoGuide                          | `--add-octoguide`, `--exclude-octoguide`                                                   |         | ✅     | 💯         |
 | Oxfmt                              | `--add-oxfmt`, `--exclude-oxfmt`                                                           | ✔️      | ✅     | 💯         |
 | Package JSON                       | `--add-package-json`, `--exclude-package-json`                                             | ✔️      | ✅     | 💯         |
 | pnpm Dedupe                        | `--add-pnpm-dedupe`, `--exclude-pnpm-dedupe`                                               |         | ✅     | 💯         |
@@ -187,7 +187,7 @@ This is recommended for most users of `@mfaith/create` to start with.
 
 - [Contributors](#contributors)
 - [Knip](#knip)
-- [OctoGuide](#octoguide)
+- [Lint PR](#lint-pr)
 - [Releases](#releases)
 - [Renovate](#renovate)
 - [Testing](#testing)
@@ -207,10 +207,9 @@ Running Knip:
 pnpm knip
 ```
 
-### OctoGuide
+### Lint PR
 
-[**OctoGuide**](https://octo.guide): checks that contributor activity on your GitHub repository aligns with common expectations of smoothly-running projects.
-It will automatically post friendly comments when contributors take actions you don’t want them to.
+**Lint PR**: checks each PR title to ensure that it conforms with semantic versioning standards (used by Release Please for changelog automation).
 
 ### Releases
 
@@ -263,7 +262,7 @@ Using the _"everything"_ level will gain you comprehensive, strict coverage of a
   - ["Common" Base Level](#common-base-level)
     - [Contributors](#contributors)
     - [Knip](#knip)
-    - [OctoGuide](#octoguide)
+    - [Lint PR](#lint-pr)
     - [Releases](#releases)
     - [Renovate](#renovate)
     - [Testing](#testing)
@@ -278,7 +277,6 @@ Using the _"everything"_ level will gain you comprehensive, strict coverage of a
     - [Lint Strict](#lint-strict)
     - [Lint Stylistic](#lint-stylistic)
     - [Lint YML](#lint-yml)
-    - [OctoGuide Strict](#octoguide-strict)
 
 ### Dedupe Check
 
@@ -324,7 +322,3 @@ Enables [typescript-eslint's stylistic configs](https://typescript-eslint.io/lin
 ### Lint YML
 
 [`eslint-plugin-yml`](https://ota-meshi.github.io/eslint-plugin-yml): Adds linting for `yml` and `yaml` files, such as sorting keys.
-
-### OctoGuide Strict
-
-[**OctoGuide's Strict Config**](https://octo.guide/configs#rules-table): additionally enforces enforcing semantic pull request conventions.

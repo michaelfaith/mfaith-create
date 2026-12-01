@@ -1,39 +1,43 @@
 import { base } from '../base.ts';
 import type { BlockWithoutProps } from './Block.ts';
+import { cspell } from './cspell.ts';
 import { removeFiles } from './removeFiles.ts';
 import { createSingleJobWorkflow } from './workflows/createSingleJobWorkflow.ts';
 import { resolveUses } from './workflows/resolveUses.ts';
 
-export const octoguide: BlockWithoutProps = base.createBlock({
+export const lintPr: BlockWithoutProps = base.createBlock({
   about: {
-    name: 'OctoGuide',
+    name: 'Lint PR',
   },
   produce({ options }) {
     return {
+      extensions: [cspell({ words: ['amannn'] })],
       files: {
         '.github': {
           workflows: {
-            'octoguide.yml': createSingleJobWorkflow({
-              name: 'OctoGuide',
+            'lint-pr.yml': createSingleJobWorkflow({
+              name: 'Lint PR',
               on: {
-                pull_request_target: {
-                  types: ['edited', 'opened'],
+                pull_request: {
+                  types: ['edited', 'opened', 'reopened'],
                 },
               },
               job: {
+                name: 'Validate PR Title',
                 if: "${{ !endsWith(github.actor, '[bot]') && !contains(github.event.pull_request.labels.*.name, 'autorelease') }}",
                 permissions: {
-                  'pull-requests': 'write',
+                  'pull-requests': 'read',
                 },
+                'runs-on': 'ubuntu-slim',
                 steps: [
                   {
-                    uses: resolveUses('octoguide/bot', '0.32.0', options.workflowsVersions),
-                    with: {
-                      'github-token': '${{ secrets.GITHUB_TOKEN }}',
-                      // https://github.com/octoguide/bot/issues/624
-                      rules: `{
-  "pr-title-conventional": true
-}`,
+                    uses: resolveUses(
+                      'amannn/action-semantic-pull-request',
+                      'v6.1.4',
+                      options.workflowsVersions,
+                    ),
+                    env: {
+                      GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}',
                     },
                   },
                 ],
@@ -52,6 +56,7 @@ export const octoguide: BlockWithoutProps = base.createBlock({
             '.github/workflows/accessibility-alt-text-bot.{yaml,yml}',
             '.github/workflows/compliance.{yaml,yml}',
             '.github/workflows/octoguide.yml',
+            '.github/workflows/octoguide.yaml',
           ],
         }),
       ],
