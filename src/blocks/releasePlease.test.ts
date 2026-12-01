@@ -16,6 +16,7 @@ describe(releasePlease, () => {
             "block": "[Block CSpell]",
             "props": {
               "words": [
+                "apexskier",
                 "RELEASEBOT",
                 "npmx",
               ],
@@ -216,6 +217,7 @@ describe(releasePlease, () => {
             "block": "[Block CSpell]",
             "props": {
               "words": [
+                "apexskier",
                 "RELEASEBOT",
                 "npmx",
               ],
@@ -438,6 +440,7 @@ describe(releasePlease, () => {
             "block": "[Block CSpell]",
             "props": {
               "words": [
+                "apexskier",
                 "RELEASEBOT",
                 "npmx",
               ],

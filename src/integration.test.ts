@@ -75,7 +75,6 @@ describe('integration', () => {
               words: [
                 'Anson',
                 'TSESTree',
-                'apexskier',
                 'attw',
                 'autorelease',
                 'dbaeumer',

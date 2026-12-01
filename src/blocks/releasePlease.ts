@@ -56,7 +56,7 @@ export const releasePlease: BlockWithProps<ReleasePleaseProps> = base.createBloc
 
     return {
       extensions: [
-        cspell({ words: ['RELEASEBOT', 'npmx'] }),
+        cspell({ words: ['apexskier', 'RELEASEBOT', 'npmx'] }),
         oxfmt({ ignorePatterns: ['/CHANGELOG.md'] }),
         prettier({ ignores: ['/CHANGELOG.md'] }),
         ...(isScopedPackage(options.packageName) ? [publishConfig({ access: 'public' })] : []),
