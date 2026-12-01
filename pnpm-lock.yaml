@@ -379,8 +379,8 @@ importers:
         specifier: 0.80.0
         version: 0.80.0
       pkg-pr-new:
-        specifier: 0.0.94
-        version: 0.0.94
+        specifier: 0.0.95
+        version: 0.0.95
       prettier:
         specifier: 3.10.1
         version: 3.10.1
@@ -3325,8 +3325,8 @@ packages:
     resolution: {integrity: sha512-MnUuEycAemtSaeFSjXKW/aroV7akBbY+Sv+RkyqFjgAe73F+MR0TBWKBRDkmfWq/HiFmdavfZ1G7h4SPZXaCSg==}
     engines: {node: '>=0.10.0'}
 
-  pkg-pr-new@0.0.94:
-    resolution: {integrity: sha512-+s3ZZl1Vt3wHfsIRH+chHG6/3wsu1N+Z5jitNYAPc0GGCYR8xmju34UShzTAMosi4WAYFCXvp80LZZc/fXSdpQ==}
+  pkg-pr-new@0.0.95:
+    resolution: {integrity: sha512-rpuo5k4FIEHW7A84KBGE4iNTbBxX1+ehtKSKOeRXWuxdIEQCOhSg1X8Wop0Hpn+/YYH1AoKTkHg7RZqsdsZ2zQ==}
     hasBin: true
 
   postcss@8.5.34:
@@ -7001,7 +7001,7 @@ snapshots:
 
   pinkie@2.0.4: {}
 
-  pkg-pr-new@0.0.94: {}
+  pkg-pr-new@0.0.95: {}
 
   postcss@8.5.34:
     dependencies:
