@@ -150,6 +150,7 @@ We recommend using the official [Vitest VSCode extension](https://marketplace.vi
                     '@typescript-eslint/no-unsafe-assignment': 'off',
                     '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
                     'vitest/prefer-describe-function-title': 'error',
+                    'vitest/require-top-level-describe': 'error',
                   },
                 },
               ],
