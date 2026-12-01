@@ -6,7 +6,7 @@ import { codecov } from '../blocks/codecov.ts';
 import { eslintMarkdown } from '../blocks/eslintMarkdown.ts';
 import { eslintPackageJson } from '../blocks/eslintPackageJson.ts';
 import { funding } from '../blocks/funding.ts';
-import { octoguide } from '../blocks/octoguide.ts';
+import { lintPr } from '../blocks/lintPr.ts';
 import { pnpmDedupe } from '../blocks/pnpmDedupe.ts';
 import { prPreviewRelease } from '../blocks/prPreviewRelease.ts';
 import { releasePlease } from '../blocks/releasePlease.ts';
@@ -27,7 +27,7 @@ export const presetCommon: Preset<OptionsShape> = base.createPreset({
     eslintMarkdown,
     eslintPackageJson,
     funding,
-    octoguide,
+    lintPr,
     pnpmDedupe,
     prPreviewRelease,
     releasePlease,
