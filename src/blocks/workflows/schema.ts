@@ -63,13 +63,10 @@ export const stepSchema: z.ZodType<Step> = z.unknown().transform((value, context
     return z.NEVER;
   }
 
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return parsed.data;
-  }
-
+  const input = value as Record<string, unknown>;
   const validatedValues = new Map(Object.entries(parsed.data));
   return Object.fromEntries(
-    Object.keys(value)
+    Object.keys(input)
       .filter((key) => validatedValues.has(key))
       .map((key) => [key, validatedValues.get(key)]),
   ) as Step;
