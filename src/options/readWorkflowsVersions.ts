@@ -8,9 +8,8 @@ import { swallowErrorAsync } from '../utils/swallowErrorAsync.ts';
 export async function readWorkflowsVersions(take: TakeInput): Promise<WorkflowsVersions> {
   const workflowsVersions: WorkflowsVersions = {};
 
-  // TODO: This would be more straightforward if bingo-fs provided globbing...
-  // If you want to increase test coverage here, please do that first :)
-  // https://github.com/JoshuaKGoldberg/bingo/issues/308
+  // TODO: This would be more straightforward if there were an input that accepted glob patterns...
+  // https://github.com/bingo-js/bingo/issues/734
 
   async function collectCompositeUses() {
     const compositeNames = await take(inputFromDirectory, {

@@ -237,10 +237,10 @@ describe(githubActionsCi, () => {
             name: 'Validate',
             steps: [
               {
-                env: { VAR_ENV: 'true' },
-                if: 'always()',
                 run: 'pnpm validate',
+                if: 'always()',
                 with: { VAR_WITH: 'true' },
+                env: { VAR_ENV: 'true' },
               },
             ],
           },
@@ -366,11 +366,11 @@ describe(githubActionsCi, () => {
           steps:
             - uses: $/.github/actions/setup
             - run: pnpm validate
-              env:
-                VAR_ENV: 'true'
               if: always()
               with:
                 VAR_WITH: 'true'
+              env:
+                VAR_ENV: 'true'
       ",
               "pr-review-requested.yml": "name: PR Review Requested
 

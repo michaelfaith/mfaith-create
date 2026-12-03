@@ -7,10 +7,18 @@ const semverCoercions = new CachedFactory((version: string) => {
   return semver.coerce(version)?.toString() ?? '0.0.0';
 });
 
+/**
+ * Resolves a version for a GitHub Action based on the detected versions in workflowsVersions, falling back to the provided version if no detected version is found.
+ * @param action The name of the action
+ * @param version The fallback version if no versions were detected (or provided) in options for this action.
+ * @param workflowsVersions The set of action versions that were detected on initial read.
+ * @param preferHash Whether to prefer hashes for the version, if available. Composite actions should still have hashes, while workflows should not (actions.lock has them now).
+ */
 export function resolveUses(
   action: string,
   version: string,
   workflowsVersions?: WorkflowsVersions,
+  preferHash = false,
 ): string {
   if (!workflowsVersions || !(action in workflowsVersions)) {
     return `${action}@${version}`;
@@ -32,7 +40,7 @@ export function resolveUses(
 
   const atBiggestVersion = workflowVersions[biggestVersion];
 
-  return atBiggestVersion.hash
+  return atBiggestVersion.hash && preferHash
     ? `${action}@${atBiggestVersion.hash} # ${biggestVersion}`
     : `${action}@${biggestVersion}`;
 }

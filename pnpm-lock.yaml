@@ -189,14 +189,14 @@ importers:
         specifier: ^8.67.0
         version: 8.74.0(supports-color@7.2.0)(typescript@6.0.3)
       bingo:
-        specifier: ^0.17.1
-        version: 0.17.1(zod@4.6.7)
+        specifier: ^0.17.2
+        version: 0.17.2(zod@4.6.7)
       bingo-fs:
         specifier: ^0.9.0
         version: 0.9.0
       bingo-stratum:
-        specifier: ^0.12.0
-        version: 0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7))(zod@4.6.7)
+        specifier: ^0.12.1
+        version: 0.12.1(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
       cached-factory:
         specifier: ^0.3.0
         version: 0.3.0
@@ -226,13 +226,13 @@ importers:
         version: 2.2.0
       input-from-file:
         specifier: ^0.9.1
-        version: 0.9.1(bingo@0.17.1(zod@4.6.7))(zod@4.6.7)
+        version: 0.9.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
       input-from-file-json:
         specifier: ^0.8.1
-        version: 0.8.1(bingo@0.17.1(zod@4.6.7))(zod@4.6.7)
+        version: 0.8.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
       input-from-script:
         specifier: ^0.9.1
-        version: 0.9.1(bingo@0.17.1(zod@4.6.7))(zod@4.6.7)
+        version: 0.9.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
       js-yaml:
         specifier: ^5.0.0
         version: 5.5.0
@@ -329,10 +329,10 @@ importers:
         version: 0.8.0
       bingo-stratum-testers:
         specifier: 0.9.0
-        version: 0.9.0(bingo-fs@0.9.0)(bingo-stratum@0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7))
+        version: 0.9.0(bingo-fs@0.9.0)(bingo-stratum@0.12.1(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7))
       bingo-testers:
         specifier: 0.11.0
-        version: 0.11.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7))
+        version: 0.11.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7))
       console-fail-test:
         specifier: 0.10.0
         version: 0.10.0
@@ -1913,13 +1913,13 @@ packages:
       bingo-stratum: ^0.12.0
       bingo-systems: ^0.10.0
 
-  bingo-stratum@0.12.0:
-    resolution: {integrity: sha512-cP2CZrlzgzo3HWpNZNvdXFrt4uCn/pSdWQxsRBbJkueCnwX8i3RJv9focBq/1JTMrECBSqcsZBPvlg3/TWE4IA==}
+  bingo-stratum@0.12.1:
+    resolution: {integrity: sha512-u7gRpL1NQTiRKeUUOXpm+NZDdCmGE/ycaTi/p1UGLxYJ/OSM5uLh8Op897SYjZjzVWdamJbnFRcvQGw6DnN1NA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      bingo: ^0.17.0
+      bingo: ^0.17.2
       bingo-fs: ^0.9.0
-      bingo-systems: ^0.10.0
+      bingo-systems: ^0.10.1
       zod: ^4.4.3
 
   bingo-systems@0.10.1:
@@ -1934,8 +1934,8 @@ packages:
       bingo-fs: ^0.9.0
       bingo-systems: ^0.10.0
 
-  bingo@0.17.1:
-    resolution: {integrity: sha512-CGTSuu/CA78Z6+ufZ8Ur17lECcFzjSly7dtZCooirHnL+rcKSYnDoEwwQMDX9a8KMt+MA2zMuX3Eg19CjY3RXg==}
+  bingo@0.17.2:
+    resolution: {integrity: sha512-pEq/hlgUl3WFId7Z1ifNGyuUbDz8pUREVek2fDUZoFN4qnDBjG0wn857JvatchA6bSfKG/+e32uyU8/nko0qvw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
@@ -5312,17 +5312,17 @@ snapshots:
     dependencies:
       '@octokit/types': 18.0.0
 
-  bingo-stratum-testers@0.9.0(bingo-fs@0.9.0)(bingo-stratum@0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7)):
+  bingo-stratum-testers@0.9.0(bingo-fs@0.9.0)(bingo-stratum@0.12.1(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7)):
     dependencies:
-      bingo: 0.17.1(zod@4.6.7)
+      bingo: 0.17.2(zod@4.6.7)
       bingo-fs: 0.9.0
-      bingo-stratum: 0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7))(zod@4.6.7)
+      bingo-stratum: 0.12.1(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
       bingo-systems: 0.10.1
 
-  bingo-stratum@0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7))(zod@4.6.7):
+  bingo-stratum@0.12.1(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
       all-properties-lazy: 0.1.1
-      bingo: 0.17.1(zod@4.6.7)
+      bingo: 0.17.2(zod@4.6.7)
       bingo-fs: 0.9.0
       bingo-systems: 0.10.1
       cached-factory: 0.3.0
@@ -5339,18 +5339,18 @@ snapshots:
       get-github-auth-token: 0.2.1
       octokit: 5.0.5
 
-  bingo-testers@0.11.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.1(zod@4.6.7)):
+  bingo-testers@0.11.0(bingo-fs@0.9.0)(bingo-systems@0.10.1)(bingo@0.17.2(zod@4.6.7)):
     dependencies:
       '@vitest/utils': 5.1.2
       all-properties-lazy: 0.1.1
-      bingo: 0.17.1(zod@4.6.7)
+      bingo: 0.17.2(zod@4.6.7)
       bingo-fs: 0.9.0
       bingo-systems: 0.10.1
       octokit: 5.0.5
       tinyrainbow: 3.2.0
       without-undefined-properties: 0.1.3
 
-  bingo@0.17.1(zod@4.6.7):
+  bingo@0.17.2(zod@4.6.7):
     dependencies:
       '@clack/prompts': 1.9.0
       all-properties-lazy: 0.1.1
@@ -6146,22 +6146,22 @@ snapshots:
 
   ini@6.0.0: {}
 
-  input-from-file-json@0.8.1(bingo@0.17.1(zod@4.6.7))(zod@4.6.7):
+  input-from-file-json@0.8.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.17.1(zod@4.6.7)
-      input-from-file: 0.9.1(bingo@0.17.1(zod@4.6.7))(zod@4.6.7)
+      bingo: 0.17.2(zod@4.6.7)
+      input-from-file: 0.9.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
-  input-from-file@0.9.1(bingo@0.17.1(zod@4.6.7))(zod@4.6.7):
+  input-from-file@0.9.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.17.1(zod@4.6.7)
+      bingo: 0.17.2(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
-  input-from-script@0.9.1(bingo@0.17.1(zod@4.6.7))(zod@4.6.7):
+  input-from-script@0.9.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.17.1(zod@4.6.7)
+      bingo: 0.17.2(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 

@@ -33,7 +33,7 @@ export interface Builder {
   run: string;
 }
 
-export const stepSchema: z.ZodType<Step> = z.intersection(
+const stepValidationSchema: z.ZodType<Step> = z.intersection(
   z.union([
     z.object({ run: z.string() }),
     z.object({
@@ -48,6 +48,32 @@ export const stepSchema: z.ZodType<Step> = z.intersection(
     with: z.record(z.string(), z.union([z.boolean(), z.number(), z.string()])).optional(),
   }),
 );
+
+/**
+ * Validates a Step object, ensuring that it has either a 'run' or 'uses' property, and that all other properties are valid.
+ * Returns the validated Step object if valid, or throws an error if invalid.
+ * It also preserves the order of keys in the input object, which is important for GitHub Actions workflows.
+ */
+export const stepSchema: z.ZodType<Step> = z.unknown().transform((value, context) => {
+  const parsed = stepValidationSchema.safeParse(value);
+  if (!parsed.success) {
+    parsed.error.issues.forEach(({ message, path }) => {
+      context.addIssue({ code: 'custom', message, path });
+    });
+    return z.NEVER;
+  }
+
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return parsed.data;
+  }
+
+  const validatedValues = new Map(Object.entries(parsed.data));
+  return Object.fromEntries(
+    Object.keys(value)
+      .filter((key) => validatedValues.has(key))
+      .map((key) => [key, validatedValues.get(key)]),
+  ) as Step;
+});
 
 interface WorkflowConcurrency {
   'cancel-in-progress'?: boolean;
