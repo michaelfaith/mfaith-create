@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.12.0](https://github.com/michaelfaith/mfaith-create/compare/v0.11.11...v0.12.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **LintPR:** replace Octoguide block with Lint PR block ([#660](https://github.com/michaelfaith/mfaith-create/issues/660))
+
+### 🚀 Features
+
+* **LintPR:** replace Octoguide block with Lint PR block ([#660](https://github.com/michaelfaith/mfaith-create/issues/660)) ([e38dfbd](https://github.com/michaelfaith/mfaith-create/commit/e38dfbdb017616ab86e95acf8098a5d0ad44c7bf))
+
+
+### 🩹 Bug Fixes
+
+* **ReleasePlease:** add `apexskier` to cspell ([#661](https://github.com/michaelfaith/mfaith-create/issues/661)) ([e946174](https://github.com/michaelfaith/mfaith-create/commit/e946174d39f1e2fc3906e9f328235acd557d6483))
+* **tsdown:** add `attw` to cspell when provided ([#663](https://github.com/michaelfaith/mfaith-create/issues/663)) ([22c6705](https://github.com/michaelfaith/mfaith-create/commit/22c67057c43c18765350956e8dd9592420d4d43f))
+
 ## [0.11.11](https://github.com/michaelfaith/mfaith-create/compare/v0.11.10...v0.11.11) (2026-12-01)
 
 
