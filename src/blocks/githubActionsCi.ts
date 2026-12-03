@@ -14,11 +14,14 @@ import { resolveUses } from './workflows/resolveUses.ts';
 import { type WorkflowJob, workflowJobSchema } from './workflows/schema.ts';
 
 const setupActionPath = '$/.github/actions/setup';
+const checkoutAction = 'actions/checkout';
 
 const addSetupToSteps = (job: WorkflowJob): WorkflowJob => ({
   ...job,
   // Only add the step if the job didn't already have a step that uses the action.
-  steps: job.steps.some((step) => step.uses === setupActionPath)
+  steps: job.steps.some(
+    (step) => step.uses === setupActionPath || step.uses?.startsWith(checkoutAction),
+  )
     ? job.steps
     : [{ uses: setupActionPath }, ...job.steps],
 });
@@ -120,14 +123,14 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
                 runs: {
                   steps: [
                     {
-                      uses: resolveUses('actions/checkout', 'v7', options.workflowsVersions),
+                      uses: resolveUses('actions/checkout', 'v7', options.workflowsVersions, true),
                       if: "${{ inputs.skip-checkout == 'false' }}",
                       with: {
                         'persist-credentials': false,
                       },
                     },
                     {
-                      uses: resolveUses('pnpm/setup', 'v2', options.workflowsVersions),
+                      uses: resolveUses('pnpm/setup', 'v2', options.workflowsVersions, true),
                       with: {
                         cache: '${{ inputs.cache }}',
                         install: "${{ inputs.install-flags == '' }}",

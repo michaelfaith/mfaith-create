@@ -9,6 +9,7 @@ import { exampleFiles } from '../blocks/exampleFiles.ts';
 import { exports } from '../blocks/exports.ts';
 import { gitattributes } from '../blocks/gitattributes.ts';
 import { githubActionsCi } from '../blocks/githubActionsCi.ts';
+import { githubActionsLock } from '../blocks/githubActionsLock.ts';
 import { githubApps } from '../blocks/githubApps.ts';
 import { githubIssueTemplates } from '../blocks/githubIssueTemplates.ts';
 import { githubPrTemplate } from '../blocks/githubPrTemplate.ts';
@@ -47,6 +48,7 @@ export const presetMinimal: Preset<OptionsShape> = base.createPreset({
     exports,
     gitattributes,
     githubActionsCi,
+    githubActionsLock,
     githubApps,
     githubIssueTemplates,
     githubPrTemplate,

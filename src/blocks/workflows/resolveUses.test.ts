@@ -69,7 +69,7 @@ describe(resolveUses, () => {
     expect(actual).toBe('test-action@v1.3.5');
   });
 
-  it('uses a pinned hash when the greatest version contains a hash', () => {
+  it('uses the greatest version by default when it contains a hash', () => {
     const actual = resolveUses('test-action', 'v1.2.3', {
       'test-action': {
         'v0.1.2': {
@@ -82,6 +82,44 @@ describe(resolveUses, () => {
       },
     });
 
+    expect(actual).toBe('test-action@v1.3.5');
+  });
+
+  it('uses a hash when preferHash is true and the greatest version contains a hash', () => {
+    const actual = resolveUses(
+      'test-action',
+      'v1.2.3',
+      {
+        'test-action': {
+          'v0.1.2': {
+            pinned: true,
+          },
+          'v1.3.5': {
+            hash: 'abc',
+            pinned: true,
+          },
+        },
+      },
+      true,
+    );
+
     expect(actual).toBe('test-action@abc # v1.3.5');
+  });
+
+  it('uses the greatest version when preferHash is true but it has no hash', () => {
+    const actual = resolveUses(
+      'test-action',
+      'v1.2.3',
+      {
+        'test-action': {
+          'v1.3.5': {
+            pinned: true,
+          },
+        },
+      },
+      true,
+    );
+
+    expect(actual).toBe('test-action@v1.3.5');
   });
 });

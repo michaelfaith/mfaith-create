@@ -7,6 +7,21 @@ on:
       - main
 
 jobs:
+  actions_lock_verify:
+    name: Actions Lock Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify Workflow Lockfile
+        run: |-
+          gh extension install github/gh-actions-lock
+          gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -100,7 +115,7 @@ jobs:
     steps:
       - uses: $/.github/actions/setup
       - run: pnpm test ${{ matrix.os == 'ubuntu-latest' && '--coverage' || '' }}
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+      - uses: codecov/codecov-action@v7.1.1
         if: success() && (matrix.os == 'ubuntu-latest')
         with:
           fail_ci_if_error: true
