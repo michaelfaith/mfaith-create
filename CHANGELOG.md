@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/michaelfaith/mfaith-create/compare/v0.12.0...v0.12.1) (2026-12-05)
+
+
+### 🚀 Features
+
+* **GitHubActionsLock:** add new block for creating actions.lock ([#671](https://github.com/michaelfaith/mfaith-create/issues/671)) ([52f1266](https://github.com/michaelfaith/mfaith-create/commit/52f126634778f0368c422395ad39e2d9f940c0d6))
+
 ## [0.12.0](https://github.com/michaelfaith/mfaith-create/compare/v0.11.11...v0.12.0) (2026-12-03)
 
 
