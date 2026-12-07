@@ -1,6 +1,6 @@
 import removeUndefinedObjects from 'remove-undefined-objects';
-import semver from 'semver';
 import sortPackageJson from 'sort-package-json';
+import { coerce, isGreaterThan } from 'verkit';
 import { z } from 'zod';
 import { PackageJson } from 'zod-package-json';
 
@@ -153,7 +153,7 @@ const processFiles = (files: string[] | undefined) => {
 const removeRangePrefix = (version: string) => {
   const raw = version.replaceAll(/[\^~><=]/gu, '').split(' ')[0];
 
-  return semver.coerce(raw) ?? raw;
+  return coerce(raw) ?? raw;
 };
 
 const useLargerVersion = (existing: string | undefined, replacement: string) => {
@@ -161,9 +161,9 @@ const useLargerVersion = (existing: string | undefined, replacement: string) => 
     return replacement;
   }
 
-  const existingCoerced = semver.coerce(removeRangePrefix(existing));
+  const existingCoerced = coerce(removeRangePrefix(existing));
 
-  return existingCoerced && semver.gt(existingCoerced, removeRangePrefix(replacement))
+  return existingCoerced && isGreaterThan(existingCoerced, removeRangePrefix(replacement))
     ? existing
     : replacement;
 };

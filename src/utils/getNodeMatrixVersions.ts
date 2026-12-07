@@ -1,4 +1,12 @@
-import semver, { type Comparator, Range, SemVer } from 'semver';
+import {
+  isGreaterThan,
+  isLessThan,
+  normalize,
+  parse,
+  parseRange,
+  type SemVer,
+  type SemVerComparator,
+} from 'verkit';
 
 export type NodeMatrixVersion = string | number;
 
@@ -24,10 +32,10 @@ export function getNodeMatrixVersions(range: string): NodeMatrixVersion[] {
   const majorVersions = new Map<number, string>();
 
   for (const rawRange of range.split('||')) {
-    const parsedRange = new Range(rawRange.trim());
+    const parsedRange = parseRange(rawRange.trim());
 
     // A Range can contain multiple comparator sets for some syntaxes.
-    for (const comparators of parsedRange.set) {
+    for (const comparators of parsedRange.sets) {
       const minimum = getMinimumVersion(comparators);
 
       if (!minimum) {
@@ -44,14 +52,13 @@ export function getNodeMatrixVersions(range: string): NodeMatrixVersion[] {
       const lastMajor = upperMajor ?? lowerMajor;
 
       for (let major = lowerMajor; major <= lastMajor; major++) {
-        const minimumForMajor = major === lowerMajor ? minimum : new SemVer(`${major}.0.0`);
+        const minimumForMajor = major === lowerMajor ? minimum : parse(`${major}.0.0`);
 
-        const version = minimumForMajor.version;
         const existing = majorVersions.get(major);
 
         // Multiple OR clauses can overlap. Keep the lowest supported version.
-        if (!existing || semver.lt(version, existing)) {
-          majorVersions.set(major, version);
+        if (!existing || isLessThan(minimumForMajor, existing)) {
+          majorVersions.set(major, normalize(minimumForMajor) ?? `${major}.0.0`);
         }
       }
     }
@@ -65,7 +72,7 @@ export function getNodeMatrixVersions(range: string): NodeMatrixVersion[] {
 /**
  * Find the minimum version accepted by a comparator set.
  */
-function getMinimumVersion(comparators: readonly Comparator[]): SemVer | undefined {
+function getMinimumVersion(comparators: readonly SemVerComparator[]): SemVer | undefined {
   let minimum: SemVer | undefined;
 
   for (const comparator of comparators) {
@@ -73,10 +80,10 @@ function getMinimumVersion(comparators: readonly Comparator[]): SemVer | undefin
       continue;
     }
 
-    const version = comparator.semver;
+    const version = comparator.version;
 
-    if (!minimum || semver.gt(version, minimum)) {
-      minimum = version;
+    if (!minimum || (version && isGreaterThan(version, minimum))) {
+      minimum = version ?? undefined;
     }
   }
 
@@ -92,16 +99,16 @@ function getMinimumVersion(comparators: readonly Comparator[]): SemVer | undefin
  *
  * Therefore the last supported major is upperMajor - 1.
  */
-function getUpperMajor(comparators: readonly Comparator[]): number | undefined {
+function getUpperMajor(comparators: readonly SemVerComparator[]): number | undefined {
   for (const comparator of comparators) {
     if (comparator.operator !== '<' && comparator.operator !== '<=') {
       continue;
     }
 
-    const version = comparator.semver;
+    const version = comparator.version;
 
     // A bound such as <25.0.0 means majors through 24 are supported.
-    if (version.major > 0 && version.minor === 0 && version.patch === 0) {
+    if (version && version.major > 0 && version.minor === 0 && version.patch === 0) {
       return comparator.operator === '<' ? version.major - 1 : version.major;
     }
   }

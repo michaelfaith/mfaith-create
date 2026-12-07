@@ -87,6 +87,7 @@ describe('integration', () => {
                 'renovaterc',
                 'stefanzweifel',
                 'ts-prunerc',
+                'verkit',
                 'webpro',
               ],
             }),

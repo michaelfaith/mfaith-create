@@ -263,9 +263,6 @@ importers:
       remove-undefined-objects:
         specifier: ^9.0.0
         version: 9.0.2
-      semver:
-        specifier: ^7.8.5
-        version: 7.8.6
       set-github-repository-labels:
         specifier: ^0.2.3
         version: 0.2.4
@@ -281,6 +278,9 @@ importers:
       trash-cli:
         specifier: ^7.2.0
         version: 7.2.0
+      verkit:
+        specifier: ^0.5.0
+        version: 0.5.0
       zod:
         specifier: ^4.6.5
         version: 4.6.7
@@ -315,9 +315,6 @@ importers:
       '@types/parse-author':
         specifier: 2.0.3
         version: 2.0.3
-      '@types/semver':
-        specifier: 7.8.0
-        version: 7.8.0
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -1677,9 +1674,6 @@ packages:
 
   '@types/parse-path@7.0.3':
     resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
-
-  '@types/semver@7.8.0':
-    resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -5082,8 +5076,6 @@ snapshots:
   '@types/parse-author@2.0.3': {}
 
   '@types/parse-path@7.0.3': {}
-
-  '@types/semver@7.8.0': {}
 
   '@types/unist@3.0.3': {}
 
