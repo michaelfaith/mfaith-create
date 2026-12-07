@@ -1,10 +1,11 @@
 import { CachedFactory } from 'cached-factory';
-import semver from 'semver';
+import { coerce, isGreaterThan, normalize } from 'verkit';
 
 import type { WorkflowsVersions } from '../../Options.ts';
 
 const semverCoercions = new CachedFactory((version: string) => {
-  return semver.coerce(version)?.toString() ?? '0.0.0';
+  const semver = coerce(version);
+  return semver ? (normalize(semver) ?? '0.0.0') : '0.0.0';
 });
 
 /**
@@ -28,7 +29,7 @@ export function resolveUses(
 
   const biggestVersion = Object.keys(workflowVersions).reduce(
     (highestVersion, potentialVersion) =>
-      semver.gt(semverCoercions.get(potentialVersion), semverCoercions.get(highestVersion))
+      isGreaterThan(semverCoercions.get(potentialVersion), semverCoercions.get(highestVersion))
         ? potentialVersion
         : highestVersion,
     version,

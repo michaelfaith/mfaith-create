@@ -1,8 +1,25 @@
-import { describe, expect, it } from 'vitest';
+import { normalize } from 'verkit';
+import type * as Verkit from 'verkit';
+import { describe, expect, it, vi } from 'vitest';
 
 import { getNodeMatrixVersions } from './getNodeMatrixVersions.ts';
 
+vi.mock('verkit', async (importOriginal) => {
+  const actual = await importOriginal<typeof Verkit>();
+
+  return {
+    ...actual,
+    normalize: vi.fn(actual.normalize),
+  };
+});
+
 describe(getNodeMatrixVersions, () => {
+  it('falls back to the major version when normalization returns null', () => {
+    vi.mocked(normalize).mockImplementationOnce(() => null);
+
+    expect(getNodeMatrixVersions('20.11.1')).toEqual(['20.0.0', 20]);
+  });
+
   it.each([
     ['20.11.1', ['20.11.1', 20]],
     ['^20.11.1', ['20.11.1', 20]],
@@ -59,6 +76,10 @@ describe(getNodeMatrixVersions, () => {
 
   it('returns no versions when a range has no lower bound', () => {
     expect(getNodeMatrixVersions('<21')).toEqual([]);
+  });
+
+  it('returns no versions for a range without a concrete lower bound', () => {
+    expect(getNodeMatrixVersions('*')).toEqual([]);
   });
 
   it('throws for an invalid semver range', () => {

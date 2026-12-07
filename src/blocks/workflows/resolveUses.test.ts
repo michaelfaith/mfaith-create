@@ -1,8 +1,33 @@
-import { describe, expect, it } from 'vitest';
+import { normalize } from 'verkit';
+import type * as Verkit from 'verkit';
+import { describe, expect, it, vi } from 'vitest';
 
 import { resolveUses } from './resolveUses.ts';
 
+vi.mock('verkit', async (importOriginal) => {
+  const actual = await importOriginal<typeof Verkit>();
+
+  return {
+    ...actual,
+    normalize: vi.fn(actual.normalize),
+  };
+});
+
 describe(resolveUses, () => {
+  it('uses the fallback when a coerced version cannot be normalized', () => {
+    vi.mocked(normalize).mockImplementationOnce(() => null);
+
+    const actual = resolveUses('test-action', 'v0.5.0', {
+      'test-action': {
+        'v1.0.0': {
+          pinned: true,
+        },
+      },
+    });
+
+    expect(actual).toBe('test-action@v0.5.0');
+  });
+
   it('returns action@version when workflowsVersions is undefined', () => {
     const actual = resolveUses('test-action', 'v1.2.3');
 
