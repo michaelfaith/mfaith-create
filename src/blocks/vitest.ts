@@ -45,6 +45,7 @@ const testSchema = z
     coverage: coverageSchema,
     environment: environmentSchema,
     exclude: excludeSchema,
+    setupFiles: z.array(z.string()).optional(),
   })
   .partial();
 
@@ -63,16 +64,18 @@ function intakeFromConfig(files: IntakeDirectory) {
     coverage: parsedData.coverage,
     environment: parsedData.environment,
     exclude: parsedData.exclude,
+    setupFiles: parsedData.setupFiles,
   };
 }
 
 export interface VitestProps {
-  actionSteps?: Step[];
-  coverage?: Coverage;
+  actionSteps?: Step[] | undefined;
+  coverage?: Coverage | undefined;
   environment?: string | undefined;
-  exclude?: string[];
-  flags?: string[];
+  exclude?: string[] | undefined;
+  flags?: string[] | undefined;
   permissions?: WorkflowPermissions | undefined;
+  setupFiles?: string[] | undefined;
 }
 
 export const vitest: BlockWithProps<VitestProps> = base.createBlock({
@@ -86,6 +89,7 @@ export const vitest: BlockWithProps<VitestProps> = base.createBlock({
     exclude: excludeSchema.default([]),
     flags: z.array(z.string()).default([]),
     permissions: workflowPermissionsSchema.optional(),
+    setupFiles: z.array(z.string()).default([]),
   },
   intake({ files, options }) {
     return {
@@ -94,12 +98,16 @@ export const vitest: BlockWithProps<VitestProps> = base.createBlock({
     };
   },
   produce({ options, props }) {
-    const { actionSteps, coverage, environment, exclude, permissions } = props;
+    const { actionSteps, coverage, environment, exclude, permissions, setupFiles } = props;
     const { node } = options;
 
     const excludeText = JSON.stringify(Array.from(new Set(['node_modules', ...exclude])).sort());
 
     const nodeVersions = getNodeMatrixVersions(node.supported);
+
+    const dedupedSetupFiles = Array.from(
+      new Set(['console-fail-test/setup', ...setupFiles]),
+    ).sort();
 
     return {
       extensions: [
@@ -315,7 +323,7 @@ const config: ViteUserConfig = defineConfig({
         : ''
     }
 		exclude: [${excludeText.slice(1, excludeText.length - 1)}],
-		setupFiles: ['console-fail-test/setup'],
+		setupFiles: ${JSON.stringify(dedupedSetupFiles)},
 	},
 });
 
