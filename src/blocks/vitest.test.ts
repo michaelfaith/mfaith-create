@@ -49,10 +49,6 @@ describe(vitest, () => {
       pnpm run test --coverage
       \`\`\`
 
-      Note that [console-fail-test](https://github.com/JoshuaKGoldberg/console-fail-test) is enabled for all test runs.
-      Calls to \`console.log\`, \`console.warn\`, and other console methods will cause a test to fail.
-
-
       		",
                   "innerSections": [
                     {
@@ -234,7 +230,6 @@ describe(vitest, () => {
                 "devDependencies": {
                   "@vitest/coverage-v8": "1.2.3",
                   "@vitest/eslint-plugin": "1.2.3",
-                  "console-fail-test": "1.2.3",
                   "vitest": "1.2.3",
                 },
                 "scripts": {
@@ -298,7 +293,7 @@ describe(vitest, () => {
       			reporter: ['html', 'lcov'],
       		},
       		exclude: ["node_modules"],
-      		setupFiles: ["console-fail-test/setup"],
+      		setupFiles: [],
       	},
       });
 
@@ -344,10 +339,6 @@ describe(vitest, () => {
       \`\`\`shell
       pnpm run test --coverage
       \`\`\`
-
-      Note that [console-fail-test](https://github.com/JoshuaKGoldberg/console-fail-test) is enabled for all test runs.
-      Calls to \`console.log\`, \`console.warn\`, and other console methods will cause a test to fail.
-
 
       		",
                   "innerSections": [
@@ -530,7 +521,6 @@ describe(vitest, () => {
                 "devDependencies": {
                   "@vitest/coverage-v8": "1.2.3",
                   "@vitest/eslint-plugin": "1.2.3",
-                  "console-fail-test": "1.2.3",
                   "vitest": "1.2.3",
                 },
                 "scripts": {
@@ -624,7 +614,7 @@ describe(vitest, () => {
       			reporter: ['html', 'lcov'],
       		},
       		exclude: ["node_modules"],
-      		setupFiles: ["console-fail-test/setup"],
+      		setupFiles: [],
       	},
       });
 
@@ -682,10 +672,6 @@ describe(vitest, () => {
       \`\`\`shell
       pnpm run test --coverage
       \`\`\`
-
-      Note that [console-fail-test](https://github.com/JoshuaKGoldberg/console-fail-test) is enabled for all test runs.
-      Calls to \`console.log\`, \`console.warn\`, and other console methods will cause a test to fail.
-
 
       		",
                   "innerSections": [
@@ -871,7 +857,6 @@ describe(vitest, () => {
                 "devDependencies": {
                   "@vitest/coverage-v8": "1.2.3",
                   "@vitest/eslint-plugin": "1.2.3",
-                  "console-fail-test": "1.2.3",
                   "vitest": "1.2.3",
                 },
                 "scripts": {
@@ -990,10 +975,6 @@ describe(vitest, () => {
       \`\`\`shell
       pnpm run test --coverage
       \`\`\`
-
-      Note that [console-fail-test](https://github.com/JoshuaKGoldberg/console-fail-test) is enabled for all test runs.
-      Calls to \`console.log\`, \`console.warn\`, and other console methods will cause a test to fail.
-
 
       		",
                   "innerSections": [
@@ -1176,7 +1157,6 @@ describe(vitest, () => {
                 "devDependencies": {
                   "@vitest/coverage-v8": "1.2.3",
                   "@vitest/eslint-plugin": "1.2.3",
-                  "console-fail-test": "1.2.3",
                   "vitest": "1.2.3",
                 },
                 "scripts": {
@@ -1241,7 +1221,7 @@ describe(vitest, () => {
       			reporter: ['html', 'lcov'],
       		},
       		exclude: ["dist/","node_modules"],
-      		setupFiles: ["console-fail-test/setup"],
+      		setupFiles: [],
       	},
       });
 

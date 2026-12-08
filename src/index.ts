@@ -6,6 +6,7 @@ export {
   type BinProps as BlockBinProps,
   codecov as blockCodecov,
   codeOfConduct as blockCodeOfConduct,
+  consoleFailTest as blockConsoleFailTest,
   contributingDocs as blockContributingDocs,
   cspell as blockCspell,
   type CspellProps as BlockCspellProps,

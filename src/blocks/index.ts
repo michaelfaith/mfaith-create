@@ -4,6 +4,7 @@ export { bin, type BinProps } from './bin.ts';
 export type { BlockWithoutProps, BlockWithProps } from './Block.ts';
 export { codecov } from './codecov.ts';
 export { codeOfConduct } from './codeOfConduct.ts';
+export { consoleFailTest } from './consoleFailTest.ts';
 export { contributingDocs } from './contributingDocs.ts';
 export { cspell, type CspellProps } from './cspell.ts';
 export { developmentDocs, type DevelopmentDocsProps } from './developmentDocs.ts';

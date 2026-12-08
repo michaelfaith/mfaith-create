@@ -12,6 +12,7 @@ This table summarizes each block and which base levels they're included in:
 | Bin                                | `--add-bin`, `--exclude-bin`                                                               |         |        |            |
 | Contributing Docs                  | `--add-contributing-docs`, `--exclude-contributing-docs`                                   | ✔️      | ✅     | 💯         |
 | Code of Conduct                    | `--add-code-of-conduct`, `--exclude-code-of-conduct`                                       | ✔️      | ✅     | 💯         |
+| Console Fail Test                  | `--add-console-fail-test`, `--exclude-console-fail-test`                                   |         |        | 💯         |
 | CSpell                             | `--add-cspell`, `--exclude-cspell`                                                         |         |        | 💯         |
 | Codecov                            | `--add-codecov`, `--exclude-codecov`                                                       |         | ✅     | 💯         |
 | Development Docs                   | `--add-development-docs`, `--exclude-development-docs`                                     | ✔️      | ✅     | 💯         |
@@ -223,10 +224,9 @@ pnpm knip
 
 [**Vitest**](https://vitest.dev): Fast unit tests, configured with coverage tracking.
 
-Additionally:
+[`@vitest/eslint-plugin`](https://github.com/vitest-dev/eslint-plugin-vitest) is added to the ESLint config to lint for Vitest-specific issues.
 
-- [`@vitest/eslint-plugin`](https://github.com/vitest-dev/eslint-plugin-vitest) will be added to the ESLint config to lint for Vitest-specific issues
-- [`console-fail-test`](https://github.com/JoshuaKGoldberg/console-fail-test) will also be added to ensure tests don't accidentally log to the console.
+If you want to force tests to fail when unexpected console output is detected at test time, you can add the `consoleFailTest` block.
 
 Running tests in watch mode:
 
