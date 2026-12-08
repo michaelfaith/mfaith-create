@@ -1,53 +1,32 @@
 import type { TakeInput } from 'bingo';
-import { inputFromFile } from 'input-from-file';
+import { inputFromFiles } from 'input-from-file';
 
-import { inputFromDirectory } from '../inputs/inputFromDirectory.ts';
 import type { WorkflowsVersions } from '../Options.ts';
-import { swallowErrorAsync } from '../utils/swallowErrorAsync.ts';
 
 export async function readWorkflowsVersions(take: TakeInput): Promise<WorkflowsVersions> {
   const workflowsVersions: WorkflowsVersions = {};
 
-  // TODO: This would be more straightforward if there were an input that accepted glob patterns...
-  // https://github.com/bingo-js/bingo/issues/734
+  const allFiles = [];
 
-  async function collectCompositeUses() {
-    const compositeNames = await take(inputFromDirectory, {
-      directoryPath: '.github/actions',
+  try {
+    const compositeActionFiles = await take(inputFromFiles, {
+      globPatterns: ['.github/actions/**/*.yml', '.github/actions/**/*.yaml'],
     });
-
-    await Promise.all(
-      compositeNames.map(async (compositeName) => {
-        const compositeFileNames = await take(inputFromDirectory, {
-          directoryPath: `.github/actions/${compositeName}`,
-        });
-
-        for (const compositeFileName of compositeFileNames) {
-          await collectFile(`.github/actions/${compositeName}/${compositeFileName}`);
-        }
-      }),
-    );
-  }
-
-  async function collectWorkflowUses() {
-    const workflowFileNames = await take(inputFromDirectory, {
-      directoryPath: '.github/workflows',
+    const workflowFiles = await take(inputFromFiles, {
+      globPatterns: ['.github/workflows/**/*.yml', '.github/workflows/**/*.yaml'],
     });
-
-    await Promise.all(
-      workflowFileNames.map(async (workflowFileName) => {
-        await collectFile(`.github/workflows/${workflowFileName}`);
-      }),
-    );
-  }
-
-  async function collectFile(filePath: string) {
-    const raw = await take(inputFromFile, { filePath });
-    if (raw instanceof Error) {
-      return;
+    if (Array.isArray(compositeActionFiles)) {
+      allFiles.push(...compositeActionFiles);
     }
+    if (Array.isArray(workflowFiles)) {
+      allFiles.push(...workflowFiles);
+    }
+  } catch {
+    // Swallow errors, as we want to continue processing even if some files are missing or unreadable
+  }
 
-    for (const match of raw.matchAll(/uses:\s*(\w.+)/g)) {
+  for (const file of allFiles) {
+    for (const match of file.matchAll(/uses:\s*(\w.+)/g)) {
       const [, uses] = match;
       collectUses(uses);
     }
@@ -71,11 +50,6 @@ export async function readWorkflowsVersions(take: TakeInput): Promise<WorkflowsV
       workflowsVersions[action][actual].pinned = true;
     }
   }
-
-  await Promise.all([
-    swallowErrorAsync(collectCompositeUses()),
-    swallowErrorAsync(collectWorkflowUses()),
-  ]);
 
   return workflowsVersions;
 }
