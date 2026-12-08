@@ -298,7 +298,7 @@ describe(vitest, () => {
       			reporter: ['html', 'lcov'],
       		},
       		exclude: ["node_modules"],
-      		setupFiles: ['console-fail-test/setup'],
+      		setupFiles: ["console-fail-test/setup"],
       	},
       });
 
@@ -624,7 +624,7 @@ describe(vitest, () => {
       			reporter: ['html', 'lcov'],
       		},
       		exclude: ["node_modules"],
-      		setupFiles: ['console-fail-test/setup'],
+      		setupFiles: ["console-fail-test/setup"],
       	},
       });
 
@@ -648,6 +648,7 @@ describe(vitest, () => {
         permissions: {
           'id-token': 'write',
         },
+        setupFiles: ['console-fail-test/setup', 'another/setup'],
       },
       options: optionsBase,
     });
@@ -936,7 +937,7 @@ describe(vitest, () => {
       		},
       		environment: 'happy-dom',
       		exclude: ["dist/","node_modules"],
-      		setupFiles: ['console-fail-test/setup'],
+      		setupFiles: ["another/setup","console-fail-test/setup"],
       	},
       });
 
@@ -1240,7 +1241,7 @@ describe(vitest, () => {
       			reporter: ['html', 'lcov'],
       		},
       		exclude: ["dist/","node_modules"],
-      		setupFiles: ['console-fail-test/setup'],
+      		setupFiles: ["console-fail-test/setup"],
       	},
       });
 
@@ -1296,7 +1297,7 @@ describe(vitest, () => {
       expect(actual).toEqual({});
     });
 
-    it('returns coverage and exclude when they exist in vitest.config.ts', () => {
+    it('returns coverage, exclude, and setupFiles when they exist in vitest.config.ts', () => {
       const actual = testIntake(vitest, {
         files: {
           'vitest.config.ts': [
@@ -1312,7 +1313,7 @@ export default defineConfig({
 			reporter: ["html", "lcov"],
 		},
 		exclude: ["dist", "node_modules"],
-		setupFiles: ["console-fail-test/setup"],
+		setupFiles: ["console-fail-test/setup", "another/setup"],
 	},
 });
 `,
@@ -1327,6 +1328,7 @@ export default defineConfig({
           include: ['src', 'other'],
         },
         exclude: ['dist', 'node_modules'],
+        setupFiles: ['console-fail-test/setup', 'another/setup'],
       });
     });
 
