@@ -1,8 +1,8 @@
 import type { TakeInput } from 'bingo';
 import { inputFromFileJson } from 'input-from-file-json';
+import { inputFromOctokit } from 'input-from-octokit';
 
 import { startingOwnerContributions } from '../data/contributions.ts';
-import { inputFromOctokit } from '../inputs/inputFromOctokit.ts';
 import type { AllContributorContributor, AllContributorsData } from '../types.ts';
 
 export async function readAllContributors(

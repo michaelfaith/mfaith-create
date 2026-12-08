@@ -35,4 +35,32 @@ describe(readRulesetId, () => {
 
     expect(actual).toBe(ruleset.id);
   });
+
+  it('returns undefined when owners is undefined', async () => {
+    const ruleset = { id: '2', name: 'Branch protection for main' };
+    const take = () =>
+      Promise.resolve([
+        { id: '1', name: 'Not main ruleset' },
+        ruleset,
+        { id: '3', name: 'Not main ruleset' },
+      ]);
+
+    const actual = await readRulesetId(take, () => Promise.resolve(undefined), getRepository);
+
+    expect(actual).toBeUndefined();
+  });
+
+  it('returns undefined when repository is undefined', async () => {
+    const ruleset = { id: '2', name: 'Branch protection for main' };
+    const take = () =>
+      Promise.resolve([
+        { id: '1', name: 'Not main ruleset' },
+        ruleset,
+        { id: '3', name: 'Not main ruleset' },
+      ]);
+
+    const actual = await readRulesetId(take, getOwner, () => Promise.resolve(undefined));
+
+    expect(actual).toBeUndefined();
+  });
 });

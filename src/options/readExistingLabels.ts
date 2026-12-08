@@ -1,7 +1,7 @@
 import type { TakeInput } from 'bingo';
 import { githubDefaultLabels } from 'github-default-labels';
+import { inputFromOctokit } from 'input-from-octokit';
 
-import { inputFromOctokit } from '../inputs/inputFromOctokit.ts';
 import type { Label } from '../Options.ts';
 
 export async function readExistingLabels(
