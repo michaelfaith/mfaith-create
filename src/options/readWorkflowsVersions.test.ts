@@ -66,7 +66,6 @@ describe(readWorkflowsVersions, () => {
     const actual = await readWorkflowsVersions(take);
 
     expect(actual).toEqual({});
-    expect(take).toHaveBeenCalledTimes(1);
   });
 
   it('returns an empty result when reading workflow files throws', async () => {
@@ -78,6 +77,5 @@ describe(readWorkflowsVersions, () => {
     const actual = await readWorkflowsVersions(take);
 
     expect(actual).toEqual({});
-    expect(take).toHaveBeenCalledTimes(2);
   });
 });

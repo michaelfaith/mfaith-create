@@ -6,26 +6,26 @@ import type { WorkflowsVersions } from '../Options.ts';
 export async function readWorkflowsVersions(take: TakeInput): Promise<WorkflowsVersions> {
   const workflowsVersions: WorkflowsVersions = {};
 
-  const allFiles = [];
+  let allFileContent: string[] = [];
 
   try {
-    const compositeActionFiles = await take(inputFromFiles, {
-      globPatterns: ['.github/actions/**/*.yml', '.github/actions/**/*.yaml'],
-    });
-    const workflowFiles = await take(inputFromFiles, {
-      globPatterns: ['.github/workflows/**/*.yml', '.github/workflows/**/*.yaml'],
-    });
-    if (Array.isArray(compositeActionFiles)) {
-      allFiles.push(...compositeActionFiles);
-    }
-    if (Array.isArray(workflowFiles)) {
-      allFiles.push(...workflowFiles);
-    }
+    allFileContent = (
+      await Promise.all([
+        take(inputFromFiles, {
+          globPatterns: ['.github/actions/**/*.yml', '.github/actions/**/*.yaml'],
+        }),
+        take(inputFromFiles, {
+          globPatterns: ['.github/workflows/**/*.yml', '.github/workflows/**/*.yaml'],
+        }),
+      ])
+    )
+      .flat()
+      .filter((file): file is string => typeof file === 'string');
   } catch {
     // Swallow errors, as we want to continue processing even if some files are missing or unreadable
   }
 
-  for (const file of allFiles) {
+  for (const file of allFileContent) {
     for (const match of file.matchAll(/uses:\s*(\w.+)/g)) {
       const [, uses] = match;
       collectUses(uses);
