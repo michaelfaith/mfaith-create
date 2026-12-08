@@ -1,6 +1,7 @@
 import type { Preset } from 'bingo-stratum';
 
 import { base } from '../base.ts';
+import { consoleFailTest } from '../blocks/consoleFailTest.ts';
 import { cspell } from '../blocks/cspell.ts';
 import { eslintComments } from '../blocks/eslintComments.ts';
 import { eslintJsdoc } from '../blocks/eslintJsdoc.ts';
@@ -24,6 +25,7 @@ export const presetEverything: Preset<OptionsShape> = base.createPreset({
   },
   blocks: [
     ...presetCommon.blocks,
+    consoleFailTest,
     cspell,
     eslintComments,
     eslintJsdoc,

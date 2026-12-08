@@ -71,9 +71,6 @@ Add the `--coverage` flag to compute test coverage and place reports in the `cov
 pnpm run test --coverage
 ```
 
-Note that [console-fail-test](https://github.com/JoshuaKGoldberg/console-fail-test) is enabled for all test runs.
-Calls to `console.log`, `console.warn`, and other console methods will cause a test to fail.
-
 ### Debugging Tests
 
 We recommend using the official [Vitest VSCode extension](https://marketplace.visualstudio.com/items?itemName=vitest.explorer) to run and / or debug individual tests (or entire test suites).

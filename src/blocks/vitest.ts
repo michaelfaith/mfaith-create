@@ -105,9 +105,7 @@ export const vitest: BlockWithProps<VitestProps> = base.createBlock({
 
     const nodeVersions = getNodeMatrixVersions(node.supported);
 
-    const dedupedSetupFiles = Array.from(
-      new Set(['console-fail-test/setup', ...setupFiles]),
-    ).sort();
+    const dedupedSetupFiles = Array.from(new Set(setupFiles)).sort();
 
     return {
       extensions: [
@@ -130,10 +128,6 @@ Add the \`--coverage\` flag to compute test coverage and place reports in the \`
 \`\`\`shell
 pnpm run test --coverage
 \`\`\`
-
-Note that [console-fail-test](https://github.com/JoshuaKGoldberg/console-fail-test) is enabled for all test runs.
-Calls to \`console.log\`, \`console.warn\`, and other console methods will cause a test to fail.
-
 
 		`,
               innerSections: [
@@ -271,7 +265,6 @@ describe(greet, () => {
             devDependencies: getPackageDependencies(
               '@vitest/coverage-v8',
               '@vitest/eslint-plugin',
-              'console-fail-test',
               'vitest',
             ),
             scripts: {
