@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.2](https://github.com/michaelfaith/mfaith-create/compare/v0.12.1...v0.12.2) (2026-12-08)
+
+
+### 🚀 Features
+
+* **ConsoleFailTest:** break out the installation of `console-fail-test` to its own block ([#694](https://github.com/michaelfaith/mfaith-create/issues/694)) ([795c4cd](https://github.com/michaelfaith/mfaith-create/commit/795c4cd2847ef16d1ccd7ba695c0e86eeea2a1d5))
+* **Vitest:** add `setupFiles` prop to allow custom config setup ([#692](https://github.com/michaelfaith/mfaith-create/issues/692)) ([ed2b49f](https://github.com/michaelfaith/mfaith-create/commit/ed2b49f3c2293b020a4e2e3287b234da06d1f99e))
+
+
+### 🏁 Performance Improvements
+
+* replace `semver` with `verkit` ([#682](https://github.com/michaelfaith/mfaith-create/issues/682)) ([97054ec](https://github.com/michaelfaith/mfaith-create/commit/97054ec1e39666e148e07c394885d5e4e85a85c8))
+
 ## [0.12.1](https://github.com/michaelfaith/mfaith-create/compare/v0.12.0...v0.12.1) (2026-12-05)
 
 
