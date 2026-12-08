@@ -1,19 +1,23 @@
 import type { TakeInput } from 'bingo';
-
-import { inputFromOctokit } from '../inputs/inputFromOctokit.ts';
+import { inputFromOctokit } from 'input-from-octokit';
 
 export async function readRulesetId(
   take: TakeInput,
   getOwner: () => Promise<string | undefined>,
   getRepository: () => Promise<string | undefined>,
 ): Promise<string | undefined> {
-  const rulesets = (await take(inputFromOctokit, {
-    endpoint: 'GET /repos/{owner}/{repo}/rulesets',
-    options: {
-      owner: await getOwner(),
-      repo: await getRepository(),
-    },
-  })) as undefined | { id: string; name: string }[];
+  const [owner, repository] = await Promise.all([getOwner(), getRepository()]);
+
+  const rulesets =
+    owner && repository
+      ? ((await take(inputFromOctokit, {
+          endpoint: 'GET /repos/{owner}/{repo}/rulesets',
+          options: {
+            owner,
+            repo: repository,
+          },
+        })) as undefined | { id: string; name: string }[])
+      : undefined;
 
   return rulesets?.find((ruleset) => ruleset.name === 'Branch protection for main')?.id;
 }

@@ -1,7 +1,7 @@
 import { githubDefaultLabels } from 'github-default-labels';
+import { inputFromOctokit } from 'input-from-octokit';
 import { describe, expect, it, vi } from 'vitest';
 
-import { inputFromOctokit } from '../inputs/inputFromOctokit.ts';
 import { readExistingLabels } from './readExistingLabels.ts';
 
 const owner = 'TestOwner';

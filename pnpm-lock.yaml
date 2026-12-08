@@ -230,6 +230,9 @@ importers:
       input-from-file-json:
         specifier: ^0.8.1
         version: 0.8.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
+      input-from-octokit:
+        specifier: ^0.5.0
+        version: 0.5.0(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
       input-from-script:
         specifier: ^0.9.1
         version: 0.9.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7)
@@ -2506,6 +2509,16 @@ packages:
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       bingo: ^0.17.1
+      zod: ^4.4.3
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
+  input-from-octokit@0.5.0:
+    resolution: {integrity: sha512-zXKOATECYfy+aSFOrnKe/tDVMf607K/ZtO6NCpbKfHdS16+rdDhRK/WfYgB3YWQTn7flyfzZktnfwrzf7jSDZw==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+    peerDependencies:
+      bingo: ^0.17.0
       zod: ^4.4.3
     peerDependenciesMeta:
       zod:
@@ -5839,6 +5852,14 @@ snapshots:
   input-from-file@0.9.1(bingo@0.17.2(zod@4.6.7))(zod@4.6.7):
     dependencies:
       bingo: 0.17.2(zod@4.6.7)
+    optionalDependencies:
+      zod: 4.6.7
+
+  input-from-octokit@0.5.0(bingo@0.17.2(zod@4.6.7))(zod@4.6.7):
+    dependencies:
+      '@octokit/types': 18.0.0
+      bingo: 0.17.2(zod@4.6.7)
+      bingo-requests: 0.8.0
     optionalDependencies:
       zod: 4.6.7
 
