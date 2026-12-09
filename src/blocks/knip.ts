@@ -62,7 +62,7 @@ export const knip: BlockWithProps<KnipProps> = base.createBlock({
           jobs: [
             {
               name: 'Knip',
-              steps: [{ run: 'pnpm knip' }],
+              steps: [{ run: 'pnpm build' }, { run: 'pnpm knip' }, { run: 'pnpm knip --strict' }],
             },
           ],
         }),
@@ -88,7 +88,16 @@ const config: KnipConfig = ${JSON.stringify({
             interface: true,
             type: true,
           },
-          project: project?.sort(),
+          project: project?.sort((a: string, b: string) => {
+            const aStartsWithBang = a.startsWith('!');
+            const bStartsWithBang = b.startsWith('!');
+
+            if (aStartsWithBang !== bStartsWithBang) {
+              return aStartsWithBang ? 1 : -1;
+            }
+
+            return a.localeCompare(b);
+          }),
           treatConfigHintsAsErrors: true,
         })};
 

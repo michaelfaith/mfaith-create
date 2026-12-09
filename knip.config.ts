@@ -12,7 +12,7 @@ const config: KnipConfig = {
     'trash-cli',
   ],
   ignoreExportsUsedInFile: { interface: true, type: true },
-  project: ['src/**/*.ts'],
+  project: ['src/**/*.ts!', '!src/blocks/options.fakes.ts!'],
   treatConfigHintsAsErrors: true,
 };
 
