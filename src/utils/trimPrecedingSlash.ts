@@ -1,3 +1,3 @@
-export function trimPrecedingSlash(filePath: string | undefined): string | undefined {
-  return filePath?.replace(/^\.\//, '');
+export function trimPrecedingSlash(filePath: string): string {
+  return filePath.replace(/^\.\//, '');
 }

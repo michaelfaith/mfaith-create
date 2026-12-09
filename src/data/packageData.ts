@@ -18,7 +18,7 @@ export function getPackageDevDependencies(...names: string[]): Record<string, st
   );
 }
 
-export function getPackageDependency(name: string): string {
+function getPackageDependency(name: string): string {
   const version = getPackageInner('devDependencies', name) ?? getPackageInner('dependencies', name);
 
   if (!version) {
@@ -28,7 +28,7 @@ export function getPackageDependency(name: string): string {
   return version;
 }
 
-export function getVersionForDevDependency(name: string): string {
+function getVersionForDevDependency(name: string): string {
   return getPackageDependency(name).replace(/^[\^~]/, '');
 }
 
