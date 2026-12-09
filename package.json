@@ -102,7 +102,7 @@
     "eslint-plugin-yml": "3.10.1",
     "execa": "10.2.1",
     "jiti": "2.7.0",
-    "knip": "6.52.0",
+    "knip": "6.53.0",
     "lint-staged": "17.7.0",
     "oxfmt": "0.81.0",
     "pkg-pr-new": "0.0.95",
