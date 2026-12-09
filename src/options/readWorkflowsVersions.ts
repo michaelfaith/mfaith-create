@@ -6,23 +6,23 @@ import type { WorkflowsVersions } from '../Options.ts';
 export async function readWorkflowsVersions(take: TakeInput): Promise<WorkflowsVersions> {
   const workflowsVersions: WorkflowsVersions = {};
 
-  let allFileContent: string[] = [];
+  let allFileContent: string[] | Error;
 
   try {
-    allFileContent = (
-      await Promise.all([
-        take(inputFromFiles, {
-          globPatterns: ['.github/actions/**/*.yml', '.github/actions/**/*.yaml'],
-        }),
-        take(inputFromFiles, {
-          globPatterns: ['.github/workflows/**/*.yml', '.github/workflows/**/*.yaml'],
-        }),
-      ])
-    )
-      .flat()
-      .filter((file): file is string => typeof file === 'string');
+    allFileContent = await take(inputFromFiles, {
+      globPatterns: [
+        '.github/actions/**/*.yml',
+        '.github/actions/**/*.yaml',
+        '.github/workflows/**/*.yml',
+        '.github/workflows/**/*.yaml',
+      ],
+    });
   } catch {
-    // Swallow errors, as we want to continue processing even if some files are missing or unreadable
+    return workflowsVersions;
+  }
+
+  if (!Array.isArray(allFileContent)) {
+    return workflowsVersions;
   }
 
   for (const file of allFileContent) {
