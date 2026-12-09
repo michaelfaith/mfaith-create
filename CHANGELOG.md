@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.3](https://github.com/michaelfaith/mfaith-create/compare/v0.12.2...v0.12.3) (2026-12-09)
+
+
+### 🚀 Features
+
+* **Knip:** add a build and run with `strict` to the knip job in CI ([#702](https://github.com/michaelfaith/mfaith-create/issues/702)) ([6176f53](https://github.com/michaelfaith/mfaith-create/commit/6176f53f207ed36f81f1f5de111d8e979c74012c))
+
 ## [0.12.2](https://github.com/michaelfaith/mfaith-create/compare/v0.12.1...v0.12.2) (2026-12-08)
 
 
