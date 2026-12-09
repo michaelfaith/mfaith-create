@@ -140,7 +140,7 @@ greet('Hello, world! ${options.emoji}');
           jobs: [{ name: 'Type Check', steps: [{ run: 'pnpm tsc' }] }],
         }),
         knip({
-          project: ['src/**/*.ts'],
+          project: ['src/**/*.ts!'],
         }),
         packageJson({
           properties: {

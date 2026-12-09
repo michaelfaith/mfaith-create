@@ -127,7 +127,7 @@ describe(typescript, () => {
             "block": "[Block Knip]",
             "props": {
               "project": [
-                "src/**/*.ts",
+                "src/**/*.ts!",
               ],
             },
           },
@@ -297,7 +297,7 @@ describe(typescript, () => {
             "block": "[Block Knip]",
             "props": {
               "project": [
-                "src/**/*.ts",
+                "src/**/*.ts!",
               ],
             },
           },
@@ -596,7 +596,7 @@ describe(typescript, () => {
             "block": "[Block Knip]",
             "props": {
               "project": [
-                "src/**/*.ts",
+                "src/**/*.ts!",
               ],
             },
           },

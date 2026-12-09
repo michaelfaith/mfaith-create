@@ -44,7 +44,13 @@ describe(knip, () => {
                   "name": "Knip",
                   "steps": [
                     {
+                      "run": "pnpm build",
+                    },
+                    {
                       "run": "pnpm knip",
+                    },
+                    {
+                      "run": "pnpm knip --strict",
                     },
                   ],
                 },
@@ -95,7 +101,7 @@ describe(knip, () => {
       props: {
         entry: ['src/index.ts'],
         ignoreDependencies: ['abc', 'def'],
-        project: ['src/**/*.ts'],
+        project: ['!src/blocks/options.fakes.ts!', 'src/**/*.ts!', '!src/**/*.tests..ts!'],
       },
       options: optionsBase,
     });
@@ -125,7 +131,13 @@ describe(knip, () => {
                   "name": "Knip",
                   "steps": [
                     {
+                      "run": "pnpm build",
+                    },
+                    {
                       "run": "pnpm knip",
+                    },
+                    {
+                      "run": "pnpm knip --strict",
                     },
                   ],
                 },
@@ -162,7 +174,7 @@ describe(knip, () => {
         "files": {
           "knip.config.ts": "import type { KnipConfig } from 'knip';
 
-      const config: KnipConfig = {"entry":["src/index.ts"],"ignoreDependencies":["abc","def"],"ignoreExportsUsedInFile":{"interface":true,"type":true},"project":["src/**/*.ts"],"treatConfigHintsAsErrors":true};
+      const config: KnipConfig = {"entry":["src/index.ts"],"ignoreDependencies":["abc","def"],"ignoreExportsUsedInFile":{"interface":true,"type":true},"project":["src/**/*.ts!","!src/**/*.tests..ts!","!src/blocks/options.fakes.ts!"],"treatConfigHintsAsErrors":true};
 
       export default config;
       ",
@@ -202,7 +214,13 @@ describe(knip, () => {
                   "name": "Knip",
                   "steps": [
                     {
+                      "run": "pnpm build",
+                    },
+                    {
                       "run": "pnpm knip",
+                    },
+                    {
+                      "run": "pnpm knip --strict",
                     },
                   ],
                 },

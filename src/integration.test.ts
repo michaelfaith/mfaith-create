@@ -136,6 +136,7 @@ If you're interested in learning more, see the 'getting started' docs on:
                 'remove-dependencies',
                 'trash-cli',
               ],
+              project: ['!src/blocks/options.fakes.ts!'],
             }),
             blockRenovate({
               packageRules: [
