@@ -9,7 +9,6 @@ vi.mock('../data/packageData.ts', () => ({
     Object.fromEntries(names.map((name) => [name, '1.2.3'])),
   getPackageDevDependencies: (...names: string[]) =>
     Object.fromEntries(names.map((name) => [name, '1.2.3'])),
-  getVersionForDevDependency: () => '1.2.3',
 }));
 
 describe(prettier, () => {

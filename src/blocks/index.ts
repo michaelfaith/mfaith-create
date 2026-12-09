@@ -39,7 +39,6 @@ export { pnpmWorkspace, type PnpmWorkspaceProps } from './pnpmWorkspace.ts';
 export { prettier, type PrettierProps } from './prettier.ts';
 export { prettierPluginSentencesPerLine } from './prettierPluginSentencesPerLine.ts';
 export { prPreviewRelease, type PrPreviewReleaseProps } from './prPreviewRelease.ts';
-export { publishConfig, type PublishConfigProps } from './publishConfig.ts';
 export { readme, type ReadmeProps } from './readme.ts';
 export { releasePlease, type ReleasePleaseProps } from './releasePlease.ts';
 export { renovate, type RenovateProps } from './renovate.ts';

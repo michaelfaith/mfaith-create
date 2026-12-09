@@ -4,7 +4,6 @@ import { trimPrecedingSlash } from './trimPrecedingSlash.ts';
 
 describe(trimPrecedingSlash, () => {
   test.each([
-    [undefined, undefined],
     ['', ''],
     ['a', 'a'],
     ['./a', 'a'],

@@ -1,11 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import {
-  getPackageDependencies,
-  getPackageDependency,
-  getPackageDevDependencies,
-  getVersionForDevDependency,
-} from './packageData.ts';
+import { getPackageDependencies, getPackageDevDependencies } from './packageData.ts';
 
 vi.mock('../../package.json', () => ({
   default: {
@@ -45,22 +40,6 @@ describe('packageData', () => {
       expect(act).toThrow(
         "'package-unknown' is neither in package.json's dependencies nor its devDependencies.",
       );
-    });
-  });
-
-  describe(getPackageDependency, () => {
-    it('returns the raw version string with prefix intact', () => {
-      expect(getPackageDependency('package-range-dep')).toBe('^0.0.3');
-    });
-  });
-
-  describe(getVersionForDevDependency, () => {
-    it('strips leading ^ or ~ range prefix', () => {
-      expect(getVersionForDevDependency('package-range-dep')).toBe('0.0.3');
-    });
-
-    it('leaves already pinned versions unchanged', () => {
-      expect(getVersionForDevDependency('package-dev-dep')).toBe('0.0.1');
     });
   });
 

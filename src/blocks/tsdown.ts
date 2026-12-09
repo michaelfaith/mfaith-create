@@ -7,6 +7,7 @@ import { base } from '../base.ts';
 import { getPackageDependencies } from '../data/packageData.ts';
 import { makeRelativePath } from '../utils/makeRelativePath.ts';
 import { srcToDist } from '../utils/srcToDist.ts';
+import { trimPrecedingSlash } from '../utils/trimPrecedingSlash.ts';
 import type { BlockWithProps } from './Block.ts';
 import { cspell } from './cspell.ts';
 import { developmentDocs } from './developmentDocs.ts';
@@ -46,7 +47,6 @@ type Attw =
 const entrySchema = z.array(z.string());
 const additionalConfigSchema = z.record(z.string(), z.unknown());
 
-const relativePathRegex = /^\.\/(.*)$/;
 const srcPathRegex = /^(?:\.\/)?src\/(.+)$/;
 
 const entryKey = (input: string): string => {
@@ -133,12 +133,7 @@ export const tsdown: BlockWithProps<TsdownProps> = base.createBlock({
     const primaryEntry = 'src/index.ts';
     const distFilePath = makeRelativePath(srcToDist(primaryEntry));
 
-    const entries = Array.from(
-      new Set([
-        primaryEntry,
-        ...entry.map((filePath) => filePath.replace(relativePathRegex, '$1')),
-      ]),
-    );
+    const entries = Array.from(new Set([primaryEntry, ...entry.map(trimPrecedingSlash)]));
     const exclude =
       excludeFromExports &&
       Array.from(new Set(excludeFromExports.map((exclusion) => entryKey(exclusion))));
