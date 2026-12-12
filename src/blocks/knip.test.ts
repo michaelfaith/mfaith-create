@@ -85,9 +85,9 @@ describe(knip, () => {
           },
         ],
         "files": {
-          "knip.config.ts": "import type { KnipConfig } from 'knip';
+          "knip.config.ts": "import type { KnipConfiguration } from 'knip';
 
-      const config: KnipConfig = {"ignoreExportsUsedInFile":{"interface":true,"type":true},"treatConfigHintsAsErrors":true};
+      const config: KnipConfiguration = {"ignoreExportsUsedInFile":{"interface":true,"type":true},"treatConfigHintsAsErrors":true};
 
       export default config;
       ",
@@ -172,9 +172,9 @@ describe(knip, () => {
           },
         ],
         "files": {
-          "knip.config.ts": "import type { KnipConfig } from 'knip';
+          "knip.config.ts": "import type { KnipConfiguration } from 'knip';
 
-      const config: KnipConfig = {"entry":["src/index.ts"],"ignoreDependencies":["abc","def"],"ignoreExportsUsedInFile":{"interface":true,"type":true},"project":["src/**/*.ts!","!src/**/*.tests..ts!","!src/blocks/options.fakes.ts!"],"treatConfigHintsAsErrors":true};
+      const config: KnipConfiguration = {"entry":["src/index.ts"],"ignoreDependencies":["abc","def"],"ignoreExportsUsedInFile":{"interface":true,"type":true},"project":["src/**/*.ts!","!src/**/*.tests..ts!","!src/blocks/options.fakes.ts!"],"treatConfigHintsAsErrors":true};
 
       export default config;
       ",
@@ -267,9 +267,9 @@ describe(knip, () => {
           },
         ],
         "files": {
-          "knip.config.ts": "import type { KnipConfig } from 'knip';
+          "knip.config.ts": "import type { KnipConfiguration } from 'knip';
 
-      const config: KnipConfig = {"ignoreExportsUsedInFile":{"interface":true,"type":true},"treatConfigHintsAsErrors":true};
+      const config: KnipConfiguration = {"ignoreExportsUsedInFile":{"interface":true,"type":true},"treatConfigHintsAsErrors":true};
 
       export default config;
       ",

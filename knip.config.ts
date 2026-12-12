@@ -1,6 +1,6 @@
-import type { KnipConfig } from 'knip';
+import type { KnipConfiguration } from 'knip';
 
-const config: KnipConfig = {
+const config: KnipConfiguration = {
   entry: ['src/**/*.test.*'],
   ignoreDependencies: [
     '@all-contributors/cli',

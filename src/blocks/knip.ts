@@ -79,9 +79,9 @@ export const knip: BlockWithProps<KnipProps> = base.createBlock({
         }),
       ],
       files: {
-        'knip.config.ts': `import type { KnipConfig } from 'knip';
+        'knip.config.ts': `import type { KnipConfiguration } from 'knip';
 
-const config: KnipConfig = ${JSON.stringify({
+const config: KnipConfiguration = ${JSON.stringify({
           entry: entry?.sort(),
           ignoreDependencies,
           ignoreExportsUsedInFile: {
