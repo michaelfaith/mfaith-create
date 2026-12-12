@@ -33,7 +33,7 @@ export const codecov: BlockWithoutProps = base.createBlock({
         readme({
           badges: [
             {
-              alt: '🧪 Coverage',
+              alt: 'Code Coverage',
               href: `https://codecov.io/gh/${options.owner}/${options.repository}`,
               src: `https://img.shields.io/codecov/c/github/${options.owner}/${options.repository}?label=%F0%9F%A7%AA%20coverage`,
             },

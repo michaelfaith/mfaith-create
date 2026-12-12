@@ -18,7 +18,7 @@ describe(mitLicense, () => {
             "props": {
               "badges": [
                 {
-                  "alt": "📝 License: MIT",
+                  "alt": "License: MIT",
                   "href": "https://github.com/test-owner/test-repository/blob/main/LICENSE.md",
                   "src": "https://img.shields.io/badge/%F0%9F%93%9D_license-MIT-21bb42.svg",
                 },
