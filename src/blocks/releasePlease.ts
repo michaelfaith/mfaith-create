@@ -65,7 +65,7 @@ export const releasePlease: BlockWithProps<ReleasePleaseProps> = base.createBloc
             {
               alt: 'Package version on npmx',
               href: `https://npmx.dev/package/${options.packageName}`,
-              src: `https://npmx.dev/api/registry/badge/version/${options.packageName}?label=%F0%9F%93%A6%20npmx`,
+              src: `https://npmx.dev/api/registry/badge/version/${options.packageName}`,
             },
           ],
         }),

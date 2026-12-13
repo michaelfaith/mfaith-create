@@ -29,9 +29,9 @@ describe(codecov, () => {
             "props": {
               "badges": [
                 {
-                  "alt": "Code Coverage",
+                  "alt": "Test coverage",
                   "href": "https://codecov.io/gh/test-owner/test-repository",
-                  "src": "https://img.shields.io/codecov/c/github/test-owner/test-repository?label=%F0%9F%A7%AA%20coverage",
+                  "src": "https://img.shields.io/codecov/c/github/test-owner/test-repository?label=test%20coverage",
                 },
               ],
             },
@@ -84,9 +84,9 @@ describe(codecov, () => {
             "props": {
               "badges": [
                 {
-                  "alt": "Code Coverage",
+                  "alt": "Test coverage",
                   "href": "https://codecov.io/gh/test-owner/test-repository",
-                  "src": "https://img.shields.io/codecov/c/github/test-owner/test-repository?label=%F0%9F%A7%AA%20coverage",
+                  "src": "https://img.shields.io/codecov/c/github/test-owner/test-repository?label=test%20coverage",
                 },
               ],
             },

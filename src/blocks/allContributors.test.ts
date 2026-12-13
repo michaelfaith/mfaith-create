@@ -62,7 +62,7 @@ describe(allContributors, () => {
       	",
                   },
                   "href": "#contributors",
-                  "src": "https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-undefined-21bb42.svg",
+                  "src": "https://img.shields.io/github/all-contributors/test-owner/test-repository?style=flat-square&color=cba6f7",
                 },
               ],
               "sections": undefined,
@@ -71,7 +71,7 @@ describe(allContributors, () => {
         ],
         "files": {
           ".all-contributorsrc": "{
-        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
+        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/github/all-contributors/test-owner/test-repository?style=flat-square&color=cba6f7\\" /></a>",
         "commitType": "docs",
         "contributors": [],
         "contributorsPerLine": 7,
@@ -199,7 +199,7 @@ describe(allContributors, () => {
       	",
                   },
                   "href": "#contributors",
-                  "src": "https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-1-21bb42.svg",
+                  "src": "https://img.shields.io/github/all-contributors/michaelfaith/test-repository?style=flat-square&color=cba6f7",
                 },
               ],
               "sections": [
@@ -228,7 +228,7 @@ describe(allContributors, () => {
         ],
         "files": {
           ".all-contributorsrc": "{
-        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
+        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/github/all-contributors/michaelfaith/test-repository?style=flat-square&color=cba6f7\\" /></a>",
         "commitType": "docs",
         "contributors": [
           {
@@ -370,7 +370,7 @@ describe(allContributors, () => {
       	",
                   },
                   "href": "#contributors",
-                  "src": "https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-1-21bb42.svg",
+                  "src": "https://img.shields.io/github/all-contributors/test-owner/test-repository?style=flat-square&color=cba6f7",
                 },
               ],
               "sections": [
@@ -399,7 +399,7 @@ describe(allContributors, () => {
         ],
         "files": {
           ".all-contributorsrc": "{
-        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
+        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/github/all-contributors/test-owner/test-repository?style=flat-square&color=cba6f7\\" /></a>",
         "commitType": "docs",
         "contributors": [
           {

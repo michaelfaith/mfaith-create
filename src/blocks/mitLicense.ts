@@ -15,7 +15,7 @@ export const mitLicense: BlockWithoutProps = base.createBlock({
             {
               alt: 'License: MIT',
               href: `https://github.com/${options.owner}/${options.repository}/blob/main/LICENSE.md`,
-              src: 'https://img.shields.io/badge/%F0%9F%93%9D_license-MIT-21bb42.svg',
+              src: 'https://img.shields.io/badge/license-MIT-21bb42.svg',
             },
           ],
         }),
