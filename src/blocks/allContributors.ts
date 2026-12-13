@@ -63,7 +63,7 @@ export const allContributors: BlockWithoutProps = base.createBlock({
   <!-- prettier-ignore-end -->`,
               },
               href: '#contributors',
-              src: `https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-${contributions}-21bb42.svg`,
+              src: `https://img.shields.io/github/all-contributors/${options.owner}/${options.repository}?style=flat-square&color=cba6f7`,
             },
           ],
           sections: options.contributors
@@ -75,8 +75,7 @@ export const allContributors: BlockWithoutProps = base.createBlock({
         '.all-contributorsrc':
           JSON.stringify(
             {
-              badgeTemplate:
-                '	<a href="#contributors" target="_blank"><img alt="Contributors: <%= contributors.length %>" src="https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg" /></a>',
+              badgeTemplate: `	<a href="#contributors" target="_blank"><img alt="Contributors: <%= contributors.length %>" src="https://img.shields.io/github/all-contributors/${options.owner}/${options.repository}?style=flat-square&color=cba6f7" /></a>`,
               commitType: 'docs',
               contributors: options.contributors ?? [],
               contributorsPerLine: 7,
