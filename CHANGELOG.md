@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.12.4](https://github.com/michaelfaith/mfaith-create/compare/v0.12.3...v0.12.4) (2026-12-13)
+
+
+### 🩹 Bug Fixes
+
+* **deps:** update dependency git-url-parse to v17 ([#715](https://github.com/michaelfaith/mfaith-create/issues/715)) ([f21f55f](https://github.com/michaelfaith/mfaith-create/commit/f21f55fb0ade4f1fd5339f06a1d4b46632fba551))
+* **Knip:** use `KnipConfiguration` type instead of `KnipConfig` ([#720](https://github.com/michaelfaith/mfaith-create/issues/720)) ([63db3ff](https://github.com/michaelfaith/mfaith-create/commit/63db3ff66a980b168d9bba3c730f0f044fd54e66))
+* **multiple:** remove emojis from `alt` text on README badges ([#724](https://github.com/michaelfaith/mfaith-create/issues/724)) ([2f6c958](https://github.com/michaelfaith/mfaith-create/commit/2f6c95861882d9a73dd0c87bb63b3849e71e6152))
+
 ## [0.12.3](https://github.com/michaelfaith/mfaith-create/compare/v0.12.2...v0.12.3) (2026-12-09)
 
 
