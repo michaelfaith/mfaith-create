@@ -52,7 +52,7 @@ describe(allContributors, () => {
             "props": {
               "badges": [
                 {
-                  "alt": "👪 All Contributors: undefined",
+                  "alt": "Contributors: undefined",
                   "comments": {
                     "after": "
       <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -71,7 +71,7 @@ describe(allContributors, () => {
         ],
         "files": {
           ".all-contributorsrc": "{
-        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"👪 All Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
+        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
         "commitType": "docs",
         "contributors": [],
         "contributorsPerLine": 7,
@@ -189,7 +189,7 @@ describe(allContributors, () => {
             "props": {
               "badges": [
                 {
-                  "alt": "👪 All Contributors: 1",
+                  "alt": "Contributors: 1",
                   "comments": {
                     "after": "
       <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -228,7 +228,7 @@ describe(allContributors, () => {
         ],
         "files": {
           ".all-contributorsrc": "{
-        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"👪 All Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
+        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
         "commitType": "docs",
         "contributors": [
           {
@@ -360,7 +360,7 @@ describe(allContributors, () => {
             "props": {
               "badges": [
                 {
-                  "alt": "👪 All Contributors: 1",
+                  "alt": "Contributors: 1",
                   "comments": {
                     "after": "
       <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -399,7 +399,7 @@ describe(allContributors, () => {
         ],
         "files": {
           ".all-contributorsrc": "{
-        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"👪 All Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
+        "badgeTemplate": "\\t<a href=\\"#contributors\\" target=\\"_blank\\"><img alt=\\"Contributors: <%= contributors.length %>\\" src=\\"https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg\\" /></a>",
         "commitType": "docs",
         "contributors": [
           {

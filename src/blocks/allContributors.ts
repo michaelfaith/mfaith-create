@@ -53,7 +53,7 @@ export const allContributors: BlockWithoutProps = base.createBlock({
         readme({
           badges: [
             {
-              alt: `👪 All Contributors: ${contributions}`,
+              alt: `Contributors: ${contributions}`,
               comments: {
                 before: `<!-- prettier-ignore-start -->
 \t<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -76,7 +76,7 @@ export const allContributors: BlockWithoutProps = base.createBlock({
           JSON.stringify(
             {
               badgeTemplate:
-                '	<a href="#contributors" target="_blank"><img alt="👪 All Contributors: <%= contributors.length %>" src="https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg" /></a>',
+                '	<a href="#contributors" target="_blank"><img alt="Contributors: <%= contributors.length %>" src="https://img.shields.io/badge/%F0%9F%91%AA_all_contributors-<%= contributors.length %>-21bb42.svg" /></a>',
               commitType: 'docs',
               contributors: options.contributors ?? [],
               contributorsPerLine: 7,
