@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.12.5](https://github.com/michaelfaith/mfaith-create/compare/v0.12.4...v0.12.5) (2026-12-13)
+
+
+### 🩹 Bug Fixes
+
+* **AllContributors:** use the newer shield badge image ([#732](https://github.com/michaelfaith/mfaith-create/issues/732)) ([6cdfac2](https://github.com/michaelfaith/mfaith-create/commit/6cdfac25e1c47dfb07afb64c01b8652dbb7d1cf6))
+* **Codecov:** remove emoji from badge label text ([#732](https://github.com/michaelfaith/mfaith-create/issues/732) ([6cdfac2](https://github.com/michaelfaith/mfaith-create/commit/6cdfac25e1c47dfb07afb64c01b8652dbb7d1cf6))
+* **MITLicense:** remove emoji from badge label text ([#732](https://github.com/michaelfaith/mfaith-create/issues/732)) ([6cdfac2](https://github.com/michaelfaith/mfaith-create/commit/6cdfac25e1c47dfb07afb64c01b8652dbb7d1cf6))
+* **ReleasePlease:** remove emoji from npmx badge label text ([#732](https://github.com/michaelfaith/mfaith-create/issues/732)) ([6cdfac2](https://github.com/michaelfaith/mfaith-create/commit/6cdfac25e1c47dfb07afb64c01b8652dbb7d1cf6))
+
 ## [0.12.4](https://github.com/michaelfaith/mfaith-create/compare/v0.12.3...v0.12.4) (2026-12-13)
 
 
