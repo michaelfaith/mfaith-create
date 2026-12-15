@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.12.6](https://github.com/michaelfaith/mfaith-create/compare/v0.12.5...v0.12.6) (2026-12-15)
+
+
+### 🚀 Features
+
+* **GithubIssueTemplates:** add `types` prop and the ability to add issue `type` to each template ([#740](https://github.com/michaelfaith/mfaith-create/issues/740)) ([f7c559e](https://github.com/michaelfaith/mfaith-create/commit/f7c559e0128e09573797be1bd960e9595c7397af))
+
+
+### 🩹 Bug Fixes
+
+* **deps:** update bingo monorepo ([#738](https://github.com/michaelfaith/mfaith-create/issues/738)) ([552e416](https://github.com/michaelfaith/mfaith-create/commit/552e41633f512ae855486282586b39b231319404))
+
 ## [0.12.5](https://github.com/michaelfaith/mfaith-create/compare/v0.12.4...v0.12.5) (2026-12-13)
 
 
