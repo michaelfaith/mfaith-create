@@ -1,13 +1,67 @@
+import z from 'zod';
+
 import { base } from '../base.ts';
-import type { BlockWithoutProps } from './Block.ts';
+import { isPlainObject } from '../utils/isPlainObject.ts';
+import type { BlockWithProps } from './Block.ts';
 import { formatYaml } from './files/formatYaml.ts';
+import { intakeDirectoryOfYamlFiles } from './intake/intakeDirectoryOfYamlFiles.ts';
 import { removeFiles } from './removeFiles.ts';
 
-export const githubIssueTemplates: BlockWithoutProps = base.createBlock({
+const issueTemplateKinds = ['bug', 'documentation', 'feature', 'tooling'] as const;
+
+export type IssueTemplateKind = (typeof issueTemplateKinds)[number];
+
+const issueTemplateTypesSchema: z.ZodType<IssueTemplateTypes> = z
+  .object({
+    bug: z.string(),
+    documentation: z.string(),
+    feature: z.string(),
+    tooling: z.string(),
+  })
+  .partial();
+export type IssueTemplateTypes = Partial<Record<IssueTemplateKind, string>>;
+export interface GithubIssueTemplateProps {
+  types?: IssueTemplateTypes | undefined;
+}
+
+export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = base.createBlock({
   about: {
     name: 'GitHub Issue Templates',
   },
-  produce({ options }) {
+  props: {
+    types: issueTemplateTypesSchema.optional(),
+  },
+  intake({ files }) {
+    const githubDir = files['.github'];
+    if (!githubDir || Array.isArray(githubDir)) {
+      return undefined;
+    }
+
+    const issueTemplateDir = githubDir.ISSUE_TEMPLATE;
+    if (!issueTemplateDir || Array.isArray(issueTemplateDir)) {
+      return undefined;
+    }
+
+    const issueTemplates = intakeDirectoryOfYamlFiles(issueTemplateDir);
+    const issueTemplateEntries = Object.entries(issueTemplates);
+
+    // Using the issue template kind array to construct the props, for each kind
+    // match an issue template file that includes the kind name (e.g. `01-bug.yml`)
+    // and set the `type` from that files loaded object.
+    // If no match is found, return `undefined` for that kind.
+    return {
+      types: Object.fromEntries(
+        issueTemplateKinds.map((kind) => {
+          const matchedFile = issueTemplateEntries.find(([filePath]) =>
+            filePath.includes(kind),
+          )?.[1];
+          return [kind, isPlainObject(matchedFile) ? matchedFile.type : undefined];
+        }),
+      ),
+    };
+  },
+  produce({ options, props }) {
+    const { types } = props;
     return {
       files: {
         '.github': {
@@ -16,6 +70,7 @@ export const githubIssueTemplates: BlockWithoutProps = base.createBlock({
               name: '🐛 Bug',
               description: 'Report a bug trying to run the code',
               title: '🐛 Bug: <short description of the bug>',
+              type: types?.bug ?? 'Bug',
               labels: ['status: in discussion', 'type: bug'],
               body: [
                 {
@@ -79,6 +134,7 @@ export const githubIssueTemplates: BlockWithoutProps = base.createBlock({
               name: '📝 Documentation',
               description: 'Report a typo or missing area of documentation',
               title: '📝 Documentation: <short description of the request>',
+              type: types?.documentation,
               labels: ['area: documentation', 'status: in discussion'],
               body: [
                 {
@@ -122,6 +178,7 @@ export const githubIssueTemplates: BlockWithoutProps = base.createBlock({
               name: '🚀 Feature',
               description: 'Request that a new feature be added or an existing feature improved',
               title: '🚀 Feature: <short description of the feature>',
+              type: types?.feature ?? 'Feature',
               labels: ['status: in discussion', 'type: feature'],
               body: [
                 {
@@ -161,6 +218,7 @@ export const githubIssueTemplates: BlockWithoutProps = base.createBlock({
               name: '🛠 Tooling',
               description: 'Report a bug or request an enhancement in repository tooling',
               title: '🛠 Tooling: <short description of the change>',
+              type: types?.tooling,
               labels: ['area: tooling', 'status: in discussion'],
               body: [
                 {
