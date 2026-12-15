@@ -24,7 +24,7 @@ export { exports, type ExportsProps } from './exports.ts';
 export { funding } from './funding.ts';
 export { gitattributes, type GitattributesProps } from './gitattributes.ts';
 export { githubActionsCi, type GithubActionsCiProps } from './githubActionsCi.ts';
-export { githubIssueTemplates } from './githubIssueTemplates.ts';
+export { type GithubIssueTemplateProps, githubIssueTemplates } from './githubIssueTemplates.ts';
 export { githubPrTemplate } from './githubPrTemplate.ts';
 export { gitignore, type GitignoreProps } from './gitignore.ts';
 export { knip, type KnipProps } from './knip.ts';

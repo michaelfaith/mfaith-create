@@ -33,6 +33,7 @@ export {
   type GitattributesProps as BlockGitattributesProps,
   githubActionsCi as blockGithubActionsCi,
   type GithubActionsCiProps as BlockGithubActionsCiProps,
+  type GithubIssueTemplateProps as BlockGithubIssueTemplateProps,
   githubIssueTemplates as blockGithubIssueTemplates,
   githubPrTemplate as blockGithubPrTemplate,
   gitignore as blockGitignore,
