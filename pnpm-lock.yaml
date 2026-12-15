@@ -189,14 +189,14 @@ importers:
         specifier: ^8.67.0
         version: 8.75.0(supports-color@7.2.0)(typescript@6.0.3)
       bingo:
-        specifier: ^0.17.3
-        version: 0.17.3(zod@4.6.7)
+        specifier: ^0.18.0
+        version: 0.18.0(zod@4.6.7)
       bingo-fs:
         specifier: ^0.9.0
         version: 0.9.0
       bingo-stratum:
         specifier: ^0.12.1
-        version: 0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7))(zod@4.6.7)
+        version: 0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))(zod@4.6.7)
       cached-factory:
         specifier: ^0.3.0
         version: 0.3.0
@@ -222,17 +222,17 @@ importers:
         specifier: ^2.0.2
         version: 2.3.0
       input-from-file:
-        specifier: ^0.9.2
-        version: 0.9.2(bingo@0.17.3(zod@4.6.7))(zod@4.6.7)
+        specifier: ^0.10.0
+        version: 0.10.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7)
       input-from-file-json:
-        specifier: ^0.8.1
-        version: 0.8.1(bingo@0.17.3(zod@4.6.7))(zod@4.6.7)
+        specifier: ^0.9.0
+        version: 0.9.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7)
       input-from-octokit:
-        specifier: ^0.5.0
-        version: 0.5.0(bingo@0.17.3(zod@4.6.7))(zod@4.6.7)
+        specifier: ^0.6.0
+        version: 0.6.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7)
       input-from-script:
-        specifier: ^0.9.1
-        version: 0.9.1(bingo@0.17.3(zod@4.6.7))(zod@4.6.7)
+        specifier: ^0.10.0
+        version: 0.10.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7)
       js-yaml:
         specifier: ^5.0.0
         version: 5.6.0
@@ -325,11 +325,11 @@ importers:
         specifier: 0.8.0
         version: 0.8.0
       bingo-stratum-testers:
-        specifier: 0.9.0
-        version: 0.9.0(bingo-fs@0.9.0)(bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7))
+        specifier: 0.9.1
+        version: 0.9.1(bingo-fs@0.9.0)(bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))
       bingo-testers:
-        specifier: 0.11.0
-        version: 0.11.0(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7))
+        specifier: 0.12.0
+        version: 0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))
       console-fail-test:
         specifier: 0.10.0
         version: 0.10.0
@@ -957,6 +957,9 @@ packages:
 
   '@octokit/types@18.0.0':
     resolution: {integrity: sha512-l6bAF43PNxkJp6g+W4PjoUSSkxHomXw2nOum5CTftJz1NlV3vu93NImgOYtLf6CbBUb5j+fiuzW0PPQ5JTSvZA==}
+
+  '@octokit/types@19.0.0':
+    resolution: {integrity: sha512-+9fOnQk2MJT1nfEbahh9jyFpfdixnRaVA4c0nN/B+SEFjlhOU/c15efaO52aPEW2PyF98GNTjEhHxBYEme4hmA==}
 
   '@octokit/webhooks-methods@6.0.0':
     resolution: {integrity: sha512-MFlzzoDJVw/GcbfzVC1RLR36QqkTLUf79vLVO3D+xn7r0QgxnFoLZgtrzxiQErAjFUOdH6fas2KeQJ1yr/qaXQ==}
@@ -1627,9 +1630,6 @@ packages:
   '@types/parse-author@2.0.3':
     resolution: {integrity: sha512-pgRW2K/GVQoogylrGJXDl7PBLW9A6T4OOc9Hy9MLT5f7vgufK2GQ8FcfAbjFHR5HjcN9ByzuCczAORk49REqoA==}
 
-  '@types/parse-path@7.0.3':
-    resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
-
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
@@ -1844,14 +1844,14 @@ packages:
     resolution: {integrity: sha512-p0Y6WPRUdSrNAYPhdF+hr7FgaP4EbIhllA36uh1azHylzMVsPg9Ae+5FubjfSKbIL8ngJs1BL9irC3cMGigBzQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  bingo-stratum-testers@0.9.0:
-    resolution: {integrity: sha512-4BGE1w3/VrHPSXFMw4A0sqUvnZDgq4fAo4UBR5wv0tbfTPx2UtfwYVUVPZtiilMqdAenwXgoJU+G/10eo0v7Dg==}
+  bingo-stratum-testers@0.9.1:
+    resolution: {integrity: sha512-kemCy+YXhFkBTeK0AbltK4IBQ3szqxF/uBk7XnwVO62ceubMT+rNyrzBSQI2DU/G1TnHZdj+wkLrBzGFRlgdfg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      bingo: ^0.17.0
+      bingo: ^0.18.0
       bingo-fs: ^0.9.0
-      bingo-stratum: ^0.12.0
-      bingo-systems: ^0.10.0
+      bingo-stratum: ^0.12.3
+      bingo-systems: ^0.10.2
 
   bingo-stratum@0.12.3:
     resolution: {integrity: sha512-TN0kK2eAIEV/8Jy4Spr87oNheYwsY16uaE7RNueAdRHOLcfhAD086K6ipwlPAY1DOi2tH8duvb3W111vl5wu8A==}
@@ -1866,16 +1866,16 @@ packages:
     resolution: {integrity: sha512-D7h4TDhpp2hHeyE5bfpec1YezXbIV5+ZxCvfwxoSdv9pQsWLTAWB2cwVvoeht2JxGpik1uTG2mociHxevN9Cfw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  bingo-testers@0.11.0:
-    resolution: {integrity: sha512-3gsQPtZpqGifN6KcEzJ9lv68fegKhiaNWm4XMEMZB1JVh9/MRKbloTo9hS14CO1aLHiMkxWRWEp5uMfmfwG5Ug==}
+  bingo-testers@0.12.0:
+    resolution: {integrity: sha512-69UQugKqOOnKeW3ADa3NwcKU7NGT7KpcREd4FJYJbqgc6K09XYMrm9o1I4QaoohJXfgTaI6/KIBwOHv84X111w==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      bingo: ^0.17.0
+      bingo: ^0.18.0
       bingo-fs: ^0.9.0
-      bingo-systems: ^0.10.0
+      bingo-systems: ^0.10.2
 
-  bingo@0.17.3:
-    resolution: {integrity: sha512-cKSAU8mN3gB4hdPsW36FlcZXnbOb//Gao9gsMoECXBJ7tP17C5SE7gw+y1Sp6+b8NG+dxIlZyVcnrdWrCwFQ5A==}
+  bingo@0.18.0:
+    resolution: {integrity: sha512-/gBz+ksYS09dWr6a9+fFHYut3gtPscMfB6NBBtjv8MuG684oCo4H/dVAAUlPyih7Kam7fdj3VPHgu8WVT3y/5w==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
@@ -2454,14 +2454,8 @@ packages:
   git-hooks-list@4.2.1:
     resolution: {integrity: sha512-WNvqJjOxxs/8ZP9+DWdwWJ7cDsd60NHf39XnD82pDVrKO5q7xfPqpkK6hwEAmBa/ZSEE4IOoR75EzbbIuwGlMw==}
 
-  git-up@8.1.2:
-    resolution: {integrity: sha512-yx6ljzC+A6T+thY2Q7JEMCj+gAn3e8do1qlF4dbufLdUzCsjb/18rVLQ4dxD2Mjus+nnOX3/TAMOqfafo8rwYg==}
-
   git-up@9.0.0:
     resolution: {integrity: sha512-fWZCHJLfTUT27z8R3Sz4eBiD91oIqHjUIRdH4I+Rl7SyN6Wt3r2Q2SvUQVsueLwjJFBe47J5u0ndnYqYtl/VxQ==}
-
-  git-url-parse@16.1.1:
-    resolution: {integrity: sha512-LsklVS3TuMUSNSIpD71rU2tSNo7fOf9SDp6QJzUoN8R3KZZH/nVFn7q5kZIY7g0URpFIy4WcxluCc2Y0x2k38A==}
 
   git-url-parse@17.0.0:
     resolution: {integrity: sha512-S14YxdqBBTngZy0tQUMYqncr+l+OE3Y48KTvXHaxjB4Pha2FtH4Z5Aux/QeoWTqm4zj9JX6Qn46R4eZiLB+McA==}
@@ -2585,41 +2579,41 @@ packages:
     resolution: {integrity: sha512-IBTdIkzZNOpqm7q3dRqJvMaldXjDHWkEDfrwGEQTs5eaQMWV+djAhR+wahyNNMAa+qpbDUhBMVt4ZKNwpPm7xQ==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  input-from-file-json@0.8.1:
-    resolution: {integrity: sha512-nmNyDTSXaa3STzi79FdS8c9fpaAmr3Q6HqqRkn/H16jHm21gNgmbQqhz1sgNeUaPtKaUP/1cefjUsFrEImwy0w==}
+  input-from-file-json@0.9.0:
+    resolution: {integrity: sha512-7ADiMMd9SNFFWa/EvT4UAGbEWbM6ySINksC9yUuI6PfjxRfTqQw03QfJI89INIoIvf4pcADGmWY4rk+BaZfutw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      bingo: ^0.17.1
+      bingo: ^0.18.0
       zod: ^4.4.3
     peerDependenciesMeta:
       zod:
         optional: true
 
-  input-from-file@0.9.2:
-    resolution: {integrity: sha512-P7orQn/fPCM/a56luevS1qRy1GSSkgcR1jDCs72A+lJVOzbwH4CeCjtjB7arwp2padwcqQcRAk8TH5xNobxlYw==}
+  input-from-file@0.10.0:
+    resolution: {integrity: sha512-V4PJwjrYZhVk5zJTLqQ0zh0ePY0rthyAPMi7zGX5xhPid2Sm8tf5I9VZiLp+kZ3KdJsdb1uv8hjoNtWuB9R6PQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      bingo: ^0.17.3
+      bingo: ^0.18.0
       zod: ^4.4.3
     peerDependenciesMeta:
       zod:
         optional: true
 
-  input-from-octokit@0.5.0:
-    resolution: {integrity: sha512-zXKOATECYfy+aSFOrnKe/tDVMf607K/ZtO6NCpbKfHdS16+rdDhRK/WfYgB3YWQTn7flyfzZktnfwrzf7jSDZw==}
+  input-from-octokit@0.6.0:
+    resolution: {integrity: sha512-r51D/JgNgLmZ7NYkOlHceapIywsaGerzt3qahF/dyngSfWvD4TB+bmlp2kMULaQFFdZG966RZBQor5qhF0BGwQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      bingo: ^0.17.0
+      bingo: ^0.18.0
       zod: ^4.4.3
     peerDependenciesMeta:
       zod:
         optional: true
 
-  input-from-script@0.9.1:
-    resolution: {integrity: sha512-J7vwVjL5kysXB+1V/f19x77PD6T/oJkuHRU7r6SXOa/MhDv45626AhrjFE5tfX9b/ftkEplNHidbaq75ib9cxg==}
+  input-from-script@0.10.0:
+    resolution: {integrity: sha512-d4DuCVMUoizla2dex+aSFSukUBcVMzW0g4pOg15LlyT2+oOktKesCioHCu2nBvXE5InCIUFclVhGj3R1A2ggvA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      bingo: ^0.17.1
+      bingo: ^0.18.0
       zod: ^4.4.3
     peerDependenciesMeta:
       zod:
@@ -3204,10 +3198,6 @@ packages:
 
   parse-url@11.2.0:
     resolution: {integrity: sha512-9+UMPNA22KwB0B5otgv90VzicrMakxxM0uk63sACItrF4x/CuvC6u9pNze/sUJ3v+xvUtK8tNDFdk1wWHxdhtw==}
-    engines: {node: '>=14.13.0'}
-
-  parse-url@9.2.0:
-    resolution: {integrity: sha512-bCgsFI+GeGWPAvAiUv63ZorMeif3/U0zaXABGJbOWt5OH2KCaPHF6S+0ok4aqM9RuIPGyZdx9tR9l13PsW4AYQ==}
     engines: {node: '>=14.13.0'}
 
   parse5-htmlparser2-tree-adapter@7.1.0:
@@ -4564,6 +4554,10 @@ snapshots:
     dependencies:
       '@octokit/openapi-types': 29.0.1
 
+  '@octokit/types@19.0.0':
+    dependencies:
+      '@octokit/openapi-types': 30.0.0
+
   '@octokit/webhooks-methods@6.0.0': {}
 
   '@octokit/webhooks@14.4.0':
@@ -4935,8 +4929,6 @@ snapshots:
 
   '@types/parse-author@2.0.3': {}
 
-  '@types/parse-path@7.0.3': {}
-
   '@types/unist@3.0.3': {}
 
   '@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
@@ -5155,16 +5147,16 @@ snapshots:
     dependencies:
       '@octokit/types': 18.0.0
 
-  bingo-stratum-testers@0.9.0(bingo-fs@0.9.0)(bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7)):
+  bingo-stratum-testers@0.9.1(bingo-fs@0.9.0)(bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7)):
     dependencies:
-      bingo: 0.17.3(zod@4.6.7)
+      bingo: 0.18.0(zod@4.6.7)
       bingo-fs: 0.9.0
-      bingo-stratum: 0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7))(zod@4.6.7)
+      bingo-stratum: 0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))(zod@4.6.7)
       bingo-systems: 0.10.2
 
-  bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7))(zod@4.6.7):
+  bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.17.3(zod@4.6.7)
+      bingo: 0.18.0(zod@4.6.7)
       bingo-fs: 0.9.0
       bingo-systems: 0.10.2
       cached-factory: 0.3.0
@@ -5180,18 +5172,18 @@ snapshots:
       get-github-auth-token: 0.2.1
       octokit: 5.0.7
 
-  bingo-testers@0.11.0(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.17.3(zod@4.6.7)):
+  bingo-testers@0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7)):
     dependencies:
       '@vitest/utils': 5.1.2
       all-properties-lazy: 0.1.1
-      bingo: 0.17.3(zod@4.6.7)
+      bingo: 0.18.0(zod@4.6.7)
       bingo-fs: 0.9.0
       bingo-systems: 0.10.2
       octokit: 5.0.7
       tinyrainbow: 3.2.1
       without-undefined-properties: 0.1.3
 
-  bingo@0.17.3(zod@4.6.7):
+  bingo@0.18.0(zod@4.6.7):
     dependencies:
       '@clack/prompts': 1.9.0
       all-properties-lazy: 0.1.1
@@ -5201,7 +5193,7 @@ snapshots:
       cached-factory: 0.3.0
       call-id: 0.1.0
       get-github-auth-token: 0.2.1
-      git-url-parse: 16.1.1
+      git-url-parse: 17.0.0
       hash-object: 5.1.0
       hosted-git-info: 10.1.1
       new-github-repository: 0.4.1
@@ -5865,19 +5857,10 @@ snapshots:
 
   git-hooks-list@4.2.1: {}
 
-  git-up@8.1.2:
-    dependencies:
-      is-ssh: 1.4.2
-      parse-url: 9.2.0
-
   git-up@9.0.0:
     dependencies:
       is-ssh: 1.4.2
       parse-url: 11.2.0
-
-  git-url-parse@16.1.1:
-    dependencies:
-      git-up: 8.1.2
 
   git-url-parse@17.0.0:
     dependencies:
@@ -5989,30 +5972,30 @@ snapshots:
 
   ini@6.0.0: {}
 
-  input-from-file-json@0.8.1(bingo@0.17.3(zod@4.6.7))(zod@4.6.7):
+  input-from-file-json@0.9.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.17.3(zod@4.6.7)
-      input-from-file: 0.9.2(bingo@0.17.3(zod@4.6.7))(zod@4.6.7)
+      bingo: 0.18.0(zod@4.6.7)
+      input-from-file: 0.10.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
-  input-from-file@0.9.2(bingo@0.17.3(zod@4.6.7))(zod@4.6.7):
+  input-from-file@0.10.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.17.3(zod@4.6.7)
+      bingo: 0.18.0(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
-  input-from-octokit@0.5.0(bingo@0.17.3(zod@4.6.7))(zod@4.6.7):
+  input-from-octokit@0.6.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      '@octokit/types': 18.0.0
-      bingo: 0.17.3(zod@4.6.7)
+      '@octokit/types': 19.0.0
+      bingo: 0.18.0(zod@4.6.7)
       bingo-requests: 0.8.0
     optionalDependencies:
       zod: 4.6.7
 
-  input-from-script@0.9.1(bingo@0.17.3(zod@4.6.7))(zod@4.6.7):
+  input-from-script@0.10.0(bingo@0.18.0(zod@4.6.7))(zod@4.6.7):
     dependencies:
-      bingo: 0.17.3(zod@4.6.7)
+      bingo: 0.18.0(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
@@ -6812,11 +6795,6 @@ snapshots:
 
   parse-url@11.2.0:
     dependencies:
-      parse-path: 7.1.2
-
-  parse-url@9.2.0:
-    dependencies:
-      '@types/parse-path': 7.0.3
       parse-path: 7.1.2
 
   parse5-htmlparser2-tree-adapter@7.1.0:
