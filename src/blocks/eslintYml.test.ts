@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { eslintYml } from './eslintYml.ts';
 import { optionsBase } from './options.fakes.ts';
 
-describe('blockESLintYML', () => {
+describe(eslintYml, () => {
   test('production', () => {
     const creation = testBlock(eslintYml, {
       options: optionsBase,
@@ -19,8 +19,8 @@ describe('blockESLintYML', () => {
               "extensions": [
                 {
                   "extends": [
-                    "yml.configs['flat/standard']",
-                    "yml.configs['flat/prettier']",
+                    "yml.configs.standard",
+                    "yml.configs.prettier",
                   ],
                   "files": [
                     "**/*.{yml,yaml}",

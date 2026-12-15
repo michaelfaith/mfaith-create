@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { eslintPackageJson } from './eslintPackageJson.ts';
 import { optionsBase } from './options.fakes.ts';
 
-describe('blockESLintPackageJson', () => {
+describe(eslintPackageJson, () => {
   test('without mode', () => {
     const creation = testBlock(eslintPackageJson, {
       options: optionsBase,

@@ -12,7 +12,7 @@ export const eslintYml: BlockWithoutProps = base.createBlock({
         eslint({
           extensions: [
             {
-              extends: [`yml.configs['flat/standard']`, `yml.configs['flat/prettier']`],
+              extends: ['yml.configs.standard', 'yml.configs.prettier'],
               files: ['**/*.{yml,yaml}'],
               rules: {
                 'yml/file-extension': ['error', { extension: 'yml' }],
