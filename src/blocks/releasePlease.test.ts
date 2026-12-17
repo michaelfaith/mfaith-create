@@ -45,7 +45,7 @@ describe(releasePlease, () => {
                 {
                   "alt": "Package version on npmx",
                   "href": "https://npmx.dev/package/test-package-name",
-                  "src": "https://npmx.dev/api/registry/badge/version/test-package-name",
+                  "src": "https://npmx.dev/api/registry/badge/version/test-package-name?style=shieldsio",
                 },
               ],
             },
@@ -252,7 +252,7 @@ describe(releasePlease, () => {
                 {
                   "alt": "Package version on npmx",
                   "href": "https://npmx.dev/package/@test/create",
-                  "src": "https://npmx.dev/api/registry/badge/version/@test/create",
+                  "src": "https://npmx.dev/api/registry/badge/version/@test/create?style=shieldsio",
                 },
               ],
             },
@@ -469,7 +469,7 @@ describe(releasePlease, () => {
                 {
                   "alt": "Package version on npmx",
                   "href": "https://npmx.dev/package/test-package-name",
-                  "src": "https://npmx.dev/api/registry/badge/version/test-package-name",
+                  "src": "https://npmx.dev/api/registry/badge/version/test-package-name?style=shieldsio",
                 },
               ],
             },

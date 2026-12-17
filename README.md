@@ -9,7 +9,7 @@
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
   <!-- prettier-ignore-end -->
 	<a href="https://github.com/michaelfaith/mfaith-create/blob/main/LICENSE.md" target="_blank"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-21bb42.svg" /></a>
-	<a href="https://npmx.dev/package/@mfaith/create" target="_blank"><img alt="Package version on npmx" src="https://npmx.dev/api/registry/badge/version/@mfaith/create" /></a>
+	<a href="https://npmx.dev/package/@mfaith/create" target="_blank"><img alt="Package version on npmx" src="https://npmx.dev/api/registry/badge/version/@mfaith/create?style=shieldsio" /></a>
 	<a href="https://codecov.io/gh/michaelfaith/mfaith-create" target="_blank"><img alt="Test coverage" src="https://img.shields.io/codecov/c/github/michaelfaith/mfaith-create?label=test%20coverage" /></a>
 </p>
 
