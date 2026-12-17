@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.7](https://github.com/michaelfaith/mfaith-create/compare/v0.12.6...v0.12.7) (2026-12-17)
+
+
+### 🩹 Bug Fixes
+
+* **ESLintYML:** use configs without `flat/` prefix ([#742](https://github.com/michaelfaith/mfaith-create/issues/742)) ([6149d5f](https://github.com/michaelfaith/mfaith-create/commit/6149d5f03d11f5f7d887cfc14b0edd46bfa38081))
+* **ReleasePlease:** make npmx README badge style more aligned ([#750](https://github.com/michaelfaith/mfaith-create/issues/750)) ([599f564](https://github.com/michaelfaith/mfaith-create/commit/599f564bbf141791d6d424647af3e84373f21694))
+
 ## [0.12.6](https://github.com/michaelfaith/mfaith-create/compare/v0.12.5...v0.12.6) (2026-12-15)
 
 
