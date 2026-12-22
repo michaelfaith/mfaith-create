@@ -25,7 +25,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
         - 'apexskier/github-release-commenter@v1.4.1'
-        - 'googleapis/release-please-action@v5.0.2'
+        - 'googleapis/release-please-action@v5.0.3'
         - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
 dependencies:
     'actions-ecosystem/action-remove-labels@v1.3.0':
@@ -70,9 +70,9 @@ dependencies:
         repo_id: 200299178
         uses:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'googleapis/release-please-action@v5.0.2':
-        ref: 'v5.0.2'
-        commit: 'sha1-668c1de704f17c706ec89857d41bc761a4835d9a'
+    'googleapis/release-please-action@v5.0.3':
+        ref: 'v5.0.3'
+        commit: 'sha1-551209b7dd10cb61b2fbcdce28aa097d1e689759'
         owner_id: 16785467
         repo_id: 262236530
     'joshuakgoldberg/all-contributors-auto-action@v0.7.0':
