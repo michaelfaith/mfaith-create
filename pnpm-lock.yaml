@@ -201,8 +201,8 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0
       cspell-populate-words:
-        specifier: ^0.3.1
-        version: 0.3.4
+        specifier: ^0.4.0
+        version: 0.4.0
       deepmerge-ts:
         specifier: ^8.0.2
         version: 8.0.3
@@ -1934,8 +1934,8 @@ packages:
     resolution: {integrity: sha512-vSlOY5WQL+FtvZURR1RHbMKA13q1xfzylv7AObe4eX2zArZXPv5R+KxJ7dFNkQEX9onFkm7sExJ+FJ8LDyLY/w==}
     engines: {node: '>=22.18.0'}
 
-  cspell-populate-words@0.3.4:
-    resolution: {integrity: sha512-bXDhoQTrCK0NxJn6ER6AZreyJWhlLIEldwjWgteDRp+c0cnmOhABbaoa5XUEKKK/ksO1fkmxuHu4bI59cDGicg==}
+  cspell-populate-words@0.4.0:
+    resolution: {integrity: sha512-mBz0yC10KG467WwjNcWnrXwyz2Tk4yS5XA0gTAT4Wug9q84Sx/UTeDFGX5+6MHbdqGMceFvKbBL5ZtTyEKourw==}
     engines: {node: '>=22.18.0'}
     hasBin: true
 
@@ -3100,6 +3100,10 @@ packages:
     peerDependenciesMeta:
       '@clack/prompts':
         optional: true
+
+  parse-standard-args@0.6.0:
+    resolution: {integrity: sha512-2fFKoQGwUKj78wdv8hIR3xGXVMqDW6hwdLts7rZXn5dcpmFu1VAYAqDYOYutcDyRR6EFhFWk51UpZJ1PiO6U/A==}
+    engines: {node: '>=18.7.0'}
 
   parse-statements@1.0.11:
     resolution: {integrity: sha512-HlsyYdMBnbPQ9Jr/VgJ1YF4scnldvJpJxCVx6KgqPL4dxppsWrJHCIIxQXMJrqGnsRkNPATbeMJ8Yxu7JMsYcA==}
@@ -5233,9 +5237,11 @@ snapshots:
       vscode-uri: 3.2.0
       xdg-basedir: 5.1.0
 
-  cspell-populate-words@0.3.4:
+  cspell-populate-words@0.4.0:
     dependencies:
       cspell: 10.7.0
+      parse-standard-args: 0.6.0
+      zod: 4.6.7
 
   cspell-trie-lib@10.7.0(@cspell/cspell-types@10.7.0):
     dependencies:
@@ -6656,6 +6662,10 @@ snapshots:
       '@standard-schema/spec': 1.1.0
     optionalDependencies:
       '@clack/prompts': 1.9.0
+
+  parse-standard-args@0.6.0:
+    dependencies:
+      '@standard-schema/spec': 1.1.0
 
   parse-statements@1.0.11: {}
 
