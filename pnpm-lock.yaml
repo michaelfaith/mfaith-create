@@ -264,8 +264,8 @@ importers:
         specifier: ^9.0.0
         version: 9.0.2
       set-github-repository-labels:
-        specifier: ^0.2.3
-        version: 0.2.4
+        specifier: ^0.3.0
+        version: 0.3.0
       sort-keys:
         specifier: ^6.0.1
         version: 6.0.1
@@ -3327,8 +3327,8 @@ packages:
     resolution: {integrity: sha512-Nr8nl/K1oqxcSX5jle3/dDlQyej1DYzhoSTbWRMNECV/NTl5KTIjxhgElmn167PEAqgMEdaXMRQo7kaGbXUS5Q==}
     engines: {node: '>=22.14.0'}
 
-  set-github-repository-labels@0.2.4:
-    resolution: {integrity: sha512-ux0dinH19h4FpzSuBj4mLW1K9HaeLVJKTG2fTx2G5eF+BgaWLLosjZj879fnFA7Fo+EMJMdkHVbvxpjY5Qeevw==}
+  set-github-repository-labels@0.3.0:
+    resolution: {integrity: sha512-hyUKt6MoGSeKPqQ7aD9N9eJTOydPflm3OlHqd2Kb/I72WBIqpxpPqSrE0o33B0zyLwZk1nJfHN5n7UmVrnsNgA==}
     engines: {node: '>=20.0.0'}
     hasBin: true
 
@@ -6858,9 +6858,10 @@ snapshots:
 
   sentences-per-line@0.5.6: {}
 
-  set-github-repository-labels@0.2.4:
+  set-github-repository-labels@0.3.0:
     dependencies:
       octokit-from-auth: 0.3.4
+      parse-standard-args: 0.6.0
       throttled-queue: 2.1.4
       zod: 4.6.7
 
