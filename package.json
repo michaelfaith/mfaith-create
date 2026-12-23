@@ -103,7 +103,7 @@
     "execa": "10.2.1",
     "jiti": "2.7.0",
     "knip": "6.57.0",
-    "lint-staged": "17.7.0",
+    "lint-staged": "17.7.1",
     "oxfmt": "0.83.0",
     "pkg-pr-new": "0.0.96",
     "prettier": "3.10.3",
