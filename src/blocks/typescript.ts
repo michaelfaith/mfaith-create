@@ -165,6 +165,7 @@ greet('Hello, world! ${options.emoji}');
       files: {
         'tsconfig.json': JSON.stringify({
           compilerOptions: sortKeys({
+            allowImportingTsExtensions: true,
             declaration: true,
             isolatedDeclarations: true,
             isolatedModules: true,
@@ -172,7 +173,6 @@ greet('Hello, world! ${options.emoji}');
             moduleResolution: 'nodenext',
             noEmit: true,
             resolveJsonModule: true,
-            rewriteRelativeImportExtensions: true,
             skipLibCheck: true,
             strict: true,
             target: 'ES2024',
