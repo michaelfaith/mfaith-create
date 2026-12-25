@@ -166,7 +166,6 @@ greet('Hello, world! ${options.emoji}');
         'tsconfig.json': JSON.stringify({
           compilerOptions: sortKeys({
             declaration: true,
-            esModuleInterop: true,
             isolatedDeclarations: true,
             isolatedModules: true,
             module: 'nodenext',
