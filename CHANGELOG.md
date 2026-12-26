@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.12.8](https://github.com/michaelfaith/mfaith-create/compare/v0.12.7...v0.12.8) (2026-12-26)
+
+
+### 🩹 Bug Fixes
+
+* **deps:** update dependency cspell-populate-words to ^0.4.0 ([#766](https://github.com/michaelfaith/mfaith-create/issues/766)) ([3f2ef82](https://github.com/michaelfaith/mfaith-create/commit/3f2ef82108abf7a36ac062942dcc1fbb25937c31))
+* **deps:** update dependency set-github-repository-labels to ^0.3.0 ([#770](https://github.com/michaelfaith/mfaith-create/issues/770)) ([8ce4094](https://github.com/michaelfaith/mfaith-create/commit/8ce409406a596a7ae07fee9a0962e2b3aaff5ffb))
+* remove `esModuleInterop` and replace `rewriteRelativeImportExtensions` with `allowImportingTsExtensions` from generated tsconfig ([#782](https://github.com/michaelfaith/mfaith-create/issues/782)) ([f896367](https://github.com/michaelfaith/mfaith-create/commit/f89636791abec206fc80fc0f1f9679ae566300be))
+
 ## [0.12.7](https://github.com/michaelfaith/mfaith-create/compare/v0.12.6...v0.12.7) (2026-12-17)
 
 
