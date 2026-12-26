@@ -68,6 +68,8 @@ describe(githubIssueTemplates, () => {
 
       title: '📝 Documentation: <short description of the request>'
 
+      type: Chore
+
       labels:
         - 'area: documentation'
         - 'status: in discussion'
@@ -129,6 +131,8 @@ describe(githubIssueTemplates, () => {
       description: Report a bug or request an enhancement in repository tooling
 
       title: '🛠 Tooling: <short description of the change>'
+
+      type: Chore
 
       labels:
         - 'area: tooling'

@@ -134,7 +134,7 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
               name: '📝 Documentation',
               description: 'Report a typo or missing area of documentation',
               title: '📝 Documentation: <short description of the request>',
-              type: types?.documentation,
+              type: types?.documentation ?? 'Chore',
               labels: ['area: documentation', 'status: in discussion'],
               body: [
                 {
@@ -218,7 +218,7 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
               name: '🛠 Tooling',
               description: 'Report a bug or request an enhancement in repository tooling',
               title: '🛠 Tooling: <short description of the change>',
-              type: types?.tooling,
+              type: types?.tooling ?? 'Chore',
               labels: ['area: tooling', 'status: in discussion'],
               body: [
                 {
