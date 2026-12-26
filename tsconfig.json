@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "declaration": true,
-    "esModuleInterop": true,
     "isolatedDeclarations": true,
     "isolatedModules": true,
     "lib": ["ES2025"],
@@ -9,7 +9,6 @@
     "moduleResolution": "nodenext",
     "noEmit": true,
     "resolveJsonModule": true,
-    "rewriteRelativeImportExtensions": true,
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2024",

@@ -169,7 +169,7 @@ describe(typescript, () => {
           },
         ],
         "files": {
-          "tsconfig.json": "{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}",
+          "tsconfig.json": "{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}",
         },
       }
     `);
@@ -339,7 +339,7 @@ describe(typescript, () => {
           },
         ],
         "files": {
-          "tsconfig.json": "{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"strictBindCallApply":false,"target":"ES2024","types":["node"]},"include":["src"]}",
+          "tsconfig.json": "{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"strictBindCallApply":false,"target":"ES2024","types":["node"]},"include":["src"]}",
         },
       }
     `);
@@ -354,7 +354,7 @@ describe(typescript, () => {
     });
 
     expect(creation.files?.['tsconfig.json']).toMatchInlineSnapshot(
-      `"{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["scripts","src"]}"`,
+      `"{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["scripts","src"]}"`,
     );
   });
 
@@ -367,7 +367,7 @@ describe(typescript, () => {
     });
 
     expect(creation.files?.['tsconfig.json']).toMatchInlineSnapshot(
-      `"{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","outDir":"lib","resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"rootDir":"src","skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
+      `"{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","outDir":"lib","resolveJsonModule":true,"rootDir":"src","skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
     );
   });
 
@@ -395,7 +395,7 @@ describe(typescript, () => {
     });
 
     expect(creation.files?.['tsconfig.json']).toMatchInlineSnapshot(
-      `"{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"plugins":[{"name":"next"}],"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["next-env.d.ts","src"],"exclude":["node_modules"]}"`,
+      `"{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"plugins":[{"name":"next"}],"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["next-env.d.ts","src"],"exclude":["node_modules"]}"`,
     );
   });
 
@@ -414,7 +414,7 @@ describe(typescript, () => {
     });
 
     expect(creation.files?.['tsconfig.json']).toMatchInlineSnapshot(
-      `"{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"jsx":"preserve","module":"nodenext","moduleResolution":"bundler","noEmit":true,"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
+      `"{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"jsx":"preserve","module":"nodenext","moduleResolution":"bundler","noEmit":true,"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
     );
   });
 
@@ -434,7 +434,7 @@ describe(typescript, () => {
     });
 
     expect(creation.files?.['tsconfig.json']).toMatchInlineSnapshot(
-      `"{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"lib":["esnext","webworker","dom"],"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"plugins":[{"name":"next"},{"name":"typescript-plugin-css-modules"}],"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
+      `"{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"lib":["esnext","webworker","dom"],"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"plugins":[{"name":"next"},{"name":"typescript-plugin-css-modules"}],"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
     );
   });
 
@@ -474,7 +474,7 @@ describe(typescript, () => {
     });
 
     expect(creation.files?.['tsconfig.json']).toMatchInlineSnapshot(
-      `"{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"jsx":"preserve","module":"nodenext","moduleResolution":"nodenext","noEmit":true,"paths":{"a/*":["./a/*"],"b/*":["./b/*"]},"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
+      `"{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"jsx":"preserve","module":"nodenext","moduleResolution":"nodenext","noEmit":true,"paths":{"a/*":["./a/*"],"b/*":["./b/*"]},"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}"`,
     );
   });
 
@@ -646,7 +646,7 @@ describe(typescript, () => {
           },
         ],
         "files": {
-          "tsconfig.json": "{"compilerOptions":{"declaration":true,"esModuleInterop":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"rewriteRelativeImportExtensions":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}",
+          "tsconfig.json": "{"compilerOptions":{"allowImportingTsExtensions":true,"declaration":true,"isolatedDeclarations":true,"isolatedModules":true,"module":"nodenext","moduleResolution":"nodenext","noEmit":true,"resolveJsonModule":true,"skipLibCheck":true,"strict":true,"target":"ES2024","types":["node"]},"include":["src"]}",
         },
       }
     `);
