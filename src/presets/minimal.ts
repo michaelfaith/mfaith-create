@@ -15,6 +15,7 @@ import { githubIssueTemplates } from '../blocks/githubIssueTemplates.ts';
 import { githubPrTemplate } from '../blocks/githubPrTemplate.ts';
 import { gitignore } from '../blocks/gitignore.ts';
 import { mitLicense } from '../blocks/mitLicense.ts';
+import { organizationIssueTypes } from '../blocks/organizationIssueTypes.ts';
 import { oxfmt } from '../blocks/oxfmt.ts';
 import { packageJson } from '../blocks/packageJson.ts';
 import { pnpmWorkspace } from '../blocks/pnpmWorkspace.ts';
@@ -54,6 +55,7 @@ export const presetMinimal: Preset<OptionsShape> = base.createPreset({
     githubPrTemplate,
     gitignore,
     mitLicense,
+    organizationIssueTypes,
     packageJson,
     pnpmWorkspace,
     oxfmt,

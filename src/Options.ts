@@ -68,6 +68,37 @@ export interface Documentation {
 
 const emojiSchema = z.string();
 
+const issueTypeColors = [
+  'blue',
+  'gray',
+  'green',
+  'orange',
+  'pink',
+  'purple',
+  'red',
+  'yellow',
+] as const;
+export const issueTypeColorSchema: z.ZodType<IssueTypeColor> = z.enum(issueTypeColors);
+export type IssueTypeColor = (typeof issueTypeColors)[number];
+
+const issueTypeSchema: z.ZodType<IssueType> = z.object({
+  color: issueTypeColorSchema.optional(),
+  description: z.string().optional(),
+  id: z.number(),
+  isEnabled: z.boolean(),
+  name: z.string(),
+});
+export interface IssueType {
+  color?: IssueTypeColor | undefined;
+  description?: string | undefined;
+  id: number;
+  isEnabled: boolean;
+  name: string;
+}
+
+const existingIssueTypesSchema: z.ZodType<ExistingIssueTypes> = z.array(issueTypeSchema);
+export type ExistingIssueTypes = IssueType[];
+
 const labelSchema: z.ZodType<Label> = z.object({
   color: z.string(),
   description: z.string().optional(),
@@ -184,6 +215,9 @@ export const optionsShape: OptionsShape = {
   directory: directorySchema.describe('Directory to create the repository in'),
   documentation: documentationSchema.describe('additional docs to add to .md files'),
   emoji: emojiSchema.optional().describe('decorative emoji to use in descriptions and docs'),
+  existingIssueTypes: existingIssueTypesSchema
+    .optional()
+    .describe('existing issue types from the GitHub organization'),
   existingLabels: existingLabelsSchema
     .optional()
     .describe('existing labels from the GitHub repository'),
@@ -241,6 +275,7 @@ export type OptionsShape = {
   directory: z.ZodType<string>;
   documentation: z.ZodType<Documentation>;
   emoji: z.ZodOptional<z.ZodString>;
+  existingIssueTypes: z.ZodOptional<z.ZodType<ExistingIssueTypes>>;
   existingLabels: z.ZodOptional<z.ZodType<ExistingLabels>>;
   funding: z.ZodOptional<z.ZodString>;
   guide: z.ZodOptional<z.ZodType<GuideLink>>;
@@ -281,6 +316,7 @@ export type Options = InferredObject<OptionsShape>;
 //   author?: string | undefined;
 //   contributors?: Contributors | undefined;
 //   emoji?: string | undefined;
+//   existingIssueTypes?: ExistingIssueTypes | undefined;
 //   existingLabels?: ExistingLabels | undefined;
 //   funding?: string | undefined;
 //   guide?: GuideLink | undefined;

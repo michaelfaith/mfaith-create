@@ -41,6 +41,7 @@ This table summarizes each block and which base levels they're included in:
 | MIT License                        | `--add-mit-license`, `--exclude-mit-license`                                               | ✔️      | ✅     | 💯         |
 | ncc                                | `--add-ncc`, `--exclude-ncc`                                                               |         |        |            |
 | nvmrc                              | `--add-nvmrc`, `--exclude-nvmrc`                                                           |         |        | 💯         |
+| Organization Issue Types           | `--add-organization-issue-types`, `--exclude-organization-issue-types`                     | ✔️      | ✅     | 💯         |
 | Oxfmt                              | `--add-oxfmt`, `--exclude-oxfmt`                                                           | ✔️      | ✅     | 💯         |
 | Package JSON                       | `--add-package-json`, `--exclude-package-json`                                             | ✔️      | ✅     | 💯         |
 | pnpm Dedupe                        | `--add-pnpm-dedupe`, `--exclude-pnpm-dedupe`                                               |         | ✅     | 💯         |
@@ -162,7 +163,32 @@ In code, assorted repository documentation files for GitHub are created:
 On the GitHub repository, metadata will be populated:
 
 - [Issue labels](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels) for issue areas, statuses, and types.
+- [Organization issue types](#organization-issue-types) for administrative tasks, bugs, chores, and features, if the repository is owned by an organization.
 - [Repository settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features) such as [branch rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) and [squash merging PRs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges)
+
+#### Organization Issue Types
+
+If the repository is owned by an organization, `Admin`, `Bug`, `Chore`, and `Feature` [issue types](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types-in-an-organization) are created on that organization, or updated if they're different.
+Use the `issueTypes` prop in a [configuration file](./Configuration%20Files.md#extensions) to add more or change the defaults:
+
+```ts
+blockOrganizationIssueTypes({
+  issueTypes: [
+    { name: 'Bug', color: 'orange' },
+    { name: 'Epic', description: 'A large body of work', color: 'purple' },
+  ],
+});
+```
+
+Issue types are shared by every repository in the organization.
+Existing issue types that aren't listed are never deleted, but repositories that define the same issue type differently will overwrite each other's changes.
+Use `--exclude-organization-issue-types` in repositories that shouldn't manage them.
+
+Changing issue types requires being an administrator of the organization and having a token with the `admin:org` scope:
+
+```shell
+gh auth refresh --scopes admin:org
+```
 
 ### Type Checking
 

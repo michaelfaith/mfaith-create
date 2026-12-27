@@ -32,6 +32,10 @@ export { lintPr } from './lintPr.ts';
 export { mitLicense } from './mitLicense.ts';
 export { ncc, type NccProps } from './ncc.ts';
 export { nvmrc } from './nvmrc.ts';
+export {
+  organizationIssueTypes,
+  type OrganizationIssueTypesProps,
+} from './organizationIssueTypes.ts';
 export { oxfmt, type OxfmtProps } from './oxfmt.ts';
 export { packageJson, type PackageJsonProps } from './packageJson.ts';
 export { pnpmDedupe } from './pnpmDedupe.ts';

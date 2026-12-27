@@ -45,6 +45,8 @@ export {
   ncc as blockNcc,
   type NccProps as BlockNccProps,
   nvmrc as blockNvmrc,
+  organizationIssueTypes as blockOrganizationIssueTypes,
+  type OrganizationIssueTypesProps as BlockOrganizationIssueTypesProps,
   oxfmt as blockOxfmt,
   type OxfmtProps as BlockOxfmtProps,
   packageJson as blockPackageJson,
