@@ -1,9 +1,9 @@
 import { testBlock } from 'bingo-stratum-testers';
 import { describe, expect, it } from 'vitest';
 
-import type { IssueType } from '../Options.ts';
+import type { ExistingIssueTypes, IssueType } from '../Options.ts';
+import { issueTypes } from './issueTypes.ts';
 import { optionsBase } from './options.fakes.ts';
-import { organizationIssueTypes } from './organizationIssueTypes.ts';
 
 const existingAdmin: IssueType = {
   color: 'purple',
@@ -35,9 +35,16 @@ const existingFeature: IssueType = {
 };
 const existingDefaults = [existingAdmin, existingBug, existingChore, existingFeature];
 
-describe(organizationIssueTypes, () => {
+function createOptions(
+  existingIssueTypes: IssueType[],
+  ownerType: ExistingIssueTypes['ownerType'] = 'organization',
+) {
+  return { ...optionsBase, existingIssueTypes: { issueTypes: existingIssueTypes, ownerType } };
+}
+
+describe(issueTypes, () => {
   it('does not send requests when existing issue types are unavailable', () => {
-    const creation = testBlock(organizationIssueTypes, {
+    const creation = testBlock(issueTypes, {
       props: { issueTypes: [{ name: 'Epic' }] },
       options: optionsBase,
     });
@@ -46,8 +53,8 @@ describe(organizationIssueTypes, () => {
   });
 
   it('creates the default issue types when the organization has none', () => {
-    const creation = testBlock(organizationIssueTypes, {
-      options: { ...optionsBase, existingIssueTypes: [] },
+    const creation = testBlock(issueTypes, {
+      options: createOptions([]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
@@ -107,35 +114,29 @@ describe(organizationIssueTypes, () => {
   });
 
   it('does not send requests when existing issue types match', () => {
-    const creation = testBlock(organizationIssueTypes, {
-      options: { ...optionsBase, existingIssueTypes: existingDefaults },
+    const creation = testBlock(issueTypes, {
+      options: createOptions(existingDefaults),
     });
 
     expect(creation).toEqual({ requests: [] });
   });
 
   it('leaves existing issue types that are not listed alone', () => {
-    const creation = testBlock(organizationIssueTypes, {
-      options: {
-        ...optionsBase,
-        existingIssueTypes: [...existingDefaults, { id: 4, isEnabled: true, name: 'Task' }],
-      },
+    const creation = testBlock(issueTypes, {
+      options: createOptions([...existingDefaults, { id: 4, isEnabled: true, name: 'Task' }]),
     });
 
     expect(creation).toEqual({ requests: [] });
   });
 
   it('only updates the existing issue types that differ', () => {
-    const creation = testBlock(organizationIssueTypes, {
-      options: {
-        ...optionsBase,
-        existingIssueTypes: [
-          existingAdmin,
-          { ...existingBug, color: 'pink', name: 'bug' },
-          existingChore,
-          existingFeature,
-        ],
-      },
+    const creation = testBlock(issueTypes, {
+      options: createOptions([
+        existingAdmin,
+        { ...existingBug, color: 'pink', name: 'bug' },
+        existingChore,
+        existingFeature,
+      ]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
@@ -160,9 +161,9 @@ describe(organizationIssueTypes, () => {
   });
 
   it('creates additional issue types from props', () => {
-    const creation = testBlock(organizationIssueTypes, {
+    const creation = testBlock(issueTypes, {
       props: { issueTypes: [{ color: 'purple', isEnabled: false, name: 'Epic' }] },
-      options: { ...optionsBase, existingIssueTypes: existingDefaults },
+      options: createOptions(existingDefaults),
     });
 
     expect(creation).toMatchInlineSnapshot(`
@@ -186,9 +187,9 @@ describe(organizationIssueTypes, () => {
   });
 
   it('overrides only the specified properties of a default issue type from props', () => {
-    const creation = testBlock(organizationIssueTypes, {
+    const creation = testBlock(issueTypes, {
       props: { issueTypes: [{ color: 'orange', name: 'Bug' }] },
-      options: { ...optionsBase, existingIssueTypes: existingDefaults },
+      options: createOptions(existingDefaults),
     });
 
     expect(creation).toMatchInlineSnapshot(`
@@ -212,16 +213,52 @@ describe(organizationIssueTypes, () => {
     `);
   });
 
-  it('keeps existing values for properties that are not specified', () => {
-    const creation = testBlock(organizationIssueTypes, {
-      props: { issueTypes: [{ color: 'green', name: 'Epic' }] },
-      options: {
-        ...optionsBase,
-        existingIssueTypes: [
-          ...existingDefaults,
-          { color: 'gray', description: 'Big work', id: 4, isEnabled: false, name: 'Epic' },
+  it('uses the user endpoints when the owner is a user', () => {
+    const creation = testBlock(issueTypes, {
+      options: createOptions(
+        [existingAdmin, { ...existingBug, color: 'pink' }, existingFeature],
+        'user',
+      ),
+    });
+
+    expect(creation).toMatchInlineSnapshot(`
+      {
+        "requests": [
+          {
+            "endpoint": "PUT /user/issue-types/{issue_type_id}",
+            "id": "update issue type 'Bug'",
+            "parameters": {
+              "color": "red",
+              "description": "An unexpected problem or behavior",
+              "is_enabled": true,
+              "issue_type_id": 1,
+              "name": "Bug",
+            },
+            "type": "octokit",
+          },
+          {
+            "endpoint": "POST /user/issue-types",
+            "id": "create issue type 'Chore'",
+            "parameters": {
+              "color": "yellow",
+              "description": "Not a user facing change",
+              "is_enabled": true,
+              "name": "Chore",
+            },
+            "type": "octokit",
+          },
         ],
-      },
+      }
+    `);
+  });
+
+  it('keeps existing values for properties that are not specified', () => {
+    const creation = testBlock(issueTypes, {
+      props: { issueTypes: [{ color: 'green', name: 'Epic' }] },
+      options: createOptions([
+        ...existingDefaults,
+        { color: 'gray', description: 'Big work', id: 4, isEnabled: false, name: 'Epic' },
+      ]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
@@ -246,15 +283,12 @@ describe(organizationIssueTypes, () => {
   });
 
   it('keeps the existing color when it is not specified', () => {
-    const creation = testBlock(organizationIssueTypes, {
+    const creation = testBlock(issueTypes, {
       props: { issueTypes: [{ description: 'Bigger work', name: 'Epic' }] },
-      options: {
-        ...optionsBase,
-        existingIssueTypes: [
-          ...existingDefaults,
-          { color: 'gray', description: 'Big work', id: 4, isEnabled: true, name: 'Epic' },
-        ],
-      },
+      options: createOptions([
+        ...existingDefaults,
+        { color: 'gray', description: 'Big work', id: 4, isEnabled: true, name: 'Epic' },
+      ]),
     });
 
     expect(creation).toMatchInlineSnapshot(`

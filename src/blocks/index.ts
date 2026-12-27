@@ -27,15 +27,12 @@ export { githubActionsCi, type GithubActionsCiProps } from './githubActionsCi.ts
 export { type GithubIssueTemplateProps, githubIssueTemplates } from './githubIssueTemplates.ts';
 export { githubPrTemplate } from './githubPrTemplate.ts';
 export { gitignore, type GitignoreProps } from './gitignore.ts';
+export { issueTypes, type IssueTypesProps } from './issueTypes.ts';
 export { knip, type KnipProps } from './knip.ts';
 export { lintPr } from './lintPr.ts';
 export { mitLicense } from './mitLicense.ts';
 export { ncc, type NccProps } from './ncc.ts';
 export { nvmrc } from './nvmrc.ts';
-export {
-  organizationIssueTypes,
-  type OrganizationIssueTypesProps,
-} from './organizationIssueTypes.ts';
 export { oxfmt, type OxfmtProps } from './oxfmt.ts';
 export { packageJson, type PackageJsonProps } from './packageJson.ts';
 export { pnpmDedupe } from './pnpmDedupe.ts';

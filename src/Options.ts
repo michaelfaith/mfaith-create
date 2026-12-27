@@ -96,8 +96,15 @@ export interface IssueType {
   name: string;
 }
 
-const existingIssueTypesSchema: z.ZodType<ExistingIssueTypes> = z.array(issueTypeSchema);
-export type ExistingIssueTypes = IssueType[];
+const existingIssueTypesSchema: z.ZodType<ExistingIssueTypes> = z.object({
+  issueTypes: z.array(issueTypeSchema),
+  ownerType: z.enum(['organization', 'user']),
+});
+export interface ExistingIssueTypes {
+  issueTypes: IssueType[];
+  /** Organizations and users have their issue types managed through different endpoints. */
+  ownerType: 'organization' | 'user';
+}
 
 const labelSchema: z.ZodType<Label> = z.object({
   color: z.string(),
@@ -217,7 +224,7 @@ export const optionsShape: OptionsShape = {
   emoji: emojiSchema.optional().describe('decorative emoji to use in descriptions and docs'),
   existingIssueTypes: existingIssueTypesSchema
     .optional()
-    .describe('existing issue types from the GitHub organization'),
+    .describe('existing issue types from the GitHub organization or user that owns the repository'),
   existingLabels: existingLabelsSchema
     .optional()
     .describe('existing labels from the GitHub repository'),

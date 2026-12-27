@@ -1,8 +1,8 @@
-import type { OutcomeIssueType } from './organizationIssueTypes.ts';
+import type { OutcomeIssueType } from './issueTypes.ts';
 
-// Bug and Feature match the issue types GitHub creates by default for organizations,
+// Bug and Feature match the issue types GitHub creates by default,
 // to avoid unnecessarily changing them.
-export const organizationIssueTypesData: OutcomeIssueType[] = [
+export const issueTypesData: OutcomeIssueType[] = [
   {
     name: 'Admin',
     description: 'Purely administrative task',
