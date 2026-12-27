@@ -169,12 +169,13 @@ On the GitHub repository, metadata will be populated:
 #### Issue Types
 
 `Admin`, `Bug`, `Chore`, and `Feature` [issue types](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types-in-an-organization) are created on the organization or user that owns the repository, or updated if they're different.
-Use the `issueTypes` prop in a [configuration file](./Configuration%20Files.md#extensions) to add more or change the defaults:
+Use the `issueTypes` prop in a [configuration file](./Configuration%20Files.md#extensions) to use your own list instead.
+It fully replaces the defaults, so include any of them that you want to keep:
 
 ```ts
 blockIssueTypes({
   issueTypes: [
-    { name: 'Bug', color: 'orange' },
+    { name: 'Bug', description: 'Something is broken', color: 'orange' },
     { name: 'Epic', description: 'A large body of work', color: 'purple' },
   ],
 });

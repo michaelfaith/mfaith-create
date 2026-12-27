@@ -32,7 +32,7 @@ export const issueTypes: BlockWithProps<IssueTypesProps> = base.createBlock({
     const existingByName = new Map(
       existingIssueTypes.issueTypes.map((issueType) => [issueType.name.toLowerCase(), issueType]),
     );
-    const outcomes = mergeByName([...issueTypesData, ...(props.issueTypes ?? [])]);
+    const outcomes = props.issueTypes ?? issueTypesData;
 
     // Existing issue types that aren't in the outcomes are intentionally left alone:
     // they're shared by every repository with the same owner.
@@ -96,16 +96,4 @@ function createIssueTypeRequests(
       type: 'octokit',
     },
   ];
-}
-
-// Later issue types take precedence over earlier ones with the same name
-function mergeByName(issueTypes: OutcomeIssueType[]): OutcomeIssueType[] {
-  const byName = new Map<string, OutcomeIssueType>();
-
-  for (const issueType of issueTypes) {
-    const key = issueType.name.toLowerCase();
-    byName.set(key, { ...byName.get(key), ...issueType });
-  }
-
-  return Array.from(byName.values());
 }

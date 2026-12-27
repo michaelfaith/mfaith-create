@@ -160,10 +160,19 @@ describe(issueTypes, () => {
     `);
   });
 
-  it('creates additional issue types from props', () => {
+  it('does not send requests when props has an empty list', () => {
+    const creation = testBlock(issueTypes, {
+      props: { issueTypes: [] },
+      options: createOptions([]),
+    });
+
+    expect(creation).toEqual({ requests: [] });
+  });
+
+  it('uses the issue types from props instead of the defaults', () => {
     const creation = testBlock(issueTypes, {
       props: { issueTypes: [{ color: 'purple', isEnabled: false, name: 'Epic' }] },
-      options: createOptions(existingDefaults),
+      options: createOptions([]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
@@ -186,10 +195,10 @@ describe(issueTypes, () => {
     `);
   });
 
-  it('overrides only the specified properties of a default issue type from props', () => {
+  it('does not fill in unspecified properties from a default with the same name', () => {
     const creation = testBlock(issueTypes, {
       props: { issueTypes: [{ color: 'orange', name: 'Bug' }] },
-      options: createOptions(existingDefaults),
+      options: createOptions([{ ...existingBug, description: 'Custom description' }]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
@@ -200,7 +209,7 @@ describe(issueTypes, () => {
             "id": "update issue type 'Bug'",
             "parameters": {
               "color": "orange",
-              "description": "An unexpected problem or behavior",
+              "description": "Custom description",
               "is_enabled": true,
               "issue_type_id": 1,
               "name": "Bug",
