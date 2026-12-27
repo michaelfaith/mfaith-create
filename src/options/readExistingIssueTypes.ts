@@ -12,9 +12,6 @@ interface IssueTypeResponse {
   name: string;
 }
 
-// This endpoint is missing from Octokit's endpoint types
-const userEndpoint = 'GET /user/issue-types' as CreatedOctokitRequest['endpoint'];
-
 export async function readExistingIssueTypes(
   take: TakeInput,
   getOwner: () => Promise<string | undefined>,
@@ -36,7 +33,8 @@ export async function readExistingIssueTypes(
   const response = (await take(
     inputFromOctokit,
     ownerType === 'user'
-      ? { endpoint: userEndpoint }
+      ? // This endpoint is missing from Octokit's endpoint types, so it needs to be asserted
+        { endpoint: 'GET /user/issue-types' as CreatedOctokitRequest['endpoint'] }
       : { endpoint: 'GET /orgs/{org}/issue-types', options: { org: owner } },
   )) as IssueTypeResponse[] | undefined;
 

@@ -1,4 +1,4 @@
-import type { OutcomeIssueType } from './issueTypes.ts';
+import type { OutcomeIssueType } from './issueTypes/schemas.ts';
 
 // Bug and Feature match the issue types GitHub creates by default,
 // to avoid unnecessarily changing them.

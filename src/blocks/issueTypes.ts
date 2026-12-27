@@ -2,27 +2,10 @@ import type { CreatedOctokitRequest } from 'bingo-requests';
 import { z } from 'zod';
 
 import { base } from '../base.ts';
-import {
-  type ExistingIssueTypes,
-  type IssueType,
-  type IssueTypeColor,
-  issueTypeColorSchema,
-} from '../Options.ts';
+import type { ExistingIssueTypes, IssueType } from '../Options.ts';
 import type { BlockWithProps } from './Block.ts';
 import { issueTypesData } from './issueTypes.data.ts';
-
-const outcomeIssueTypeSchema: z.ZodType<OutcomeIssueType> = z.object({
-  color: issueTypeColorSchema.optional(),
-  description: z.string().optional(),
-  isEnabled: z.boolean().optional(),
-  name: z.string(),
-});
-export interface OutcomeIssueType {
-  color?: IssueTypeColor | undefined;
-  description?: string | undefined;
-  isEnabled?: boolean | undefined;
-  name: string;
-}
+import { type OutcomeIssueType, outcomeIssueTypeSchema } from './issueTypes/schemas.ts';
 
 export interface IssueTypesProps {
   issueTypes?: OutcomeIssueType[] | undefined;
