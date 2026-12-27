@@ -244,4 +244,37 @@ describe(organizationIssueTypes, () => {
       }
     `);
   });
+
+  it('keeps the existing color when it is not specified', () => {
+    const creation = testBlock(organizationIssueTypes, {
+      props: { issueTypes: [{ description: 'Bigger work', name: 'Epic' }] },
+      options: {
+        ...optionsBase,
+        existingIssueTypes: [
+          ...existingDefaults,
+          { color: 'gray', description: 'Big work', id: 4, isEnabled: true, name: 'Epic' },
+        ],
+      },
+    });
+
+    expect(creation).toMatchInlineSnapshot(`
+      {
+        "requests": [
+          {
+            "endpoint": "PUT /orgs/{org}/issue-types/{issue_type_id}",
+            "id": "update issue type 'Epic'",
+            "parameters": {
+              "color": "gray",
+              "description": "Bigger work",
+              "is_enabled": true,
+              "issue_type_id": 4,
+              "name": "Epic",
+              "org": "test-owner",
+            },
+            "type": "octokit",
+          },
+        ],
+      }
+    `);
+  });
 });
