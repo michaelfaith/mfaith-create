@@ -322,8 +322,8 @@ importers:
         specifier: 1.6.28
         version: 1.6.28(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
       bingo-requests:
-        specifier: 0.8.0
-        version: 0.8.0
+        specifier: 0.8.1
+        version: 0.8.1
       bingo-stratum-testers:
         specifier: 0.9.1
         version: 0.9.1(bingo-fs@0.9.0)(bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))
@@ -1850,8 +1850,8 @@ packages:
     resolution: {integrity: sha512-4l32oqua0XqtaodGulvfHTOi/9MxxZQQGYA5tMsnjpAg4PXMQX868g+PpUQAaG/q74P1+YRGXz0r7TB6mtjmNw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  bingo-requests@0.8.0:
-    resolution: {integrity: sha512-p0Y6WPRUdSrNAYPhdF+hr7FgaP4EbIhllA36uh1azHylzMVsPg9Ae+5FubjfSKbIL8ngJs1BL9irC3cMGigBzQ==}
+  bingo-requests@0.8.1:
+    resolution: {integrity: sha512-L2amuvXNPoMvNv2C32PMit/HzRlwxcBtDqs2wrwo1OnGNkn/P0n45jirwOYhxF8FEOlxRVCFBtt0+QT8Y2jOLw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
   bingo-stratum-testers@0.9.1:
@@ -5157,9 +5157,9 @@ snapshots:
 
   bingo-fs@0.9.0: {}
 
-  bingo-requests@0.8.0:
+  bingo-requests@0.8.1:
     dependencies:
-      '@octokit/types': 18.0.0
+      '@octokit/types': 19.0.0
 
   bingo-stratum-testers@0.9.1(bingo-fs@0.9.0)(bingo-stratum@0.12.3(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))(zod@4.6.7))(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7)):
     dependencies:
@@ -5202,7 +5202,7 @@ snapshots:
       '@clack/prompts': 1.9.0
       all-properties-lazy: 0.1.1
       bingo-fs: 0.9.0
-      bingo-requests: 0.8.0
+      bingo-requests: 0.8.1
       bingo-systems: 0.10.2
       cached-factory: 0.3.0
       call-id: 0.1.0
@@ -6004,7 +6004,7 @@ snapshots:
     dependencies:
       '@octokit/types': 19.0.0
       bingo: 0.18.0(zod@4.6.7)
-      bingo-requests: 0.8.0
+      bingo-requests: 0.8.1
     optionalDependencies:
       zod: 4.6.7
 
