@@ -14,7 +14,7 @@ describe(githubPrTemplate, () => {
       {
         "files": {
           ".github": {
-            "PULL_REQUEST_TEMPLATE.md": "<!-- 👋 Hi, thanks for contributing to test-package-name! ✨
+            "pull_request_template.md": "<!-- 👋 Hi, thanks for contributing to test-package-name! ✨
       Please fill out all fields below and make sure each item is true and [x] checked.
       Otherwise we may not be able to review your PR. -->
 
@@ -43,7 +43,7 @@ describe(githubPrTemplate, () => {
       {
         "files": {
           ".github": {
-            "PULL_REQUEST_TEMPLATE.md": "<!-- 👋 Hi, thanks for contributing to test-repository! ✨
+            "pull_request_template.md": "<!-- 👋 Hi, thanks for contributing to test-repository! ✨
       Please fill out all fields below and make sure each item is true and [x] checked.
       Otherwise we may not be able to review your PR. -->
 
