@@ -38,6 +38,8 @@ export {
   githubPrTemplate as blockGithubPrTemplate,
   gitignore as blockGitignore,
   type GitignoreProps as BlockGitignoreProps,
+  issueTypes as blockIssueTypes,
+  type IssueTypesProps as BlockIssueTypesProps,
   knip as blockKnip,
   type KnipProps as BlockKnipProps,
   lintPr as blockLintPr,

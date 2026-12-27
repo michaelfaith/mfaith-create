@@ -16,6 +16,7 @@ import { readDocumentation } from './options/readDocumentation.ts';
 import { readEmailFromGit } from './options/readEmailFromGit.ts';
 import { readEmailFromNpm } from './options/readEmailFromNpm.ts';
 import { readEmoji } from './options/readEmoji.ts';
+import { readExistingIssueTypes } from './options/readExistingIssueTypes.ts';
 import { readExistingLabels } from './options/readExistingLabels.ts';
 import { readFileSafe } from './options/readFileSafe.ts';
 import { readFunding } from './options/readFunding.ts';
@@ -99,6 +100,10 @@ export const base: Base<OptionsShape> = createBase({
       async () => await readEmailFromNpm(getNpmDefaults, getPackageAuthor),
     );
 
+    const getExistingIssueTypes = lazyValue(
+      async () => await readExistingIssueTypes(take, getOwner),
+    );
+
     const getExistingLabels = lazyValue(
       async () => await readExistingLabels(take, getOwner, getRepository),
     );
@@ -177,6 +182,7 @@ export const base: Base<OptionsShape> = createBase({
       devExports: getDevExports,
       documentation: getDocumentation,
       emoji: getEmoji,
+      existingIssueTypes: getExistingIssueTypes,
       existingLabels: getExistingLabels,
       funding: getFunding,
       guide: getGuide,

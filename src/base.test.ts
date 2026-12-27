@@ -30,6 +30,11 @@ describe(
         delete options.rulesetId;
       }
 
+      // Only available when the token is allowed to read the owner's issue types
+      if ('existingIssueTypes' in options) {
+        delete options.existingIssueTypes;
+      }
+
       expect(options).toEqual({
         access: 'public',
         author: 'michael faith',

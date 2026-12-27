@@ -27,6 +27,7 @@ export { githubActionsCi, type GithubActionsCiProps } from './githubActionsCi.ts
 export { type GithubIssueTemplateProps, githubIssueTemplates } from './githubIssueTemplates.ts';
 export { githubPrTemplate } from './githubPrTemplate.ts';
 export { gitignore, type GitignoreProps } from './gitignore.ts';
+export { issueTypes, type IssueTypesProps } from './issueTypes.ts';
 export { knip, type KnipProps } from './knip.ts';
 export { lintPr } from './lintPr.ts';
 export { mitLicense } from './mitLicense.ts';
