@@ -30,7 +30,7 @@ export const resolveBin = (packageName: string, binName: string = packageName): 
   } catch {
     // If the `package.json` of the package isn't exported, try and find it from the
     // primary export.
-    const packageResolutionPath = import.meta.resolve(packageName);
+    const packageResolutionPath = fileURLToPath(import.meta.resolve(packageName));
     packageJsonPath = findUpSync('package.json', {
       cwd: dirname(packageResolutionPath),
     });

@@ -1,7 +1,9 @@
+import type * as Fs from 'node:fs';
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import type * as FindUpSimple from 'find-up-simple';
 import { findUpSync } from 'find-up-simple';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -63,9 +65,24 @@ describe(resolveBin, () => {
 
     expect(result).toBe(resolve(dirname(packageJsonPath), 'bin/example.js'));
     expect(mockFindUpSync).toHaveBeenCalledWith('package.json', {
-      cwd: dirname(import.meta.resolve('find-up-simple')),
+      cwd: dirname(fileURLToPath(import.meta.resolve('find-up-simple'))),
     });
   });
+
+  it.each(['cspell-populate-words', 'remove-dependencies'])(
+    'finds the real bin of %s, which does not export its manifest',
+    async (packageName) => {
+      const fs = await vi.importActual<typeof Fs>('node:fs');
+      const findUp = await vi.importActual<typeof FindUpSimple>('find-up-simple');
+      mockFindUpSync.mockImplementation(findUp.findUpSync);
+      mockReadFileSync.mockImplementation(fs.readFileSync);
+
+      const result = resolveBin(packageName);
+
+      expect(fs.existsSync(result)).toBe(true);
+      expect(result.split(sep)).toContain(packageName);
+    },
+  );
 
   it('throws when the package manifest cannot be found', () => {
     mockFindUpSync.mockReturnValue(undefined);
