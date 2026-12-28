@@ -11,6 +11,24 @@ Bingo configuration files are generally used for describing complex options that
 > `@mfaith/create` defaults `options` to their values in an existing repository.
 > You most likely only need to use `refinements` to specify changes that can't be inferred.
 
+## Usage
+
+Configuration files import from `@mfaith/create`, so install it as a dev dependency:
+
+```shell
+pnpm add -D @mfaith/create
+```
+
+Then run the installed version from the root of your repository:
+
+```shell
+pnpm exec create
+```
+
+> [!IMPORTANT]
+> `pnpm create @mfaith` and `pnpx @mfaith/create` don't work with a configuration file.
+> They run a separate copy of `@mfaith/create` from the one that the configuration file imports, which causes an error.
+
 ## `options`
 
 Any type-safe options the template has declared.
@@ -51,8 +69,8 @@ export default config;
 ```
 
 > [!TIP]
-> Running `pnpm create @mfaith` will apply any new `options` values to the repository.
-> You can generally remove `options` from your configuration file after running `pnpm create @mfaith`.
+> Running `pnpm exec create` will apply any new `options` values to the repository.
+> You can generally remove `options` from your configuration file after running `pnpm exec create`.
 
 ## `refinements`
 
@@ -84,7 +102,7 @@ const config: Config = createConfig({
 export default config;
 ```
 
-Running `pnpm create @mfaith` in a repository with that configuration file would add `"michaelfaith"` to the `words` in `cspell.json`.
+Running `pnpm exec create` in a repository with that configuration file would add `"michaelfaith"` to the `words` in `cspell.json`.
 
 ### `blocks`
 
@@ -112,7 +130,7 @@ const config: Config = createConfig({
 export default config;
 ```
 
-Running `pnpm create @mfaith` in a repository with that configuration file would add in the created outputs from `blockAreTheTypesWrong`.
+Running `pnpm exec create` in a repository with that configuration file would add in the created outputs from `blockAreTheTypesWrong`.
 
 #### `exclude`
 
@@ -136,7 +154,7 @@ const config: Config = createConfig({
 export default config;
 ```
 
-Running `pnpm create @mfaith` in a repository with that configuration file would not include that Block, and so its generated README.md would not include the notice.
+Running `pnpm exec create` in a repository with that configuration file would not include that Block, and so its generated README.md would not include the notice.
 
 #### Custom Blocks and Addons
 
