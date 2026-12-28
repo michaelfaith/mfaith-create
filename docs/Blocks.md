@@ -149,6 +149,12 @@ Installing packages:
 pnpm install
 ```
 
+Some packages ship [agent skills](https://pnpm.io/agent-skills), which pnpm links into the project for coding agents to use once they're approved in `pnpm-workspace.yaml`.
+When the tsdown block is included, the skills from tsdown are approved.
+pnpm links them into the directories set by [`skills.dirs`](https://pnpm.io/settings/build#skillsdirs) in your global pnpm config, or the agent directories it detects if that isn't set.
+
+To turn skills off for a package, set `permissions.<package>.skills` to `false` in `pnpm-workspace.yaml`.
+
 ### Repository Templates
 
 In code, assorted repository documentation files for GitHub are created:

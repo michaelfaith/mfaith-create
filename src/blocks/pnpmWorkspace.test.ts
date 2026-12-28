@@ -1,5 +1,5 @@
 import { testBlock, testIntake } from 'bingo-stratum-testers';
-import { dump } from 'js-yaml';
+import { dump, load } from 'js-yaml';
 import { describe, expect, it, test } from 'vitest';
 
 import { optionsBase } from './options.fakes.ts';
@@ -59,6 +59,49 @@ describe(pnpmWorkspace, () => {
       }
     `);
   });
+
+  test('with approveSkills', () => {
+    const creation = testBlock(pnpmWorkspace, {
+      props: {
+        approveSkills: ['tsdown'],
+        config: { permissions: { 'simple-git-hooks': { build: false }, zx: { build: true } } },
+      },
+      options: optionsBase,
+    });
+
+    expect(creation).toMatchInlineSnapshot(`
+      {
+        "files": {
+          "pnpm-workspace.yaml": "permissions:
+        simple-git-hooks:
+          build: false
+        tsdown:
+          skills: true
+        zx:
+          build: true
+
+      trustPolicy: no-downgrade
+      ",
+        },
+      }
+    `);
+  });
+
+  test.each([false, ['tsdown-migrate']])(
+    'approveSkills keeps an existing decision of %j',
+    (skills) => {
+      const permissions = { tsdown: { build: true, skills } };
+      const creation = testBlock(pnpmWorkspace, {
+        props: { approveSkills: ['tsdown'], config: { permissions } },
+        options: optionsBase,
+      });
+
+      expect(load(creation.files?.['pnpm-workspace.yaml'] as string)).toEqual({
+        permissions,
+        trustPolicy: 'no-downgrade',
+      });
+    },
+  );
 
   describe('intake', () => {
     it('returns undefined when pnpm-workspace.yaml does not exist', () => {

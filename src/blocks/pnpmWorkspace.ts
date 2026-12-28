@@ -10,7 +10,13 @@ const pnpmWorkspaceSchema = z.looseObject({
   allowBuilds: z.record(z.string(), z.boolean()).optional(),
   overrides: z.record(z.string(), z.string()).optional(),
   permissions: z
-    .record(z.string(), z.object({ build: z.boolean().optional(), skills: z.boolean().optional() }))
+    .record(
+      z.string(),
+      z.object({
+        build: z.boolean().optional(),
+        skills: z.union([z.boolean(), z.array(z.string())]).optional(),
+      }),
+    )
     .optional(),
   trustPolicy: z.union([z.literal('off'), z.literal('no-downgrade')]).optional(),
 });
@@ -19,12 +25,16 @@ export interface PnpmWorkspace {
   allowBuilds?: Record<string, boolean> | undefined;
   overrides?: Record<string, string> | undefined;
   permissions?:
-    | Record<string, { build?: boolean | undefined; skills?: boolean | undefined }>
+    | Record<string, { build?: boolean | undefined; skills?: boolean | string[] | undefined }>
     | undefined;
   trustPolicy?: 'off' | 'no-downgrade' | undefined;
 }
 
 export interface PnpmWorkspaceProps {
+  /**
+   * Dependencies whose agent skills should be linked, unless `config` already decides.
+   */
+  approveSkills?: string[] | undefined;
   config?: PnpmWorkspace;
 }
 
@@ -34,6 +44,7 @@ export const pnpmWorkspace: BlockWithProps<PnpmWorkspaceProps> = base.createBloc
     description: 'Creates a Workspace configuration file for pnpm.',
   },
   props: {
+    approveSkills: z.array(z.string()).default([]),
     config: pnpmWorkspaceSchema.optional(),
   },
   intake({ files }) {
@@ -49,13 +60,23 @@ export const pnpmWorkspace: BlockWithProps<PnpmWorkspaceProps> = base.createBloc
     };
   },
   produce({ props }) {
-    const { config } = props;
+    const { approveSkills, config } = props;
+
+    // Existing decisions are spread last, so that skills a user has declined stay declined.
+    const permissions = {
+      ...config?.permissions,
+      ...Object.fromEntries(
+        approveSkills.map((name) => [name, { skills: true, ...config?.permissions?.[name] }]),
+      ),
+    };
+
     return {
       files: {
         'pnpm-workspace.yaml': formatYaml(
           sortKeys({
             trustPolicy: 'no-downgrade',
             ...config,
+            ...(approveSkills.length && { permissions: sortKeys(permissions) }),
           }),
         ),
       },
