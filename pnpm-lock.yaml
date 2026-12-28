@@ -331,8 +331,8 @@ importers:
         specifier: 0.12.0
         version: 0.12.0(bingo-fs@0.9.0)(bingo-systems@0.10.2)(bingo@0.18.0(zod@4.6.7))
       console-fail-test:
-        specifier: 0.11.0
-        version: 0.11.0
+        specifier: 0.11.1
+        version: 0.11.1
       cspell:
         specifier: 10.7.0
         version: 10.7.0
@@ -1993,8 +1993,8 @@ packages:
     resolution: {integrity: sha512-bZMt5Mw4GgsMmnOZ5mHsHzyexC5JgzDbyMk5P0/RMqVPbK9sL+qOQyTGO95xCWQ8VhUzCbTdKkgcgGuofaVjuw==}
     engines: {node: '>= 12.0.0'}
 
-  console-fail-test@0.11.0:
-    resolution: {integrity: sha512-buEPh6uSGOQBON8PNytgex+oeuiosjsCpfghy9917jFZCNstiI51IO4eMP7APW3n4x/mjYrQ0aCubyjomgFnVw==}
+  console-fail-test@0.11.1:
+    resolution: {integrity: sha512-7Qpzl8SLbBPWLg377U3Z/FhooTdT9b6MW220cXYQzkjl44BJ+2oLIgh2NIsbfGWAH6DSC9GQGrtsummquhvu6g==}
     engines: {node: '>=20.19.0'}
 
   content-type@3.1.1:
@@ -5311,7 +5311,7 @@ snapshots:
 
   comment-parser@1.4.11: {}
 
-  console-fail-test@0.11.0: {}
+  console-fail-test@0.11.1: {}
 
   content-type@3.1.1: {}
 
