@@ -34,6 +34,7 @@ export interface CspellProps {
 export const cspell: BlockWithProps<CspellProps> = base.createBlock({
   about: {
     name: 'CSpell',
+    description: 'Sets up CSpell to check spelling across the project.',
   },
   props,
   intake({ files }) {

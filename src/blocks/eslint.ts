@@ -39,6 +39,7 @@ export interface EslintProps {
 export const eslint: BlockWithProps<EslintProps> = base.createBlock({
   about: {
     name: 'ESLint',
+    description: "Sets up ESLint, with typescript-eslint, as the project's linter.",
   },
   props: {
     beforeLint: z.string().optional(),

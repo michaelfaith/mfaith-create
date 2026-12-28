@@ -20,6 +20,8 @@ export interface EslintPluginProps {
 export const eslintPlugin: BlockWithProps<EslintPluginProps> = base.createBlock({
   about: {
     name: 'ESLint Plugin',
+    description:
+      'Sets up the project as an ESLint plugin, including starter rules, linting, and generated rule docs.',
   },
   props: {
     configEmoji: configEmojiSchema.optional(),

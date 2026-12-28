@@ -43,6 +43,8 @@ export interface ReadmeProps {
 export const readme: BlockWithProps<ReadmeProps> = base.createBlock({
   about: {
     name: 'README.md',
+    description:
+      "Creates the project's README.md, including badges, usage, and development sections.",
   },
   props: {
     badges: z.array(badgeSchema).default([]),

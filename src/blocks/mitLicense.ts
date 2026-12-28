@@ -6,6 +6,7 @@ import { readme } from './readme.ts';
 export const mitLicense: BlockWithoutProps = base.createBlock({
   about: {
     name: 'MIT License',
+    description: 'Licenses the project under the MIT License.',
   },
   produce({ options }) {
     return {

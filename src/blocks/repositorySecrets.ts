@@ -20,6 +20,7 @@ export interface RepositorySecretsProps {
 export const repositorySecrets: BlockWithProps<RepositorySecretsProps> = base.createBlock({
   about: {
     name: 'Repository Secrets',
+    description: 'Suggests the GitHub Actions secrets that need to be populated.',
   },
   props: {
     secrets: z.array(secretSchema).default([]),

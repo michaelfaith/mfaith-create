@@ -32,6 +32,7 @@ export interface TypescriptProps {
 export const typescript: BlockWithProps<TypescriptProps> = base.createBlock({
   about: {
     name: 'TypeScript',
+    description: 'Sets up TypeScript with strict type checking.',
   },
   props: {
     compilerOptions: CompilerOptionsSchema.optional(),

@@ -90,7 +90,7 @@ export const example: BlockWithProps<ExampleProps> = base.createBlock({
 ```
 
 - Always annotate the export, with `BlockWithProps<...>` or `BlockWithoutProps`. Without props, leave out `props` and the interface.
-- Give every new block an `about.description`, even though some older ones don't have one.
+- Give every block an `about.description`: one sentence on what it does for the project.
 - Order the members `about`, `props`, `intake`, `produce`, `setup`, `transition`, leaving out any that aren't needed.
 - Put large default data in `<name>.data.ts`, and helpers or schemas in a `<name>/` folder.
 

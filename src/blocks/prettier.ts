@@ -40,6 +40,7 @@ export interface PrettierProps {
 export const prettier: BlockWithProps<PrettierProps> = base.createBlock({
   about: {
     name: 'Prettier',
+    description: "Sets up Prettier as the project's formatter.",
   },
   props: {
     additionalConfig: z.record(z.string(), z.unknown()).optional(),

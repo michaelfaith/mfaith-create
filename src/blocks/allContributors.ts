@@ -15,6 +15,8 @@ import { resolveUses } from './workflows/resolveUses.ts';
 export const allContributors: BlockWithoutProps = base.createBlock({
   about: {
     name: 'All Contributors',
+    description:
+      'Tracks contributions with All Contributors and displays them in a table in the README.md.',
   },
   produce({ options }) {
     const contributions = options.contributors?.length;

@@ -8,6 +8,8 @@ import { resolveUses } from './workflows/resolveUses.ts';
 export const lintPr: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Lint PR',
+    description:
+      'Creates a workflow to check that PR titles follow the conventional commits format.',
   },
   produce({ options }) {
     return {

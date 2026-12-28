@@ -29,6 +29,7 @@ export interface GithubIssueTemplateProps {
 export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = base.createBlock({
   about: {
     name: 'GitHub Issue Templates',
+    description: 'Creates GitHub issue templates for bugs, documentation, features, and tooling.',
   },
   props: {
     types: issueTemplateTypesSchema.optional(),

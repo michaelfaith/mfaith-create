@@ -8,6 +8,7 @@ import { removeWorkflows } from './removeWorkflows.ts';
 export const eslintMarkdown: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint Markdown Plugin',
+    description: 'Adds linting for Markdown files.',
   },
   produce() {
     return {

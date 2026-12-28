@@ -5,6 +5,8 @@ import type { BlockWithoutProps } from './Block.ts';
 export const repositorySettings: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Repository Settings',
+    description:
+      'Configures GitHub repository settings, such as squash merging and secret scanning.',
   },
   produce({ options }) {
     const description = htmlToTextSafe(options.description);

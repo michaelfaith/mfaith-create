@@ -24,6 +24,7 @@ export interface KnipProps {
 export const knip: BlockWithProps<KnipProps> = base.createBlock({
   about: {
     name: 'Knip',
+    description: 'Sets up Knip to detect unused files, dependencies, and exports.',
   },
   props: {
     entry: stringArraySchema.optional(),

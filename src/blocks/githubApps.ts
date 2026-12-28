@@ -20,6 +20,7 @@ export interface GithubAppsProps {
 export const githubApps: BlockWithProps<GithubAppsProps> = base.createBlock({
   about: {
     name: 'GitHub Apps',
+    description: 'Suggests the GitHub apps that need to be enabled for the repository.',
   },
   props: {
     apps: z.array(appInfoSchema).default([]),

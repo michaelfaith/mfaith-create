@@ -34,6 +34,7 @@ export interface GithubActionsCiProps {
 export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.createBlock({
   about: {
     name: 'GitHub Actions CI',
+    description: 'Creates the GitHub Actions CI workflow and the setup action that its jobs share.',
   },
   props: {
     jobs: z.array(workflowJobSchema).optional(),

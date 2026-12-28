@@ -12,6 +12,7 @@ export interface RemoveDependenciesProps {
 export const removeDependencies: BlockWithProps<RemoveDependenciesProps> = base.createBlock({
   about: {
     name: 'Remove Dependencies',
+    description: 'Removes dependencies that are no longer needed from existing projects.',
   },
   props: {
     dependencies: z.array(z.string()).optional(),

@@ -5,6 +5,7 @@ import { removeFiles } from './removeFiles.ts';
 export const codeOfConduct: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Code of Conduct',
+    description: 'Adds a Code of Conduct based on the Contributor Covenant.',
   },
   produce({ options }) {
     return {

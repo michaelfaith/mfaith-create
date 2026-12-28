@@ -5,6 +5,8 @@ import { prettier } from './prettier.ts';
 export const prettierPluginSentencesPerLine: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Prettier Plugin Sentences Per Line',
+    description:
+      'Adds a Prettier plugin that puts each sentence in Markdown files on its own line.',
   },
   produce() {
     return {

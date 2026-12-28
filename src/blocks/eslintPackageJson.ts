@@ -9,6 +9,7 @@ import { removeWorkflows } from './removeWorkflows.ts';
 export const eslintPackageJson: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint package.json Plugin',
+    description: 'Adds linting for package.json files.',
   },
   produce() {
     return {

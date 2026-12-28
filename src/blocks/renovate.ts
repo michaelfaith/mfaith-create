@@ -32,6 +32,7 @@ export interface RenovateProps {
 export const renovate: BlockWithProps<RenovateProps> = base.createBlock({
   about: {
     name: 'Renovate',
+    description: 'Sets up Renovate to keep dependencies up-to-date with automated PRs.',
   },
   props: {
     customManagers: customManagersSchema,

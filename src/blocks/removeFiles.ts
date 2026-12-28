@@ -12,6 +12,7 @@ export interface RemoveFilesProps {
 export const removeFiles: BlockWithProps<RemoveFilesProps> = base.createBlock({
   about: {
     name: 'Remove Files',
+    description: 'Removes files that are no longer needed from existing projects.',
   },
   props: {
     files: z.array(z.string()).optional(),

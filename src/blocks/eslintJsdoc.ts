@@ -6,6 +6,7 @@ import { JS_TS_FILES } from './eslint/globs.ts';
 export const eslintJsdoc: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint JSDoc Plugin',
+    description: 'Adds linting for JSDoc comments.',
   },
   produce() {
     return {

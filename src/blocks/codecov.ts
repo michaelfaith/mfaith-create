@@ -9,6 +9,8 @@ import { resolveUses } from './workflows/resolveUses.ts';
 export const codecov: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Codecov',
+    description:
+      'Uploads test coverage to Codecov from CI and adds a coverage badge to the README.md.',
   },
   produce({ options }) {
     const actionStep = {

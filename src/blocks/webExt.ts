@@ -11,6 +11,7 @@ import { prettier } from './prettier.ts';
 export const webExt: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Web-ext',
+    description: 'Sets up the project to build and lint a browser extension with web-ext.',
   },
   produce() {
     return {

@@ -4,6 +4,7 @@ import type { BlockWithoutProps } from './Block.ts';
 export const securityDocs: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Security Docs',
+    description: 'Adds a SECURITY.md policy describing how to report vulnerabilities.',
   },
   produce({ options }) {
     return {

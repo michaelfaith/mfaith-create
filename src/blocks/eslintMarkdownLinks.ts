@@ -5,6 +5,7 @@ import { eslint } from './eslint.ts';
 export const eslintMarkdownLinks: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint Markdown Links Plugin',
+    description: 'Adds linting for links in Markdown files.',
   },
   produce() {
     return {

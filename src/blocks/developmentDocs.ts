@@ -75,6 +75,7 @@ export interface DevelopmentDocsProps {
 export const developmentDocs: BlockWithProps<DevelopmentDocsProps> = base.createBlock({
   about: {
     name: 'Development Docs',
+    description: 'Adds a DEVELOPMENT.md guide for setting up and working on the project locally.',
   },
   props: {
     hints: z.array(z.string()).default([]),
