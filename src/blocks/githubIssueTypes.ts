@@ -27,12 +27,12 @@ export const githubIssueTypes: BlockWithProps<GithubIssueTypesProps> = base.crea
     const existingByName = new Map(
       existingIssueTypes?.issueTypes.map((issueType) => [issueType.name.toLowerCase(), issueType]),
     );
-    const outcomes = props.issueTypes ?? githubIssueTypesData;
+    const resultingTypes = props.issueTypes ?? githubIssueTypesData;
 
     const extensions = [
       githubIssueTemplates({
         types: Object.fromEntries(
-          outcomes
+          resultingTypes
             .filter(
               ({ isEnabled, name }) =>
                 isEnabled ?? existingByName.get(name.toLowerCase())?.isEnabled ?? true,
@@ -48,16 +48,16 @@ export const githubIssueTypes: BlockWithProps<GithubIssueTypesProps> = base.crea
       return { extensions };
     }
 
-    // Existing issue types that aren't in the outcomes are intentionally left alone:
+    // Existing issue types that aren't in the resulting types are intentionally left alone:
     // they're shared by every repository with the same owner.
     return {
       extensions,
-      requests: outcomes.flatMap((outcome) =>
+      requests: resultingTypes.flatMap((resultingType) =>
         createIssueTypeRequests(
           owner,
           existingIssueTypes.ownerType,
-          outcome,
-          existingByName.get(outcome.name.toLowerCase()),
+          resultingType,
+          existingByName.get(resultingType.name.toLowerCase()),
         ),
       ),
     };
