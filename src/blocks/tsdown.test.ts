@@ -99,6 +99,14 @@ describe(tsdown, () => {
             },
           },
           {
+            "block": "[Block pnpm Workspace]",
+            "props": {
+              "approveSkills": [
+                "tsdown",
+              ],
+            },
+          },
+          {
             "block": "[Block Prettier]",
             "props": {
               "ignores": [
@@ -276,6 +284,14 @@ describe(tsdown, () => {
             "props": {
               "ignorePatterns": [
                 "/dist",
+              ],
+            },
+          },
+          {
+            "block": "[Block pnpm Workspace]",
+            "props": {
+              "approveSkills": [
+                "tsdown",
               ],
             },
           },
@@ -458,6 +474,14 @@ describe(tsdown, () => {
             "props": {
               "ignorePatterns": [
                 "/dist",
+              ],
+            },
+          },
+          {
+            "block": "[Block pnpm Workspace]",
+            "props": {
+              "approveSkills": [
+                "tsdown",
               ],
             },
           },

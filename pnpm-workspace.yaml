@@ -1,5 +1,7 @@
 permissions:
   simple-git-hooks:
     build: false
+  tsdown:
+    skills: true
 
 trustPolicy: no-downgrade

@@ -18,6 +18,7 @@ import { gitignore } from './gitignore.ts';
 import { intakeFileDefineConfig } from './intake/intakeFileDefineConfig.ts';
 import { oxfmt } from './oxfmt.ts';
 import { packageJson } from './packageJson.ts';
+import { pnpmWorkspace } from './pnpmWorkspace.ts';
 import { prettier } from './prettier.ts';
 import { prPreviewRelease } from './prPreviewRelease.ts';
 import { releasePlease } from './releasePlease.ts';
@@ -203,6 +204,9 @@ pnpm build --watch
         }),
         oxfmt({
           ignorePatterns: ['/dist'],
+        }),
+        pnpmWorkspace({
+          approveSkills: ['tsdown'],
         }),
         prettier({
           ignores: ['/dist'],
