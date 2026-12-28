@@ -175,23 +175,23 @@ It fully replaces the defaults, so include any of them that you want to keep:
 ```ts
 blockIssueTypes({
   issueTypes: [
-    { name: 'Bug', description: 'Something is broken', color: 'orange' },
+    { name: 'Defect', description: 'Something is broken', color: 'orange', templates: ['bug'] },
     { name: 'Epic', description: 'A large body of work', color: 'purple' },
+    {
+      name: 'Maintenance',
+      description: 'Upkeep of the repository',
+      color: 'gray',
+      templates: ['documentation', 'tooling'],
+    },
   ],
 });
 ```
 
-They're also set as the types of the issue templates: `Bug` for bugs, `Feature` for features, and `Chore` for documentation and tooling.
-If your own list doesn't include one of those, use the `types` prop of the issue templates block to set the types of its templates:
+Use `templates` to choose which issue templates use each issue type: `bug`, `documentation`, `feature`, or `tooling`.
+By default, bugs use `Bug`, features use `Feature`, and documentation and tooling use `Chore`.
+Types already in existing issue templates are replaced.
 
-```ts
-blockGithubIssueTemplates({
-  types: {
-    documentation: 'Maintenance',
-    tooling: 'Maintenance',
-  },
-});
-```
+If your own list doesn't assign an issue type to a template, bugs and features still use `Bug` and `Feature`, and documentation and tooling don't have a type.
 
 Issue types are shared by every repository with the same owner.
 Existing issue types that aren't listed are never deleted, but repositories that define the same issue type differently will overwrite each other's changes.
@@ -209,7 +209,7 @@ For a repository owned by a user, it requires being signed in as that user and h
 gh auth refresh --scopes user
 ```
 
-If the existing issue types can't be read, such as when the repository is owned by a different user, they're left alone.
+If the existing issue types can't be read, such as when the repository is owned by a different user, they're left alone, but the issue templates still use the types from the list.
 
 ### Type Checking
 

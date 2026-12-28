@@ -24,40 +24,34 @@ export const issueTypes: BlockWithProps<IssueTypesProps> = base.createBlock({
   produce({ options, props }) {
     const { existingIssueTypes, owner } = options;
 
-    // If the existing issue types can't be read, such as when the owner is a different user,
-    // then there's nothing that can safely be changed.
-    if (!existingIssueTypes) {
-      return {};
-    }
-
     const existingByName = new Map(
-      existingIssueTypes.issueTypes.map((issueType) => [issueType.name.toLowerCase(), issueType]),
+      existingIssueTypes?.issueTypes.map((issueType) => [issueType.name.toLowerCase(), issueType]),
     );
     const outcomes = props.issueTypes ?? issueTypesData;
 
-    // Templates should only be given issue types that are managed here and enabled
-    const enabledNames = new Map(
-      outcomes
-        .filter(
-          ({ isEnabled, name }) =>
-            isEnabled ?? existingByName.get(name.toLowerCase())?.isEnabled ?? true,
-        )
-        .map(({ name }) => [name.toLowerCase(), name]),
-    );
+    const extensions = [
+      githubIssueTemplates({
+        types: Object.fromEntries(
+          outcomes
+            .filter(
+              ({ isEnabled, name }) =>
+                isEnabled ?? existingByName.get(name.toLowerCase())?.isEnabled ?? true,
+            )
+            .flatMap(({ name, templates = [] }) => templates.map((template) => [template, name])),
+        ),
+      }),
+    ];
+
+    // If the existing issue types can't be read, such as when the owner is a different user,
+    // then there's nothing on the owner that can safely be changed.
+    if (!existingIssueTypes) {
+      return { extensions };
+    }
 
     // Existing issue types that aren't in the outcomes are intentionally left alone:
     // they're shared by every repository with the same owner.
     return {
-      extensions: [
-        githubIssueTemplates({
-          types: {
-            bug: enabledNames.get('bug'),
-            documentation: enabledNames.get('chore'),
-            feature: enabledNames.get('feature'),
-            tooling: enabledNames.get('chore'),
-          },
-        }),
-      ],
+      extensions,
       requests: outcomes.flatMap((outcome) =>
         createIssueTypeRequests(
           owner,

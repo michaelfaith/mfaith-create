@@ -12,15 +12,18 @@ export const issueTypesData: OutcomeIssueType[] = [
     name: 'Bug',
     description: 'An unexpected problem or behavior',
     color: 'red',
+    templates: ['bug'],
   },
   {
     name: 'Chore',
     description: 'Not a user facing change',
     color: 'yellow',
+    templates: ['documentation', 'tooling'],
   },
   {
     name: 'Feature',
     description: 'A request, idea, or new functionality',
     color: 'blue',
+    templates: ['feature'],
   },
 ];

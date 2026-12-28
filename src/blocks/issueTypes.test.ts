@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { base } from '../base.ts';
 import type { ExistingIssueTypes, IssueType } from '../Options.ts';
+import { formatYaml } from './files/formatYaml.ts';
 import { githubIssueTemplates } from './githubIssueTemplates.ts';
 import { issueTypes } from './issueTypes.ts';
 import { optionsBase } from './options.fakes.ts';
@@ -58,7 +59,7 @@ describe(issueTypes, () => {
       options: optionsBase,
     });
 
-    expect(creation).toEqual({});
+    expect(creation).toEqual({ extensions: [githubIssueTemplates({ types: {} })] });
   });
 
   it('creates the default issue types when the organization has none', () => {
@@ -216,12 +217,7 @@ describe(issueTypes, () => {
           {
             "block": "[Block GitHub Issue Templates]",
             "props": {
-              "types": {
-                "bug": undefined,
-                "documentation": undefined,
-                "feature": undefined,
-                "tooling": undefined,
-              },
+              "types": {},
             },
           },
         ],
@@ -255,12 +251,7 @@ describe(issueTypes, () => {
           {
             "block": "[Block GitHub Issue Templates]",
             "props": {
-              "types": {
-                "bug": "Bug",
-                "documentation": undefined,
-                "feature": undefined,
-                "tooling": undefined,
-              },
+              "types": {},
             },
           },
         ],
@@ -350,12 +341,7 @@ describe(issueTypes, () => {
           {
             "block": "[Block GitHub Issue Templates]",
             "props": {
-              "types": {
-                "bug": undefined,
-                "documentation": undefined,
-                "feature": undefined,
-                "tooling": undefined,
-              },
+              "types": {},
             },
           },
         ],
@@ -393,12 +379,7 @@ describe(issueTypes, () => {
           {
             "block": "[Block GitHub Issue Templates]",
             "props": {
-              "types": {
-                "bug": undefined,
-                "documentation": undefined,
-                "feature": undefined,
-                "tooling": undefined,
-              },
+              "types": {},
             },
           },
         ],
@@ -422,12 +403,12 @@ describe(issueTypes, () => {
   });
 
   describe('issue templates', () => {
-    it('sets the type of every template', () => {
-      const preset = base.createPreset({
-        about: { name: 'Test' },
-        blocks: [githubIssueTemplates, issueTypes],
-      });
+    const preset = base.createPreset({
+      about: { name: 'Test' },
+      blocks: [githubIssueTemplates, issueTypes],
+    });
 
+    it('sets the type of every template', () => {
       const { files } = producePreset(preset, { options: createOptions(existingDefaults) });
 
       expect(files).toEqual({
@@ -442,24 +423,65 @@ describe(issueTypes, () => {
       });
     });
 
-    it('only sets issue types that are listed', () => {
-      const creation = testBlock(issueTypes, {
-        props: { issueTypes: [{ name: 'bug' }, { name: 'Epic' }] },
-        options: createOptions(existingDefaults),
-      });
+    it('still sets template types when existing issue types are unavailable', () => {
+      const creation = testBlock(issueTypes, { options: optionsBase });
 
-      expect(creation.extensions).toEqual([githubIssueTemplates({ types: { bug: 'bug' } })]);
+      expect(creation).toEqual({ extensions: defaultExtensions });
     });
 
-    it('only sets issue types that are enabled', () => {
+    it('uses the templates from props instead of the defaults', () => {
       const creation = testBlock(issueTypes, {
         props: {
-          issueTypes: [{ name: 'Bug' }, { name: 'Chore' }, { isEnabled: false, name: 'Feature' }],
+          issueTypes: [
+            { name: 'Defect', templates: ['bug'] },
+            { name: 'Maintenance', templates: ['documentation', 'tooling'] },
+            { name: 'Feature' },
+          ],
+        },
+        options: createOptions([]),
+      });
+
+      expect(creation.extensions).toEqual([
+        githubIssueTemplates({
+          types: { bug: 'Defect', documentation: 'Maintenance', tooling: 'Maintenance' },
+        }),
+      ]);
+    });
+
+    it('does not use issue types that are disabled', () => {
+      const creation = testBlock(issueTypes, {
+        props: {
+          issueTypes: [
+            { name: 'Bug', templates: ['bug'] },
+            { name: 'Chore', templates: ['documentation'] },
+            { isEnabled: false, name: 'Feature', templates: ['feature'] },
+          ],
         },
         options: createOptions([{ ...existingChore, isEnabled: false }]),
       });
 
       expect(creation.extensions).toEqual([githubIssueTemplates({ types: { bug: 'Bug' } })]);
+    });
+
+    it('replaces the types of existing templates', () => {
+      const { files } = producePreset(preset, {
+        files: {
+          '.github': {
+            ISSUE_TEMPLATE: {
+              '02-documentation.yml': [formatYaml({ name: 'Documentation', type: 'Task' })],
+            },
+          },
+        },
+        options: createOptions(existingDefaults),
+      });
+
+      expect(files).toMatchObject({
+        '.github': {
+          ISSUE_TEMPLATE: {
+            '02-documentation.yml': expect.stringContaining('\ntype: Chore\n'),
+          },
+        },
+      });
     });
   });
 });
