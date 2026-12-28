@@ -34,9 +34,9 @@ This table summarizes each block and which base levels they're included in:
 | Gitattributes                      | `--add-gitattributes`, `--exclude-gitattributes`                                           | ✔️      | ✅     | 💯         |
 | GitHub Actions CI                  | `--add-github-actions-ci`, `--exclude-github-actions-ci`                                   | ✔️      | ✅     | 💯         |
 | GitHub Issue Templates             | `--add-github-issue-templates`, `--exclude-github-issue-templates`                         | ✔️      | ✅     | 💯         |
+| GitHub Issue Types                 | `--add-github-issue-types`, `--exclude-github-issue-types`                                 | ✔️      | ✅     | 💯         |
 | GitHub PR Template                 | `--add-github-pr-template`, `--exclude-github-pr-template`                                 | ✔️      | ✅     | 💯         |
 | Gitignore                          | `--add-gitignore`, `--exclude-gitignore`                                                   | ✔️      | ✅     | 💯         |
-| Issue Types                        | `--add-issue-types`, `--exclude-issue-types`                                               | ✔️      | ✅     | 💯         |
 | Knip                               | `--add-knip`, `--exclude-knip`                                                             |         |        | 💯         |
 | Lint PR                            | `--add-lint-pr`, `--exclude-lint-pr`                                                       |         | ✅     | 💯         |
 | MIT License                        | `--add-mit-license`, `--exclude-mit-license`                                               | ✔️      | ✅     | 💯         |
@@ -163,17 +163,17 @@ In code, assorted repository documentation files for GitHub are created:
 On the GitHub repository, metadata will be populated:
 
 - [Issue labels](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels) for issue areas, statuses, and types.
-- [Issue types](#issue-types) for administrative tasks, bugs, chores, and features.
+- [Issue types](#github-issue-types) for administrative tasks, bugs, chores, and features.
 - [Repository settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features) such as [branch rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) and [squash merging PRs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges)
 
-#### Issue Types
+#### GitHub Issue Types
 
 `Admin`, `Bug`, `Chore`, and `Feature` [issue types](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types-in-an-organization) are created on the organization or user that owns the repository, or updated if they're different.
 Use the `issueTypes` prop in a [configuration file](./Configuration%20Files.md#extensions) to use your own list instead.
 It fully replaces the defaults, so include any of them that you want to keep:
 
 ```ts
-blockIssueTypes({
+blockGithubIssueTypes({
   issueTypes: [
     { name: 'Defect', description: 'Something is broken', color: 'orange', templates: ['bug'] },
     { name: 'Epic', description: 'A large body of work', color: 'purple' },
@@ -195,7 +195,7 @@ If your own list doesn't assign an issue type to a template, bugs and features s
 
 Issue types are shared by every repository with the same owner.
 Existing issue types that aren't listed are never deleted, but repositories that define the same issue type differently will overwrite each other's changes.
-Use `--exclude-issue-types` in repositories that shouldn't manage them.
+Use `--exclude-github-issue-types` in repositories that shouldn't manage them.
 
 For a repository owned by an organization, changing issue types requires being an administrator of the organization and having a token with the `admin:org` scope:
 

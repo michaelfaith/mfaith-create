@@ -6,7 +6,7 @@ import { base } from '../base.ts';
 import type { ExistingIssueTypes, IssueType } from '../Options.ts';
 import { formatYaml } from './files/formatYaml.ts';
 import { githubIssueTemplates } from './githubIssueTemplates.ts';
-import { issueTypes } from './issueTypes.ts';
+import { githubIssueTypes } from './githubIssueTypes.ts';
 import { optionsBase } from './options.fakes.ts';
 
 const existingAdmin: IssueType = {
@@ -52,9 +52,9 @@ function createOptions(
   return { ...optionsBase, existingIssueTypes: { issueTypes: existingIssueTypes, ownerType } };
 }
 
-describe(issueTypes, () => {
+describe(githubIssueTypes, () => {
   it('does not send requests when existing issue types are unavailable', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ name: 'Epic' }] },
       options: optionsBase,
     });
@@ -63,7 +63,7 @@ describe(issueTypes, () => {
   });
 
   it('creates the default issue types when the organization has none', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions([]),
     });
 
@@ -137,7 +137,7 @@ describe(issueTypes, () => {
   });
 
   it('does not send requests when existing issue types match', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions(existingDefaults),
     });
 
@@ -145,7 +145,7 @@ describe(issueTypes, () => {
   });
 
   it('leaves existing issue types that are not listed alone', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions([...existingDefaults, { id: 4, isEnabled: true, name: 'Task' }]),
     });
 
@@ -153,7 +153,7 @@ describe(issueTypes, () => {
   });
 
   it('only updates the existing issue types that differ', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions([
         existingAdmin,
         { ...existingBug, color: 'pink', name: 'bug' },
@@ -197,7 +197,7 @@ describe(issueTypes, () => {
   });
 
   it('does not send requests when props has an empty list', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [] },
       options: createOptions([]),
     });
@@ -206,7 +206,7 @@ describe(issueTypes, () => {
   });
 
   it('uses the issue types from props instead of the defaults', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ color: 'purple', isEnabled: false, name: 'Epic' }] },
       options: createOptions([]),
     });
@@ -240,7 +240,7 @@ describe(issueTypes, () => {
   });
 
   it('does not fill in unspecified properties from a default with the same name', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ color: 'orange', name: 'Bug' }] },
       options: createOptions([{ ...existingBug, description: 'Custom description' }]),
     });
@@ -275,7 +275,7 @@ describe(issueTypes, () => {
   });
 
   it('uses the user endpoints when the owner is a user', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions(
         [existingAdmin, { ...existingBug, color: 'pink' }, existingFeature],
         'user',
@@ -327,7 +327,7 @@ describe(issueTypes, () => {
   });
 
   it('keeps existing values for properties that are not specified', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ color: 'green', name: 'Epic' }] },
       options: createOptions([
         ...existingDefaults,
@@ -365,7 +365,7 @@ describe(issueTypes, () => {
   });
 
   it('keeps the existing color when it is not specified', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ description: 'Bigger work', name: 'Epic' }] },
       options: createOptions([
         ...existingDefaults,
@@ -405,7 +405,7 @@ describe(issueTypes, () => {
   describe('issue templates', () => {
     const preset = base.createPreset({
       about: { name: 'Test' },
-      blocks: [githubIssueTemplates, issueTypes],
+      blocks: [githubIssueTemplates, githubIssueTypes],
     });
 
     it('sets the type of every template', () => {
@@ -424,13 +424,13 @@ describe(issueTypes, () => {
     });
 
     it('still sets template types when existing issue types are unavailable', () => {
-      const creation = testBlock(issueTypes, { options: optionsBase });
+      const creation = testBlock(githubIssueTypes, { options: optionsBase });
 
       expect(creation).toEqual({ extensions: defaultExtensions });
     });
 
     it('uses the templates from props instead of the defaults', () => {
-      const creation = testBlock(issueTypes, {
+      const creation = testBlock(githubIssueTypes, {
         props: {
           issueTypes: [
             { name: 'Defect', templates: ['bug'] },
@@ -449,7 +449,7 @@ describe(issueTypes, () => {
     });
 
     it('does not use issue types that are disabled', () => {
-      const creation = testBlock(issueTypes, {
+      const creation = testBlock(githubIssueTypes, {
         props: {
           issueTypes: [
             { name: 'Bug', templates: ['bug'] },

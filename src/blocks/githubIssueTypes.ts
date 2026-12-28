@@ -5,16 +5,16 @@ import { base } from '../base.ts';
 import type { ExistingIssueTypes, IssueType } from '../Options.ts';
 import type { BlockWithProps } from './Block.ts';
 import { githubIssueTemplates } from './githubIssueTemplates.ts';
-import { issueTypesData } from './issueTypes.data.ts';
-import { type OutcomeIssueType, outcomeIssueTypeSchema } from './issueTypes/schemas.ts';
+import { githubIssueTypesData } from './githubIssueTypes.data.ts';
+import { type OutcomeIssueType, outcomeIssueTypeSchema } from './githubIssueTypes/schemas.ts';
 
-export interface IssueTypesProps {
+export interface GithubIssueTypesProps {
   issueTypes?: OutcomeIssueType[] | undefined;
 }
 
-export const issueTypes: BlockWithProps<IssueTypesProps> = base.createBlock({
+export const githubIssueTypes: BlockWithProps<GithubIssueTypesProps> = base.createBlock({
   about: {
-    name: 'Issue Types',
+    name: 'GitHub Issue Types',
     description:
       'Create and update the issue types of the GitHub organization or user that owns the repository.',
   },
@@ -27,7 +27,7 @@ export const issueTypes: BlockWithProps<IssueTypesProps> = base.createBlock({
     const existingByName = new Map(
       existingIssueTypes?.issueTypes.map((issueType) => [issueType.name.toLowerCase(), issueType]),
     );
-    const outcomes = props.issueTypes ?? issueTypesData;
+    const outcomes = props.issueTypes ?? githubIssueTypesData;
 
     const extensions = [
       githubIssueTemplates({

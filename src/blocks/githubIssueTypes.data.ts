@@ -1,8 +1,8 @@
-import type { OutcomeIssueType } from './issueTypes/schemas.ts';
+import type { OutcomeIssueType } from './githubIssueTypes/schemas.ts';
 
 // Bug and Feature match the issue types GitHub creates by default,
 // to avoid unnecessarily changing them.
-export const issueTypesData: OutcomeIssueType[] = [
+export const githubIssueTypesData: OutcomeIssueType[] = [
   {
     name: 'Admin',
     description: 'Purely administrative task',
