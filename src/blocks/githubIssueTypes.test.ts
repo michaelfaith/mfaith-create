@@ -1,8 +1,12 @@
+import { producePreset } from 'bingo-stratum';
 import { testBlock } from 'bingo-stratum-testers';
 import { describe, expect, it } from 'vitest';
 
+import { base } from '../base.ts';
 import type { ExistingIssueTypes, IssueType } from '../Options.ts';
-import { issueTypes } from './issueTypes.ts';
+import { formatYaml } from './files/formatYaml.ts';
+import { githubIssueTemplates } from './githubIssueTemplates.ts';
+import { githubIssueTypes } from './githubIssueTypes.ts';
 import { optionsBase } from './options.fakes.ts';
 
 const existingAdmin: IssueType = {
@@ -35,6 +39,12 @@ const existingFeature: IssueType = {
 };
 const existingDefaults = [existingAdmin, existingBug, existingChore, existingFeature];
 
+const defaultExtensions = [
+  githubIssueTemplates({
+    types: { bug: 'Bug', documentation: 'Chore', feature: 'Feature', tooling: 'Chore' },
+  }),
+];
+
 function createOptions(
   existingIssueTypes: IssueType[],
   ownerType: ExistingIssueTypes['ownerType'] = 'organization',
@@ -42,23 +52,36 @@ function createOptions(
   return { ...optionsBase, existingIssueTypes: { issueTypes: existingIssueTypes, ownerType } };
 }
 
-describe(issueTypes, () => {
+describe(githubIssueTypes, () => {
   it('does not send requests when existing issue types are unavailable', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ name: 'Epic' }] },
       options: optionsBase,
     });
 
-    expect(creation).toEqual({});
+    expect(creation).toEqual({ extensions: [githubIssueTemplates({ types: {} })] });
   });
 
   it('creates the default issue types when the organization has none', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions([]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block GitHub Issue Templates]",
+            "props": {
+              "types": {
+                "bug": "Bug",
+                "documentation": "Chore",
+                "feature": "Feature",
+                "tooling": "Chore",
+              },
+            },
+          },
+        ],
         "requests": [
           {
             "endpoint": "POST /orgs/{org}/issue-types",
@@ -114,23 +137,23 @@ describe(issueTypes, () => {
   });
 
   it('does not send requests when existing issue types match', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions(existingDefaults),
     });
 
-    expect(creation).toEqual({ requests: [] });
+    expect(creation).toEqual({ extensions: defaultExtensions, requests: [] });
   });
 
   it('leaves existing issue types that are not listed alone', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions([...existingDefaults, { id: 4, isEnabled: true, name: 'Task' }]),
     });
 
-    expect(creation).toEqual({ requests: [] });
+    expect(creation).toEqual({ extensions: defaultExtensions, requests: [] });
   });
 
   it('only updates the existing issue types that differ', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions([
         existingAdmin,
         { ...existingBug, color: 'pink', name: 'bug' },
@@ -141,6 +164,19 @@ describe(issueTypes, () => {
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block GitHub Issue Templates]",
+            "props": {
+              "types": {
+                "bug": "Bug",
+                "documentation": "Chore",
+                "feature": "Feature",
+                "tooling": "Chore",
+              },
+            },
+          },
+        ],
         "requests": [
           {
             "endpoint": "PUT /orgs/{org}/issue-types/{issue_type_id}",
@@ -161,22 +197,30 @@ describe(issueTypes, () => {
   });
 
   it('does not send requests when props has an empty list', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [] },
       options: createOptions([]),
     });
 
-    expect(creation).toEqual({ requests: [] });
+    expect(creation).toEqual({ extensions: [githubIssueTemplates({ types: {} })], requests: [] });
   });
 
   it('uses the issue types from props instead of the defaults', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ color: 'purple', isEnabled: false, name: 'Epic' }] },
       options: createOptions([]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block GitHub Issue Templates]",
+            "props": {
+              "types": {},
+            },
+          },
+        ],
         "requests": [
           {
             "endpoint": "POST /orgs/{org}/issue-types",
@@ -196,13 +240,21 @@ describe(issueTypes, () => {
   });
 
   it('does not fill in unspecified properties from a default with the same name', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ color: 'orange', name: 'Bug' }] },
       options: createOptions([{ ...existingBug, description: 'Custom description' }]),
     });
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block GitHub Issue Templates]",
+            "props": {
+              "types": {},
+            },
+          },
+        ],
         "requests": [
           {
             "endpoint": "PUT /orgs/{org}/issue-types/{issue_type_id}",
@@ -223,7 +275,7 @@ describe(issueTypes, () => {
   });
 
   it('uses the user endpoints when the owner is a user', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       options: createOptions(
         [existingAdmin, { ...existingBug, color: 'pink' }, existingFeature],
         'user',
@@ -232,6 +284,19 @@ describe(issueTypes, () => {
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block GitHub Issue Templates]",
+            "props": {
+              "types": {
+                "bug": "Bug",
+                "documentation": "Chore",
+                "feature": "Feature",
+                "tooling": "Chore",
+              },
+            },
+          },
+        ],
         "requests": [
           {
             "endpoint": "PUT /user/issue-types/{issue_type_id}",
@@ -262,7 +327,7 @@ describe(issueTypes, () => {
   });
 
   it('keeps existing values for properties that are not specified', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ color: 'green', name: 'Epic' }] },
       options: createOptions([
         ...existingDefaults,
@@ -272,6 +337,14 @@ describe(issueTypes, () => {
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block GitHub Issue Templates]",
+            "props": {
+              "types": {},
+            },
+          },
+        ],
         "requests": [
           {
             "endpoint": "PUT /orgs/{org}/issue-types/{issue_type_id}",
@@ -292,7 +365,7 @@ describe(issueTypes, () => {
   });
 
   it('keeps the existing color when it is not specified', () => {
-    const creation = testBlock(issueTypes, {
+    const creation = testBlock(githubIssueTypes, {
       props: { issueTypes: [{ description: 'Bigger work', name: 'Epic' }] },
       options: createOptions([
         ...existingDefaults,
@@ -302,6 +375,14 @@ describe(issueTypes, () => {
 
     expect(creation).toMatchInlineSnapshot(`
       {
+        "extensions": [
+          {
+            "block": "[Block GitHub Issue Templates]",
+            "props": {
+              "types": {},
+            },
+          },
+        ],
         "requests": [
           {
             "endpoint": "PUT /orgs/{org}/issue-types/{issue_type_id}",
@@ -319,5 +400,88 @@ describe(issueTypes, () => {
         ],
       }
     `);
+  });
+
+  describe('issue templates', () => {
+    const preset = base.createPreset({
+      about: { name: 'Test' },
+      blocks: [githubIssueTemplates, githubIssueTypes],
+    });
+
+    it('sets the type of every template', () => {
+      const { files } = producePreset(preset, { options: createOptions(existingDefaults) });
+
+      expect(files).toEqual({
+        '.github': {
+          ISSUE_TEMPLATE: {
+            '01-bug.yml': expect.stringContaining('\ntype: Bug\n'),
+            '02-documentation.yml': expect.stringContaining('\ntype: Chore\n'),
+            '03-feature.yml': expect.stringContaining('\ntype: Feature\n'),
+            '04-tooling.yml': expect.stringContaining('\ntype: Chore\n'),
+          },
+        },
+      });
+    });
+
+    it('still sets template types when existing issue types are unavailable', () => {
+      const creation = testBlock(githubIssueTypes, { options: optionsBase });
+
+      expect(creation).toEqual({ extensions: defaultExtensions });
+    });
+
+    it('uses the templates from props instead of the defaults', () => {
+      const creation = testBlock(githubIssueTypes, {
+        props: {
+          issueTypes: [
+            { name: 'Defect', templates: ['bug'] },
+            { name: 'Maintenance', templates: ['documentation', 'tooling'] },
+            { name: 'Feature' },
+          ],
+        },
+        options: createOptions([]),
+      });
+
+      expect(creation.extensions).toEqual([
+        githubIssueTemplates({
+          types: { bug: 'Defect', documentation: 'Maintenance', tooling: 'Maintenance' },
+        }),
+      ]);
+    });
+
+    it('does not use issue types that are disabled', () => {
+      const creation = testBlock(githubIssueTypes, {
+        props: {
+          issueTypes: [
+            { name: 'Bug', templates: ['bug'] },
+            { name: 'Chore', templates: ['documentation'] },
+            { isEnabled: false, name: 'Feature', templates: ['feature'] },
+          ],
+        },
+        options: createOptions([{ ...existingChore, isEnabled: false }]),
+      });
+
+      expect(creation.extensions).toEqual([githubIssueTemplates({ types: { bug: 'Bug' } })]);
+    });
+
+    it('replaces the types of existing templates', () => {
+      const { files } = producePreset(preset, {
+        files: {
+          '.github': {
+            ISSUE_TEMPLATE: {
+              '02-documentation.yml': [formatYaml({ name: 'Documentation', type: 'Task' })],
+            },
+          },
+        },
+        options: createOptions(existingDefaults),
+      });
+
+      expect(files).toMatchObject({
+        '.github': {
+          ISSUE_TEMPLATE: {
+            '02-documentation.yml': expect.stringContaining('\ntype: Chore\n'),
+          },
+        },
+      });
+    });
   });
 });

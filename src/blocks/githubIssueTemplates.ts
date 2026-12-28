@@ -1,15 +1,17 @@
 import z from 'zod';
 
 import { base } from '../base.ts';
-import { isPlainObject } from '../utils/isPlainObject.ts';
 import type { BlockWithProps } from './Block.ts';
 import { formatYaml } from './files/formatYaml.ts';
-import { intakeDirectoryOfYamlFiles } from './intake/intakeDirectoryOfYamlFiles.ts';
 import { removeFiles } from './removeFiles.ts';
 
-const issueTemplateKinds = ['bug', 'documentation', 'feature', 'tooling'] as const;
-
-export type IssueTemplateKind = (typeof issueTemplateKinds)[number];
+export type IssueTemplateKind = 'bug' | 'documentation' | 'feature' | 'tooling';
+export const issueTemplateKindSchema: z.ZodType<IssueTemplateKind> = z.enum([
+  'bug',
+  'documentation',
+  'feature',
+  'tooling',
+]);
 
 const issueTemplateTypesSchema: z.ZodType<IssueTemplateTypes> = z
   .object({
@@ -31,35 +33,6 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
   props: {
     types: issueTemplateTypesSchema.optional(),
   },
-  intake({ files }) {
-    const githubDir = files['.github'];
-    if (!githubDir || Array.isArray(githubDir)) {
-      return undefined;
-    }
-
-    const issueTemplateDir = githubDir.ISSUE_TEMPLATE;
-    if (!issueTemplateDir || Array.isArray(issueTemplateDir)) {
-      return undefined;
-    }
-
-    const issueTemplates = intakeDirectoryOfYamlFiles(issueTemplateDir);
-    const issueTemplateEntries = Object.entries(issueTemplates);
-
-    // Using the issue template kind array to construct the props, for each kind
-    // match an issue template file that includes the kind name (e.g. `01-bug.yml`)
-    // and set the `type` from that files loaded object.
-    // If no match is found, return `undefined` for that kind.
-    return {
-      types: Object.fromEntries(
-        issueTemplateKinds.map((kind) => {
-          const matchedFile = issueTemplateEntries.find(([filePath]) =>
-            filePath.includes(kind),
-          )?.[1];
-          return [kind, isPlainObject(matchedFile) ? matchedFile.type : undefined];
-        }),
-      ),
-    };
-  },
   produce({ options, props }) {
     const { types } = props;
     return {
@@ -70,7 +43,7 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
               name: '🐛 Bug',
               description: 'Report a bug trying to run the code',
               title: '🐛 Bug: <short description of the bug>',
-              type: types?.bug ?? 'Bug',
+              type: types?.bug,
               labels: ['status: in discussion', 'type: bug'],
               body: [
                 {
@@ -178,7 +151,7 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
               name: '🚀 Feature',
               description: 'Request that a new feature be added or an existing feature improved',
               title: '🚀 Feature: <short description of the feature>',
-              type: types?.feature ?? 'Feature',
+              type: types?.feature,
               labels: ['status: in discussion', 'type: feature'],
               body: [
                 {

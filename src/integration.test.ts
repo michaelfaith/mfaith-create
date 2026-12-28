@@ -13,7 +13,6 @@ import {
   blockAreTheTypesWrong,
   blockCspell,
   blockEslint,
-  blockGithubIssueTemplates,
   blockKnip,
   blockRenovate,
   blockTemplatedWith,
@@ -126,12 +125,6 @@ If you're interested in learning more, see the 'getting started' docs on:
                   ],
                 },
               ],
-            }),
-            blockGithubIssueTemplates({
-              types: {
-                documentation: 'Chore',
-                tooling: 'Chore',
-              },
             }),
             blockKnip({
               ignoreDependencies: [

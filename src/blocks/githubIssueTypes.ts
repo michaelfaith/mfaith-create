@@ -4,16 +4,17 @@ import { z } from 'zod';
 import { base } from '../base.ts';
 import type { ExistingIssueTypes, IssueType } from '../Options.ts';
 import type { BlockWithProps } from './Block.ts';
-import { issueTypesData } from './issueTypes.data.ts';
-import { type OutcomeIssueType, outcomeIssueTypeSchema } from './issueTypes/schemas.ts';
+import { githubIssueTemplates } from './githubIssueTemplates.ts';
+import { githubIssueTypesData } from './githubIssueTypes.data.ts';
+import { type OutcomeIssueType, outcomeIssueTypeSchema } from './githubIssueTypes/schemas.ts';
 
-export interface IssueTypesProps {
+export interface GithubIssueTypesProps {
   issueTypes?: OutcomeIssueType[] | undefined;
 }
 
-export const issueTypes: BlockWithProps<IssueTypesProps> = base.createBlock({
+export const githubIssueTypes: BlockWithProps<GithubIssueTypesProps> = base.createBlock({
   about: {
-    name: 'Issue Types',
+    name: 'GitHub Issue Types',
     description:
       'Create and update the issue types of the GitHub organization or user that owns the repository.',
   },
@@ -23,26 +24,40 @@ export const issueTypes: BlockWithProps<IssueTypesProps> = base.createBlock({
   produce({ options, props }) {
     const { existingIssueTypes, owner } = options;
 
+    const existingByName = new Map(
+      existingIssueTypes?.issueTypes.map((issueType) => [issueType.name.toLowerCase(), issueType]),
+    );
+    const resultingTypes = props.issueTypes ?? githubIssueTypesData;
+
+    const extensions = [
+      githubIssueTemplates({
+        types: Object.fromEntries(
+          resultingTypes
+            .filter(
+              ({ isEnabled, name }) =>
+                isEnabled ?? existingByName.get(name.toLowerCase())?.isEnabled ?? true,
+            )
+            .flatMap(({ name, templates = [] }) => templates.map((template) => [template, name])),
+        ),
+      }),
+    ];
+
     // If the existing issue types can't be read, such as when the owner is a different user,
-    // then there's nothing that can safely be changed.
+    // then there's nothing on the owner that can safely be changed.
     if (!existingIssueTypes) {
-      return {};
+      return { extensions };
     }
 
-    const existingByName = new Map(
-      existingIssueTypes.issueTypes.map((issueType) => [issueType.name.toLowerCase(), issueType]),
-    );
-    const outcomes = props.issueTypes ?? issueTypesData;
-
-    // Existing issue types that aren't in the outcomes are intentionally left alone:
+    // Existing issue types that aren't in the resulting types are intentionally left alone:
     // they're shared by every repository with the same owner.
     return {
-      requests: outcomes.flatMap((outcome) =>
+      extensions,
+      requests: resultingTypes.flatMap((resultingType) =>
         createIssueTypeRequests(
           owner,
           existingIssueTypes.ownerType,
-          outcome,
-          existingByName.get(outcome.name.toLowerCase()),
+          resultingType,
+          existingByName.get(resultingType.name.toLowerCase()),
         ),
       ),
     };
