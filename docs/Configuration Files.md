@@ -122,13 +122,13 @@ For example, this configuration file omits the default _"This package was templa
 
 ```ts
 // mfaith-create.config.ts
-import { blockTemplatedBy } from '@mfaith/create';
+import { blockTemplatedWith } from '@mfaith/create';
 import { type Config, createConfig } from '@mfaith/create/config';
 
 const config: Config = createConfig({
   refinements: {
     blocks: {
-      exclude: [blockTemplatedBy],
+      exclude: [blockTemplatedWith],
     },
   },
 });
