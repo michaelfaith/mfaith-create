@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.9](https://github.com/michaelfaith/mfaith-create/compare/v0.12.8...v0.12.9) (2026-12-28)
+
+
+### 🚀 Features
+
+* **GitHubIssueTypes:** set issue types for issue templates ([#797](https://github.com/michaelfaith/mfaith-create/issues/797)) ([74a2647](https://github.com/michaelfaith/mfaith-create/commit/74a2647e2202f0218d3f60c26e2895167ff329b1))
+* **IssueTypes:** add block for managing issue types ([#792](https://github.com/michaelfaith/mfaith-create/issues/792)) ([9a2ad36](https://github.com/michaelfaith/mfaith-create/commit/9a2ad361b61fb6ff16159190673f94208833f656))
+
+
+### 🩹 Bug Fixes
+
+* **GitHubPRTemplate:** use lowercase pull request template filename ([#795](https://github.com/michaelfaith/mfaith-create/issues/795)) ([e4003e3](https://github.com/michaelfaith/mfaith-create/commit/e4003e3c6316c25d8a9d23d88ca1087ec3f7970c))
+
 ## [0.12.8](https://github.com/michaelfaith/mfaith-create/compare/v0.12.7...v0.12.8) (2026-12-27)
 
 
