@@ -181,6 +181,18 @@ blockIssueTypes({
 });
 ```
 
+They're also set as the types of the issue templates: `Bug` for bugs, `Feature` for features, and `Chore` for documentation and tooling.
+If your own list doesn't include one of those, use the `types` prop of the issue templates block to set the types of its templates:
+
+```ts
+blockGithubIssueTemplates({
+  types: {
+    documentation: 'Maintenance',
+    tooling: 'Maintenance',
+  },
+});
+```
+
 Issue types are shared by every repository with the same owner.
 Existing issue types that aren't listed are never deleted, but repositories that define the same issue type differently will overwrite each other's changes.
 Use `--exclude-issue-types` in repositories that shouldn't manage them.

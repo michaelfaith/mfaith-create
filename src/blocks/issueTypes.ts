@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { base } from '../base.ts';
 import type { ExistingIssueTypes, IssueType } from '../Options.ts';
 import type { BlockWithProps } from './Block.ts';
+import { githubIssueTemplates } from './githubIssueTemplates.ts';
 import { issueTypesData } from './issueTypes.data.ts';
 import { type OutcomeIssueType, outcomeIssueTypeSchema } from './issueTypes/schemas.ts';
 
@@ -34,9 +35,29 @@ export const issueTypes: BlockWithProps<IssueTypesProps> = base.createBlock({
     );
     const outcomes = props.issueTypes ?? issueTypesData;
 
+    // Templates should only be given issue types that are managed here and enabled
+    const enabledNames = new Map(
+      outcomes
+        .filter(
+          ({ isEnabled, name }) =>
+            isEnabled ?? existingByName.get(name.toLowerCase())?.isEnabled ?? true,
+        )
+        .map(({ name }) => [name.toLowerCase(), name]),
+    );
+
     // Existing issue types that aren't in the outcomes are intentionally left alone:
     // they're shared by every repository with the same owner.
     return {
+      extensions: [
+        githubIssueTemplates({
+          types: {
+            bug: enabledNames.get('bug'),
+            documentation: enabledNames.get('chore'),
+            feature: enabledNames.get('feature'),
+            tooling: enabledNames.get('chore'),
+          },
+        }),
+      ],
       requests: outcomes.flatMap((outcome) =>
         createIssueTypeRequests(
           owner,
