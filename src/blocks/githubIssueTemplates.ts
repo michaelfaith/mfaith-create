@@ -43,7 +43,7 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
               name: '🐛 Bug',
               description: 'Report a bug trying to run the code',
               title: '🐛 Bug: <short description of the bug>',
-              type: types?.bug ?? 'Bug',
+              type: types?.bug,
               labels: ['status: in discussion', 'type: bug'],
               body: [
                 {
@@ -151,7 +151,7 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
               name: '🚀 Feature',
               description: 'Request that a new feature be added or an existing feature improved',
               title: '🚀 Feature: <short description of the feature>',
-              type: types?.feature ?? 'Feature',
+              type: types?.feature,
               labels: ['status: in discussion', 'type: feature'],
               body: [
                 {

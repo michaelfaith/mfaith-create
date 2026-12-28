@@ -22,8 +22,6 @@ describe(githubIssueTemplates, () => {
 
       title: '🐛 Bug: <short description of the bug>'
 
-      type: Bug
-
       labels:
         - 'status: in discussion'
         - 'type: bug'
@@ -97,8 +95,6 @@ describe(githubIssueTemplates, () => {
       description: Request that a new feature be added or an existing feature improved
 
       title: '🚀 Feature: <short description of the feature>'
-
-      type: Feature
 
       labels:
         - 'status: in discussion'

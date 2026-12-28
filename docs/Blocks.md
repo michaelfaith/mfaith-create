@@ -191,7 +191,7 @@ Use `templates` to choose which issue templates use each issue type: `bug`, `doc
 By default, bugs use `Bug`, features use `Feature`, and documentation and tooling use `Chore`.
 Types already in existing issue templates are replaced.
 
-If your own list doesn't assign an issue type to a template, bugs and features still use `Bug` and `Feature`, and documentation and tooling don't have a type.
+Templates that aren't assigned an issue type don't have one.
 
 Issue types are shared by every repository with the same owner.
 Existing issue types that aren't listed are never deleted, but repositories that define the same issue type differently will overwrite each other's changes.
