@@ -21,6 +21,7 @@ export const blockRepositoryVariables: BlockWithProps<BlockRepositoryVariablesPr
   base.createBlock({
     about: {
       name: 'Repository Variables',
+      description: 'Suggests the GitHub Actions variables that need to be populated.',
     },
     props: {
       variables: z.array(variableSchema).default([]),

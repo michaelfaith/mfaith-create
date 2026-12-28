@@ -8,6 +8,7 @@ export const stylisticComment = "Stylistic concerns that don't interfere with Pr
 export const eslintMoreStyling: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint More Styling',
+    description: 'Enables additional ESLint rules for consistent code style.',
   },
   produce() {
     return {

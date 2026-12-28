@@ -6,6 +6,7 @@ import { JS_TS_FILES } from './eslint/globs.ts';
 export const eslintNode: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint Node Plugin',
+    description: 'Adds linting for Node.js-specific issues, such as using unsupported features.',
   },
   produce() {
     return {

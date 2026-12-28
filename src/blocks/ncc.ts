@@ -16,6 +16,7 @@ export interface NccProps {
 export const ncc: BlockWithProps<NccProps> = base.createBlock({
   about: {
     name: 'ncc',
+    description: 'Sets up the project to build with tsc and bundle releases with ncc.',
   },
   props: {
     entry: z.string().optional(),

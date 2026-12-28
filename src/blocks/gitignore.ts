@@ -11,6 +11,7 @@ export interface GitignoreProps {
 export const gitignore: BlockWithProps<GitignoreProps> = base.createBlock({
   about: {
     name: 'Gitignore',
+    description: 'Adds a .gitignore file to the project.',
   },
   props: {
     ignores: z.array(z.string()).default([]),

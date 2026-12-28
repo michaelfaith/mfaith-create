@@ -6,6 +6,7 @@ import { JS_TS_FILES } from './eslint/globs.ts';
 export const eslintRegexp: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint RegExp Plugin',
+    description: 'Adds linting for regular expressions.',
   },
   produce() {
     return {

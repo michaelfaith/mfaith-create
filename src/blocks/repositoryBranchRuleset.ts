@@ -12,6 +12,8 @@ export const repositoryBranchRuleset: BlockWithProps<RepositoryBranchRulesetProp
   base.createBlock({
     about: {
       name: 'Repository Branch Ruleset',
+      description:
+        'Protects the main branch with a GitHub ruleset, including required status checks.',
     },
     props: {
       requiredStatusChecks: z.array(z.string()).optional(),

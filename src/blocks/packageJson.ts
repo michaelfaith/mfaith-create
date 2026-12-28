@@ -26,6 +26,7 @@ export interface PackageJsonProps {
 export const packageJson: BlockWithProps<PackageJsonProps> = base.createBlock({
   about: {
     name: 'Package JSON',
+    description: "Creates the project's package.json and installs its dependencies.",
   },
   props: {
     cleanupCommands: z.array(z.string()).default([]),

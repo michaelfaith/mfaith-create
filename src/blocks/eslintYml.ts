@@ -5,6 +5,7 @@ import { eslint } from './eslint.ts';
 export const eslintYml: BlockWithoutProps = base.createBlock({
   about: {
     name: 'ESLint YML Plugin',
+    description: 'Adds linting for YAML files, including file extensions and sorting.',
   },
   produce() {
     return {

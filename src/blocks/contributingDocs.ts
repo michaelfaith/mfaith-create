@@ -5,6 +5,7 @@ import { removeFiles } from './removeFiles.ts';
 export const contributingDocs: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Contributing Docs',
+    description: 'Adds a CONTRIBUTING.md guide for reporting issues and sending pull requests.',
   },
   produce({ options }) {
     return {

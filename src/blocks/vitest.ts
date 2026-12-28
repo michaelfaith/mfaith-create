@@ -81,6 +81,7 @@ export interface VitestProps {
 export const vitest: BlockWithProps<VitestProps> = base.createBlock({
   about: {
     name: 'Vitest',
+    description: 'Sets up Vitest for running tests, including coverage, linting, and CI jobs.',
   },
   props: {
     actionSteps: z.array(stepSchema).default([]),

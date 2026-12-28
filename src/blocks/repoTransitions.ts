@@ -10,6 +10,8 @@ import { resolveUses } from './workflows/resolveUses.ts';
 export const repoTransitions: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Transitions',
+    description:
+      'Creates a workflow that re-runs @mfaith/create on PRs that update it, and commits any changes.',
   },
   produce({ options }) {
     return {

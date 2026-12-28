@@ -5,6 +5,7 @@ import { readme } from './readme.ts';
 export const templatedWith: BlockWithoutProps = base.createBlock({
   about: {
     name: 'Templated With',
+    description: 'Adds a notice to the README.md that the project was created with this template.',
   },
   produce({ options }) {
     return {

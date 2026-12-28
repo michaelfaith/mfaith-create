@@ -31,6 +31,7 @@ export interface VscodeProps {
 export const vscode: BlockWithProps<VscodeProps> = base.createBlock({
   about: {
     name: 'VS Code',
+    description: 'Adds VS Code settings, recommended extensions, debuggers, and tasks.',
   },
   props: {
     debuggers: z.array(debuggerSchema).optional(),

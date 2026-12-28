@@ -6,6 +6,7 @@ import { prettier } from './prettier.ts';
 export const nvmrc: BlockWithoutProps = base.createBlock({
   about: {
     name: 'nvmrc',
+    description: "Adds an .nvmrc file with the project's pinned Node.js version.",
   },
   produce({ options }) {
     return {

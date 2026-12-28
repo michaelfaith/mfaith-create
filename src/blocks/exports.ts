@@ -33,6 +33,7 @@ const createExportEntries = (exports: Exports, isSrcExports: boolean): Record<st
 export const exports: BlockWithProps<ExportsProps> = base.createBlock({
   about: {
     name: 'Exports',
+    description: 'Adds the `exports` property to the package.json.',
   },
   props: {
     exports: exportsSchema.default({

@@ -22,6 +22,7 @@ export interface ExampleFilesProps {
 export const exampleFiles: BlockWithProps<ExampleFilesProps> = base.createBlock({
   about: {
     name: 'Example Files',
+    description: 'Adds starter source files and usage docs when setting up a new project.',
   },
   props: {
     files: fileEntrySchema.default({}),

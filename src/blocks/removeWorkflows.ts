@@ -11,6 +11,8 @@ export interface RemoveWorkflowsProps {
 export const removeWorkflows: BlockWithProps<RemoveWorkflowsProps> = base.createBlock({
   about: {
     name: 'Remove Workflows',
+    description:
+      'Removes GitHub Actions workflows that are no longer needed from existing projects.',
   },
   props: {
     workflows: z.array(z.string()).optional(),

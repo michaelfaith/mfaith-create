@@ -7,6 +7,7 @@ import { removeWorkflows } from './removeWorkflows.ts';
 export const pnpmDedupe: BlockWithoutProps = base.createBlock({
   about: {
     name: 'pnpm Dedupe',
+    description: 'Deduplicates dependencies with pnpm and checks for duplicates in CI.',
   },
   produce() {
     return {
