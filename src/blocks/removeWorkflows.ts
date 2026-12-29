@@ -17,11 +17,6 @@ export const removeWorkflows: BlockWithProps<RemoveWorkflowsProps> = base.create
   props: {
     workflows: z.array(z.string()).optional(),
   },
-  // TODO: Make produce() optional, so this empty-ish produce() can be removed
-  // https://github.com/JoshuaKGoldberg/bingo/issues/295
-  produce() {
-    return {};
-  },
   transition({ props }) {
     const { workflows } = props;
 

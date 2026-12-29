@@ -17,11 +17,6 @@ export const removeFiles: BlockWithProps<RemoveFilesProps> = base.createBlock({
   props: {
     files: z.array(z.string()).optional(),
   },
-  // TODO: Make produce() optional, so this empty-ish produce() can be removed
-  // https://github.com/JoshuaKGoldberg/bingo/issues/295
-  produce() {
-    return {};
-  },
   transition({ props }) {
     return {
       scripts: props.files
