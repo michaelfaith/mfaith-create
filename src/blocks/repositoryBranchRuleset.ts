@@ -60,11 +60,6 @@ export const repositoryBranchRuleset: BlockWithProps<RepositoryBranchRulesetProp
         ],
       };
     },
-    // TODO: Make produce() optional, so this empty-ish produce() can be removed
-    // https://github.com/JoshuaKGoldberg/bingo/issues/295
-    produce() {
-      return {};
-    },
   });
 
 function createRulesetParameters(
