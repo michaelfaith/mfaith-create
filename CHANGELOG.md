@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.12.10](https://github.com/michaelfaith/mfaith-create/compare/v0.12.9...v0.12.10) (2026-12-30)
+
+
+### 🚀 Features
+
+* **tsdown:** approve tsdown agent skills in pnpm workspace ([#804](https://github.com/michaelfaith/mfaith-create/issues/804)) ([047dd47](https://github.com/michaelfaith/mfaith-create/commit/047dd47e0a4765ca17a0371df8284e3676a7c8ff))
+
+
+### 🩹 Bug Fixes
+
+* **deps:** update dependency deepmerge-ts to v9 ([#812](https://github.com/michaelfaith/mfaith-create/issues/812)) ([6d2b8bf](https://github.com/michaelfaith/mfaith-create/commit/6d2b8bf11d18cb3f374953f42a0b17c38734791e))
+* **deps:** update dependency set-github-repository-labels to ^0.4.0 ([#806](https://github.com/michaelfaith/mfaith-create/issues/806)) ([f374408](https://github.com/michaelfaith/mfaith-create/commit/f374408cc6c8914e8f84f8a09ab5729d17c304a9))
+* resolve bins of packages that don't export their package.json ([#808](https://github.com/michaelfaith/mfaith-create/issues/808)) ([c31e98a](https://github.com/michaelfaith/mfaith-create/commit/c31e98ad216e2b0303fff3045f40d3faf156cd0d))
+
 ## [0.12.9](https://github.com/michaelfaith/mfaith-create/compare/v0.12.8...v0.12.9) (2026-12-28)
 
 
