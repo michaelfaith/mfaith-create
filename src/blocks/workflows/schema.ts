@@ -60,6 +60,7 @@ export const stepSchema: z.ZodType<Step> = z.unknown().transform((value, context
     parsed.error.issues.forEach(({ message, path }) => {
       context.addIssue({ code: 'custom', message, path });
     });
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-never -- Zod's documented way to bail out of a transform after adding issues
     return z.NEVER;
   }
 
