@@ -423,6 +423,19 @@ describe(githubActionsCi, () => {
     `);
   });
 
+  test('with a newer hashed version of an action in options', () => {
+    const creation = testBlock(githubActionsCi, {
+      options: {
+        ...optionsBase,
+        workflowsVersions: { 'pnpm/setup': { 'v99.0.0': { hash: 'abc' } } },
+      },
+    });
+
+    const files = JSON.stringify(creation.files);
+    expect(files).toContain('pnpm/setup@abc # v99.0.0');
+    expect(files).toMatch(/actions\/checkout@[\da-f]{40} # v/);
+  });
+
   describe('intake', () => {
     it('returns undefined when action.yaml does not exist', () => {
       const actual = testIntake(githubActionsCi, {

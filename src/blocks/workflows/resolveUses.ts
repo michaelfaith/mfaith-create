@@ -13,18 +13,16 @@ const semverCoercions = new CachedFactory((version: string) => {
  * @param action The name of the action
  * @param version The fallback version if no versions were detected (or provided) in options for this action.
  * @param workflowsVersions The set of action versions that were detected on initial read.
- * @param fallbackHash The commit hash of the fallback version. Providing it makes hashes preferred for the version, if available. Composite actions should still have hashes, while workflows should not (actions.lock has them now).
+ * @param preferHash Whether to prefer hashes for the version, if available. Composite actions should still have hashes, while workflows should not (actions.lock has them now).
  */
 export function resolveUses(
   action: string,
   version: string,
   workflowsVersions?: WorkflowsVersions,
-  fallbackHash?: string,
+  preferHash = false,
 ): string {
-  const fallback = fallbackHash ? `${action}@${fallbackHash} # ${version}` : `${action}@${version}`;
-
   if (!workflowsVersions || !(action in workflowsVersions)) {
-    return fallback;
+    return `${action}@${version}`;
   }
 
   const workflowVersions = workflowsVersions[action];
@@ -37,13 +35,13 @@ export function resolveUses(
     version,
   );
 
-  if (biggestVersion === version) {
-    return fallback;
+  if (!(biggestVersion in workflowVersions)) {
+    return `${action}@${biggestVersion}`;
   }
 
   const atBiggestVersion = workflowVersions[biggestVersion];
 
-  return atBiggestVersion.hash && fallbackHash
+  return atBiggestVersion.hash && preferHash
     ? `${action}@${atBiggestVersion.hash} # ${biggestVersion}`
     : `${action}@${biggestVersion}`;
 }

@@ -110,24 +110,7 @@ describe(resolveUses, () => {
     expect(actual).toBe('test-action@v1.3.5');
   });
 
-  it('uses the fallback hash when workflowsVersions does not contain the action', () => {
-    const actual = resolveUses('test-action', 'v1.2.3', {}, 'def');
-
-    expect(actual).toBe('test-action@def # v1.2.3');
-  });
-
-  it('uses the fallback hash when the provided version is the greatest', () => {
-    const actual = resolveUses(
-      'test-action',
-      'v1.2.3',
-      { 'test-action': { v1: { hash: 'abc' } } },
-      'def',
-    );
-
-    expect(actual).toBe('test-action@def # v1.2.3');
-  });
-
-  it('uses a hash when a fallback hash is provided and the greatest version contains a hash', () => {
+  it('uses a hash when preferHash is true and the greatest version contains a hash', () => {
     const actual = resolveUses(
       'test-action',
       'v1.2.3',
@@ -142,13 +125,13 @@ describe(resolveUses, () => {
           },
         },
       },
-      'def',
+      true,
     );
 
     expect(actual).toBe('test-action@abc # v1.3.5');
   });
 
-  it('uses the greatest version when a fallback hash is provided but it has no hash', () => {
+  it('uses the greatest version when preferHash is true but it has no hash', () => {
     const actual = resolveUses(
       'test-action',
       'v1.2.3',
@@ -159,7 +142,7 @@ describe(resolveUses, () => {
           },
         },
       },
-      'def',
+      true,
     );
 
     expect(actual).toBe('test-action@v1.3.5');
