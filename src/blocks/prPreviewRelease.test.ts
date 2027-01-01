@@ -60,7 +60,7 @@ describe(prPreviewRelease, () => {
           steps:
             - uses: $/.github/actions/setup
             - name: Publish
-              run: pnpm pkg-pr-new publish --pnpm --packageManager=pnpm --commentWithDev --commentWithSha
+              run: pnpm pkg-pr-new publish --pnpm --packageManager=pnpm --commentWithDev --commentWithSha # zizmor: ignore[use-trusted-publishing] pkg-pr-new publishes previews to pkg.pr.new, not the npm registry.
       ",
             },
           },
@@ -143,7 +143,7 @@ describe(prPreviewRelease, () => {
             - name: Build
               run: two
             - name: Publish
-              run: pnpm pkg-pr-new publish --pnpm --packageManager=pnpm --commentWithDev --commentWithSha
+              run: pnpm pkg-pr-new publish --pnpm --packageManager=pnpm --commentWithDev --commentWithSha # zizmor: ignore[use-trusted-publishing] pkg-pr-new publishes previews to pkg.pr.new, not the npm registry.
       ",
             },
           },

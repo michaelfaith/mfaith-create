@@ -15,6 +15,7 @@ import { knip } from '../blocks/knip.ts';
 import { nvmrc } from '../blocks/nvmrc.ts';
 import { renovate } from '../blocks/renovate.ts';
 import { vscode } from '../blocks/vscode.ts';
+import { zizmor } from '../blocks/zizmor.ts';
 import type { OptionsShape } from '../Options.ts';
 import { presetCommon } from './common.ts';
 
@@ -39,5 +40,6 @@ export const presetEverything: Preset<OptionsShape> = base.createPreset({
     nvmrc,
     renovate,
     vscode,
+    zizmor,
   ],
 });

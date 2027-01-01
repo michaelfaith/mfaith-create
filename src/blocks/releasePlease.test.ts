@@ -109,11 +109,15 @@ describe(releasePlease, () => {
       concurrency:
         group: \${{ github.workflow }}
 
+      permissions: {}
+
       jobs:
         release_please:
           name: Manage Release PR
           if: github.event.repository.fork != true
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           outputs:
             releases_created: \${{ steps.release.outputs.releases_created }}
             tag_name: \${{ steps.release.outputs.tag_name }}
@@ -123,6 +127,8 @@ describe(releasePlease, () => {
               uses: actions/create-github-app-token@v3.2.0
               with:
                 client-id: \${{ vars.RELEASEBOT_APP_CLIENT_ID }}
+                permission-contents: write
+                permission-pull-requests: write
                 private-key: \${{ secrets.RELEASEBOT_APP_PRIVATE_KEY }}
             - name: Release Please
               id: release
@@ -148,7 +154,6 @@ describe(releasePlease, () => {
             - name: Determine dist-tag
               id: determine_dist_tag
               run: |-
-                TAG_NAME="\${{ needs.release_please.outputs.tag_name }}"
                 echo "Release tag: $TAG_NAME"
 
                 if [[ "$TAG_NAME" == *"-alpha."* ]]; then
@@ -164,10 +169,15 @@ describe(releasePlease, () => {
                 fi
 
                 echo "dist_tag=$DIST_TAG" >> "$GITHUB_OUTPUT"
+              env:
+                TAG_NAME: \${{ needs.release_please.outputs.tag_name }}
             - name: Publish
               run: |-
-                echo "Publishing to npm with dist-tag '\${{ steps.determine_dist_tag.outputs.dist_tag }}'"
-                pnpm publish --publish-branch \${{ github.ref_name }} --tag \${{ steps.determine_dist_tag.outputs.dist_tag }}
+                echo "Publishing to npm with dist-tag '$DIST_TAG'"
+                pnpm publish --publish-branch "$BRANCH_NAME" --tag "$DIST_TAG"
+              env:
+                BRANCH_NAME: \${{ github.ref_name }}
+                DIST_TAG: \${{ steps.determine_dist_tag.outputs.dist_tag }}
 
         post_release:
           name: Post Release Comments
@@ -180,6 +190,7 @@ describe(releasePlease, () => {
             - uses: actions/checkout@v7
               with:
                 fetch-depth: 0
+                persist-credentials: false
             - run: echo "npm_version=$(npm pkg get version | tr -d '"')" >> "$GITHUB_ENV"
             - uses: apexskier/github-release-commenter@v1
               with:
@@ -316,11 +327,15 @@ describe(releasePlease, () => {
       concurrency:
         group: \${{ github.workflow }}
 
+      permissions: {}
+
       jobs:
         release_please:
           name: Manage Release PR
           if: github.event.repository.fork != true
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           outputs:
             releases_created: \${{ steps.release.outputs.releases_created }}
             tag_name: \${{ steps.release.outputs.tag_name }}
@@ -330,6 +345,8 @@ describe(releasePlease, () => {
               uses: actions/create-github-app-token@v3.2.0
               with:
                 client-id: \${{ vars.RELEASEBOT_APP_CLIENT_ID }}
+                permission-contents: write
+                permission-pull-requests: write
                 private-key: \${{ secrets.RELEASEBOT_APP_PRIVATE_KEY }}
             - name: Release Please
               id: release
@@ -355,7 +372,6 @@ describe(releasePlease, () => {
             - name: Determine dist-tag
               id: determine_dist_tag
               run: |-
-                TAG_NAME="\${{ needs.release_please.outputs.tag_name }}"
                 echo "Release tag: $TAG_NAME"
 
                 if [[ "$TAG_NAME" == *"-alpha."* ]]; then
@@ -371,10 +387,15 @@ describe(releasePlease, () => {
                 fi
 
                 echo "dist_tag=$DIST_TAG" >> "$GITHUB_OUTPUT"
+              env:
+                TAG_NAME: \${{ needs.release_please.outputs.tag_name }}
             - name: Publish
               run: |-
-                echo "Publishing to npm with dist-tag '\${{ steps.determine_dist_tag.outputs.dist_tag }}'"
-                pnpm publish --publish-branch \${{ github.ref_name }} --tag \${{ steps.determine_dist_tag.outputs.dist_tag }}
+                echo "Publishing to npm with dist-tag '$DIST_TAG'"
+                pnpm publish --publish-branch "$BRANCH_NAME" --tag "$DIST_TAG"
+              env:
+                BRANCH_NAME: \${{ github.ref_name }}
+                DIST_TAG: \${{ steps.determine_dist_tag.outputs.dist_tag }}
 
         post_release:
           name: Post Release Comments
@@ -387,6 +408,7 @@ describe(releasePlease, () => {
             - uses: actions/checkout@v7
               with:
                 fetch-depth: 0
+                persist-credentials: false
             - run: echo "npm_version=$(npm pkg get version | tr -d '"')" >> "$GITHUB_ENV"
             - uses: apexskier/github-release-commenter@v1
               with:
@@ -533,11 +555,15 @@ describe(releasePlease, () => {
       concurrency:
         group: \${{ github.workflow }}
 
+      permissions: {}
+
       jobs:
         release_please:
           name: Manage Release PR
           if: github.event.repository.fork != true
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           outputs:
             releases_created: \${{ steps.release.outputs.releases_created }}
             tag_name: \${{ steps.release.outputs.tag_name }}
@@ -547,6 +573,8 @@ describe(releasePlease, () => {
               uses: actions/create-github-app-token@v3.2.0
               with:
                 client-id: \${{ vars.RELEASEBOT_APP_CLIENT_ID }}
+                permission-contents: write
+                permission-pull-requests: write
                 private-key: \${{ secrets.RELEASEBOT_APP_PRIVATE_KEY }}
             - name: Release Please
               id: release
@@ -572,7 +600,6 @@ describe(releasePlease, () => {
             - name: Determine dist-tag
               id: determine_dist_tag
               run: |-
-                TAG_NAME="\${{ needs.release_please.outputs.tag_name }}"
                 echo "Release tag: $TAG_NAME"
 
                 if [[ "$TAG_NAME" == *"-alpha."* ]]; then
@@ -588,6 +615,8 @@ describe(releasePlease, () => {
                 fi
 
                 echo "dist_tag=$DIST_TAG" >> "$GITHUB_OUTPUT"
+              env:
+                TAG_NAME: \${{ needs.release_please.outputs.tag_name }}
             - name: Build
               run: zero
             - name: Build
@@ -596,8 +625,11 @@ describe(releasePlease, () => {
               run: two
             - name: Publish
               run: |-
-                echo "Publishing to npm with dist-tag '\${{ steps.determine_dist_tag.outputs.dist_tag }}'"
-                pnpm publish --publish-branch \${{ github.ref_name }} --tag \${{ steps.determine_dist_tag.outputs.dist_tag }}
+                echo "Publishing to npm with dist-tag '$DIST_TAG'"
+                pnpm publish --publish-branch "$BRANCH_NAME" --tag "$DIST_TAG"
+              env:
+                BRANCH_NAME: \${{ github.ref_name }}
+                DIST_TAG: \${{ steps.determine_dist_tag.outputs.dist_tag }}
 
         post_release:
           name: Post Release Comments
@@ -610,6 +642,7 @@ describe(releasePlease, () => {
             - uses: actions/checkout@v7
               with:
                 fetch-depth: 0
+                persist-credentials: false
             - run: echo "npm_version=$(npm pkg get version | tr -d '"')" >> "$GITHUB_ENV"
             - uses: apexskier/github-release-commenter@v1
               with:

@@ -53,13 +53,15 @@ describe(githubActionsCi, () => {
             if: \${{ inputs.skip-checkout == 'false' }}
             with:
               persist-credentials: false
-          - uses: pnpm/setup@v2
+          - uses: pnpm/setup@v3
             with:
               cache: \${{ inputs.cache }}
               install: \${{ inputs.install-flags == '' }}
               runtime: node@\${{ inputs.node-version }}
-          - run: pnpm install \${{ inputs.install-flags }}
+          - run: pnpm install $INSTALL_FLAGS
             if: \${{ inputs.install-flags != '' }}
+            env:
+              INSTALL_FLAGS: \${{ inputs.install-flags }}
             shell: bash
         using: composite
       ",
@@ -70,7 +72,7 @@ describe(githubActionsCi, () => {
               "pr-review-requested.yml": "name: PR Review Requested
 
       on:
-        pull_request_target:
+        pull_request_target: # zizmor: ignore[dangerous-triggers]
           types:
             - review_requested
 
@@ -80,9 +82,12 @@ describe(githubActionsCi, () => {
           permissions:
             pull-requests: write
           steps:
-            - uses: actions-ecosystem/action-remove-labels@v1
-              with:
-                labels: 'status: waiting for author'
+            - name: Remove waiting for author label
+              run: 'gh issue edit "\${PULL_REQUEST_NUMBER}" --remove-label "status: waiting for author"'
+              env:
+                GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+                GH_REPO: \${{ github.repository }}
+                PULL_REQUEST_NUMBER: \${{ github.event.pull_request.number }}
             - if: failure()
               run: |
                 echo "Don't worry if the previous step failed."
@@ -155,13 +160,15 @@ describe(githubActionsCi, () => {
             if: \${{ inputs.skip-checkout == 'false' }}
             with:
               persist-credentials: false
-          - uses: pnpm/setup@v2
+          - uses: pnpm/setup@v3
             with:
               cache: \${{ inputs.cache }}
               install: \${{ inputs.install-flags == '' }}
               runtime: node@\${{ inputs.node-version }}
-          - run: pnpm install \${{ inputs.install-flags }}
+          - run: pnpm install $INSTALL_FLAGS
             if: \${{ inputs.install-flags != '' }}
+            env:
+              INSTALL_FLAGS: \${{ inputs.install-flags }}
             shell: bash
         using: composite
       ",
@@ -172,7 +179,7 @@ describe(githubActionsCi, () => {
               "pr-review-requested.yml": "name: PR Review Requested
 
       on:
-        pull_request_target:
+        pull_request_target: # zizmor: ignore[dangerous-triggers]
           types:
             - review_requested
 
@@ -182,9 +189,12 @@ describe(githubActionsCi, () => {
           permissions:
             pull-requests: write
           steps:
-            - uses: actions-ecosystem/action-remove-labels@v1
-              with:
-                labels: 'status: waiting for author'
+            - name: Remove waiting for author label
+              run: 'gh issue edit "\${PULL_REQUEST_NUMBER}" --remove-label "status: waiting for author"'
+              env:
+                GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+                GH_REPO: \${{ github.repository }}
+                PULL_REQUEST_NUMBER: \${{ github.event.pull_request.number }}
             - if: failure()
               run: |
                 echo "Don't worry if the previous step failed."
@@ -303,13 +313,15 @@ describe(githubActionsCi, () => {
             if: \${{ inputs.skip-checkout == 'false' }}
             with:
               persist-credentials: false
-          - uses: pnpm/setup@v2
+          - uses: pnpm/setup@v3
             with:
               cache: \${{ inputs.cache }}
               install: \${{ inputs.install-flags == '' }}
               runtime: node@\${{ inputs.node-version }}
-          - run: pnpm install \${{ inputs.install-flags }}
+          - run: pnpm install $INSTALL_FLAGS
             if: \${{ inputs.install-flags != '' }}
+            env:
+              INSTALL_FLAGS: \${{ inputs.install-flags }}
             shell: bash
         using: composite
       ",
@@ -324,10 +336,14 @@ describe(githubActionsCi, () => {
           branches:
             - main
 
+      permissions: {}
+
       jobs:
         engines_check:
           name: Engines Check (Node.js \${{ matrix.node-version }})
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           strategy:
             fail-fast: false
             matrix:
@@ -346,6 +362,8 @@ describe(githubActionsCi, () => {
         test_node:
           name: Test (Node.js \${{ matrix.node-version }})
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           strategy:
             fail-fast: false
             matrix:
@@ -363,6 +381,8 @@ describe(githubActionsCi, () => {
         validate:
           name: Validate
           runs-on: ubuntu-latest
+          permissions:
+            contents: read
           steps:
             - uses: $/.github/actions/setup
             - run: pnpm validate
@@ -375,7 +395,7 @@ describe(githubActionsCi, () => {
               "pr-review-requested.yml": "name: PR Review Requested
 
       on:
-        pull_request_target:
+        pull_request_target: # zizmor: ignore[dangerous-triggers]
           types:
             - review_requested
 
@@ -385,9 +405,12 @@ describe(githubActionsCi, () => {
           permissions:
             pull-requests: write
           steps:
-            - uses: actions-ecosystem/action-remove-labels@v1
-              with:
-                labels: 'status: waiting for author'
+            - name: Remove waiting for author label
+              run: 'gh issue edit "\${PULL_REQUEST_NUMBER}" --remove-label "status: waiting for author"'
+              env:
+                GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+                GH_REPO: \${{ github.repository }}
+                PULL_REQUEST_NUMBER: \${{ github.event.pull_request.number }}
             - if: failure()
               run: |
                 echo "Don't worry if the previous step failed."

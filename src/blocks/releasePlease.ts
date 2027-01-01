@@ -114,11 +114,15 @@ export const releasePlease: BlockWithProps<ReleasePleaseProps> = base.createBloc
               concurrency: {
                 group: '${{ github.workflow }}',
               },
+              permissions: {},
               jobs: [
                 {
                   id: 'release_please',
                   name: 'Manage Release PR',
                   if: 'github.event.repository.fork != true',
+                  permissions: {
+                    contents: 'read',
+                  },
                   outputs: {
                     releases_created: '${{ steps.release.outputs.releases_created }}',
                     tag_name: '${{ steps.release.outputs.tag_name }}',
@@ -134,6 +138,8 @@ export const releasePlease: BlockWithProps<ReleasePleaseProps> = base.createBloc
                       ),
                       with: {
                         'client-id': '${{ vars.RELEASEBOT_APP_CLIENT_ID }}',
+                        'permission-contents': 'write',
+                        'permission-pull-requests': 'write',
                         'private-key': '${{ secrets.RELEASEBOT_APP_PRIVATE_KEY }}',
                       },
                     },
@@ -173,8 +179,7 @@ export const releasePlease: BlockWithProps<ReleasePleaseProps> = base.createBloc
                     {
                       name: 'Determine dist-tag',
                       id: 'determine_dist_tag',
-                      run: `TAG_NAME="\${{ needs.release_please.outputs.tag_name }}"
-echo "Release tag: $TAG_NAME"
+                      run: `echo "Release tag: $TAG_NAME"
 
 if [[ "$TAG_NAME" == *"-alpha."* ]]; then
   DIST_TAG=alpha
@@ -189,14 +194,21 @@ else
 fi
 
 echo "dist_tag=$DIST_TAG" >> "$GITHUB_OUTPUT"`,
+                      env: {
+                        TAG_NAME: '${{ needs.release_please.outputs.tag_name }}',
+                      },
                     },
                     ...builders
                       .sort((a, b) => a.order - b.order)
                       .map(({ run }) => ({ name: 'Build', run })),
                     {
                       name: 'Publish',
-                      run: `echo "Publishing to npm with dist-tag '\${{ steps.determine_dist_tag.outputs.dist_tag }}'"
-pnpm publish --publish-branch \${{ github.ref_name }} --tag \${{ steps.determine_dist_tag.outputs.dist_tag }}`,
+                      run: `echo "Publishing to npm with dist-tag '$DIST_TAG'"
+pnpm publish --publish-branch "$BRANCH_NAME" --tag "$DIST_TAG"`,
+                      env: {
+                        BRANCH_NAME: '${{ github.ref_name }}',
+                        DIST_TAG: '${{ steps.determine_dist_tag.outputs.dist_tag }}',
+                      },
                     },
                   ],
                 },
@@ -213,6 +225,7 @@ pnpm publish --publish-branch \${{ github.ref_name }} --tag \${{ steps.determine
                       uses: resolveUses('actions/checkout', 'v7', options.workflowsVersions),
                       with: {
                         'fetch-depth': 0,
+                        'persist-credentials': false,
                       },
                     },
                     {

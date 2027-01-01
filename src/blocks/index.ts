@@ -51,3 +51,4 @@ export { typescript, type TypescriptProps } from './typescript.ts';
 export { vitest, type VitestProps } from './vitest.ts';
 export { vscode, type VscodeProps } from './vscode.ts';
 export { webExt } from './webExt.ts';
+export { zizmor } from './zizmor.ts';

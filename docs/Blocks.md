@@ -61,6 +61,7 @@ This table summarizes each block and which base levels they're included in:
 | Vitest                             | `--add-vitest`, `--exclude-vitest`                                                         |         | ✅     | 💯         |
 | VS Code                            | `--add-vs-code`, `--exclude-vs-code`                                                       |         |        | 💯         |
 | Web-ext                            | `--add-web-ext`, `--exclude-web-ext`                                                       |         |        |            |
+| zizmor                             | `--add-zizmor`, `--exclude-zizmor`                                                         |         |        | 💯         |
 
 For example, this uses ncc instead of the default tsdown builder:
 
@@ -330,6 +331,7 @@ Using the _"everything"_ level will gain you comprehensive, strict coverage of a
     - [Lint Strict](#lint-strict)
     - [Lint Stylistic](#lint-stylistic)
     - [Lint YML](#lint-yml)
+    - [Scan GitHub Actions](#scan-github-actions)
 
 ### Dedupe Check
 
@@ -375,3 +377,10 @@ Enables [typescript-eslint's stylistic configs](https://typescript-eslint.io/lin
 ### Lint YML
 
 [`eslint-plugin-yml`](https://ota-meshi.github.io/eslint-plugin-yml): Adds linting for `yml` and `yaml` files, such as sorting keys.
+
+### Scan GitHub Actions
+
+[**zizmor**](https://docs.zizmor.sh): Finds security issues in GitHub Actions workflows, such as excessive permissions and template injection.
+It runs in CI using [`zizmor-action`](https://github.com/zizmorcore/zizmor-action), and shows any findings as annotations on the pull request.
+
+To ignore a finding that doesn't apply, add a [`# zizmor: ignore[rule]` comment](https://docs.zizmor.sh/usage/#ignoring-results) to the line it's reported on.
