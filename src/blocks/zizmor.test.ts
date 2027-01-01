@@ -14,6 +14,15 @@ describe(zizmor, () => {
       {
         "extensions": [
           {
+            "block": "[Block CSpell]",
+            "props": {
+              "words": [
+                "zizmor",
+                "zizmorcore",
+              ],
+            },
+          },
+          {
             "block": "[Block GitHub Actions CI]",
             "props": {
               "jobs": [
@@ -59,6 +68,15 @@ describe(zizmor, () => {
     expect(creation).toMatchInlineSnapshot(`
       {
         "extensions": [
+          {
+            "block": "[Block CSpell]",
+            "props": {
+              "words": [
+                "zizmor",
+                "zizmorcore",
+              ],
+            },
+          },
           {
             "block": "[Block GitHub Actions CI]",
             "props": {

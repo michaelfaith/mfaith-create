@@ -1,5 +1,6 @@
 import { base } from '../base.ts';
 import type { BlockWithoutProps } from './Block.ts';
+import { cspell } from './cspell.ts';
 import { githubActionsCi } from './githubActionsCi.ts';
 import { resolveUses } from './workflows/resolveUses.ts';
 
@@ -11,6 +12,7 @@ export const zizmor: BlockWithoutProps = base.createBlock({
   produce({ options }) {
     return {
       extensions: [
+        cspell({ words: ['zizmor', 'zizmorcore'] }),
         githubActionsCi({
           jobs: [
             {
