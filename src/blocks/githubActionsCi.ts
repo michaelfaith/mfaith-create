@@ -16,6 +16,12 @@ import { type WorkflowJob, workflowJobSchema } from './workflows/schema.ts';
 const setupActionPath = '$/.github/actions/setup';
 const checkoutAction = 'actions/checkout';
 
+// The workflow doesn't grant any permissions, so each job needs to be able to read the repo.
+const addReadPermission = (job: WorkflowJob): WorkflowJob => ({
+  ...job,
+  permissions: { contents: 'read', ...job.permissions },
+});
+
 const addSetupToSteps = (job: WorkflowJob): WorkflowJob => ({
   ...job,
   // Only add the step if the job didn't already have a step that uses the action.
@@ -82,9 +88,11 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
             },
           ],
         },
-      ].toSorted((a, b) =>
-        a.id && b.id ? a.id.localeCompare(b.id) : a.name.localeCompare(b.name),
-      );
+      ]
+        .map(addReadPermission)
+        .toSorted((a, b) =>
+          a.id && b.id ? a.id.localeCompare(b.id) : a.name.localeCompare(b.name),
+        );
 
     return {
       extensions: [
@@ -124,14 +132,24 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
                 runs: {
                   steps: [
                     {
-                      uses: resolveUses('actions/checkout', 'v7', options.workflowsVersions, true),
+                      uses: resolveUses(
+                        'actions/checkout',
+                        'v7.0.1',
+                        options.workflowsVersions,
+                        '3d3c42e5aac5ba805825da76410c181273ba90b1',
+                      ),
                       if: "${{ inputs.skip-checkout == 'false' }}",
                       with: {
                         'persist-credentials': false,
                       },
                     },
                     {
-                      uses: resolveUses('pnpm/setup', 'v2', options.workflowsVersions, true),
+                      uses: resolveUses(
+                        'pnpm/setup',
+                        'v3.2.0',
+                        options.workflowsVersions,
+                        '731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1',
+                      ),
                       with: {
                         cache: '${{ inputs.cache }}',
                         install: "${{ inputs.install-flags == '' }}",
@@ -139,8 +157,9 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
                       },
                     },
                     {
-                      run: 'pnpm install ${{ inputs.install-flags }}',
+                      run: 'pnpm install $INSTALL_FLAGS',
                       if: "${{ inputs.install-flags != '' }}",
+                      env: { INSTALL_FLAGS: '${{ inputs.install-flags }}' },
                       shell: 'bash',
                     },
                   ],
@@ -160,6 +179,7 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
                     branches: ['main'],
                   },
                 },
+                permissions: {},
                 jobs: jobsWithEnginesCheck,
               }),
             'pr-review-requested.yml': createSingleJobWorkflow({
@@ -175,13 +195,12 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
                 },
                 steps: [
                   {
-                    uses: resolveUses(
-                      'actions-ecosystem/action-remove-labels',
-                      'v1',
-                      options.workflowsVersions,
-                    ),
-                    with: {
-                      labels: 'status: waiting for author',
+                    name: 'Remove waiting for author label',
+                    run: 'gh issue edit "${PULL_REQUEST_NUMBER}" --remove-label "status: waiting for author"',
+                    env: {
+                      GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}',
+                      GH_REPO: '${{ github.repository }}',
+                      PULL_REQUEST_NUMBER: '${{ github.event.pull_request.number }}',
                     },
                   },
                   {
@@ -190,7 +209,11 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
                   },
                 ],
               },
-            }),
+              // This only edits a label, and never checks out or runs code from the pull request.
+            }).replace(
+              'pull_request_target:',
+              'pull_request_target: # zizmor: ignore[dangerous-triggers]',
+            ),
           },
         },
       },

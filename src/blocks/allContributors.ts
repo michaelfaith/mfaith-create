@@ -112,7 +112,7 @@ export const allContributors: BlockWithoutProps = base.createBlock({
                 steps: [
                   {
                     uses: resolveUses('actions/checkout', 'v7', options.workflowsVersions),
-                    with: { 'fetch-depth': 0 },
+                    with: { 'fetch-depth': 0, 'persist-credentials': false },
                   },
                   {
                     uses: '$/.github/actions/setup',

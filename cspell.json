@@ -34,6 +34,8 @@
     "stefanzweifel",
     "ts-prunerc",
     "verkit",
-    "webpro"
+    "webpro",
+    "zizmor",
+    "zizmorcore"
   ]
 }

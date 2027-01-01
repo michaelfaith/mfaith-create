@@ -107,6 +107,7 @@ describe(allContributors, () => {
             - uses: actions/checkout@v7
               with:
                 fetch-depth: 0
+                persist-credentials: false
             - uses: $/.github/actions/setup
               with:
                 skip-checkout: true
@@ -279,6 +280,7 @@ describe(allContributors, () => {
             - uses: actions/checkout@v7
               with:
                 fetch-depth: 0
+                persist-credentials: false
             - uses: $/.github/actions/setup
               with:
                 skip-checkout: true
@@ -450,6 +452,7 @@ describe(allContributors, () => {
             - uses: actions/checkout@v7
               with:
                 fetch-depth: 0
+                persist-credentials: false
             - uses: $/.github/actions/setup
               with:
                 skip-checkout: true

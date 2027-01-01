@@ -70,7 +70,10 @@ export const prPreviewRelease: BlockWithProps<PrPreviewReleaseProps> = base.crea
                   },
                 ],
               },
-            }),
+            }).replace(
+              '--commentWithSha',
+              '--commentWithSha # zizmor: ignore[use-trusted-publishing] pkg-pr-new publishes previews to pkg.pr.new, not the npm registry.',
+            ),
           },
         },
       },

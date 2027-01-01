@@ -80,5 +80,6 @@ export {
   webExt as blockWebExt,
   type BlockWithoutProps,
   type BlockWithProps,
+  zizmor as blockZizmor,
 } from './blocks/index.ts';
 export { presetCommon, presetEverything, presetMinimal } from './presets/index.ts';
