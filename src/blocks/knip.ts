@@ -89,7 +89,7 @@ const config: KnipConfiguration = ${JSON.stringify({
             interface: true,
             type: true,
           },
-          project: project?.sort((a: string, b: string) => {
+          project: project?.sort((a, b) => {
             const aStartsWithBang = a.startsWith('!');
             const bStartsWithBang = b.startsWith('!');
 

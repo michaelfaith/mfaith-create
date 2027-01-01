@@ -1,10 +1,19 @@
 import { testBlock } from 'bingo-stratum-testers';
-import { describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { mitLicense } from './mitLicense.ts';
 import { optionsBase } from './options.fakes.ts';
 
 describe(mitLicense, () => {
+  // The license includes the current year, so pin it to keep the snapshot stable
+  beforeEach(() => {
+    vi.setSystemTime(new Date(2026, 5, 1));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   test('production', () => {
     const creation = testBlock(mitLicense, {
       options: optionsBase,

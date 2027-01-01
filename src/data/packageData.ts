@@ -36,7 +36,7 @@ function getPackageInner(
   key: 'dependencies' | 'devDependencies',
   name: string,
 ): string | undefined {
-  const inner = packageData[key];
+  const inner: Partial<Record<string, string>> = packageData[key];
 
-  return inner[name as keyof typeof inner];
+  return inner[name];
 }
