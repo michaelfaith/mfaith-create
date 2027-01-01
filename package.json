@@ -85,7 +85,7 @@
     "@types/node": "26.6.12",
     "@types/parse-author": "2.0.3",
     "@vitest/coverage-v8": "5.1.2",
-    "@vitest/eslint-plugin": "1.6.29",
+    "@vitest/eslint-plugin": "1.6.30",
     "bingo-requests": "0.8.1",
     "bingo-stratum-testers": "0.9.1",
     "bingo-testers": "0.12.0",
