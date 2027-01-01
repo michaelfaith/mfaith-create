@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 import { base } from '../base.ts';
-import type { WorkflowsVersions } from '../Options.ts';
 import { getAllPossibleJobNames } from '../utils/getAllPossibleJobNames.ts';
 import { getNodeMatrixVersions } from '../utils/getNodeMatrixVersions.ts';
 import type { BlockWithProps } from './Block.ts';
@@ -16,17 +15,6 @@ import { type WorkflowJob, workflowJobSchema } from './workflows/schema.ts';
 
 const setupActionPath = '$/.github/actions/setup';
 const checkoutAction = 'actions/checkout';
-
-// The lock file doesn't cover composite actions, so the setup action always needs a hash.
-const resolveSetupUses = (
-  action: string,
-  version: string,
-  hash: string,
-  workflowsVersions: WorkflowsVersions | undefined,
-): string => {
-  const resolved = resolveUses(action, version, workflowsVersions, true);
-  return resolved === `${action}@${version}` ? `${action}@${hash} # ${version}` : resolved;
-};
 
 // The workflow doesn't grant any permissions, so each job needs to be able to read the repo.
 const addReadPermission = (job: WorkflowJob): WorkflowJob => ({
@@ -144,24 +132,14 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
                 runs: {
                   steps: [
                     {
-                      uses: resolveSetupUses(
-                        'actions/checkout',
-                        'v7.0.1',
-                        '3d3c42e5aac5ba805825da76410c181273ba90b1',
-                        options.workflowsVersions,
-                      ),
+                      uses: resolveUses('actions/checkout', 'v7', options.workflowsVersions, true),
                       if: "${{ inputs.skip-checkout == 'false' }}",
                       with: {
                         'persist-credentials': false,
                       },
                     },
                     {
-                      uses: resolveSetupUses(
-                        'pnpm/setup',
-                        'v3.2.0',
-                        '731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1',
-                        options.workflowsVersions,
-                      ),
+                      uses: resolveUses('pnpm/setup', 'v3', options.workflowsVersions, true),
                       with: {
                         cache: '${{ inputs.cache }}',
                         install: "${{ inputs.install-flags == '' }}",

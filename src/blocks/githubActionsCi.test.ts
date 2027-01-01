@@ -49,11 +49,11 @@ describe(githubActionsCi, () => {
 
       runs:
         steps:
-          - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          - uses: actions/checkout@v7
             if: \${{ inputs.skip-checkout == 'false' }}
             with:
               persist-credentials: false
-          - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+          - uses: pnpm/setup@v3
             with:
               cache: \${{ inputs.cache }}
               install: \${{ inputs.install-flags == '' }}
@@ -156,11 +156,11 @@ describe(githubActionsCi, () => {
 
       runs:
         steps:
-          - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          - uses: actions/checkout@v7
             if: \${{ inputs.skip-checkout == 'false' }}
             with:
               persist-credentials: false
-          - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+          - uses: pnpm/setup@v3
             with:
               cache: \${{ inputs.cache }}
               install: \${{ inputs.install-flags == '' }}
@@ -309,11 +309,11 @@ describe(githubActionsCi, () => {
 
       runs:
         steps:
-          - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          - uses: actions/checkout@v7
             if: \${{ inputs.skip-checkout == 'false' }}
             with:
               persist-credentials: false
-          - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+          - uses: pnpm/setup@v3
             with:
               cache: \${{ inputs.cache }}
               install: \${{ inputs.install-flags == '' }}
@@ -421,19 +421,6 @@ describe(githubActionsCi, () => {
         },
       }
     `);
-  });
-
-  test('with a newer hashed version of an action in options', () => {
-    const creation = testBlock(githubActionsCi, {
-      options: {
-        ...optionsBase,
-        workflowsVersions: { 'pnpm/setup': { 'v99.0.0': { hash: 'abc' } } },
-      },
-    });
-
-    const files = JSON.stringify(creation.files);
-    expect(files).toContain('pnpm/setup@abc # v99.0.0');
-    expect(files).toMatch(/actions\/checkout@[\da-f]{40} # v/);
   });
 
   describe('intake', () => {
