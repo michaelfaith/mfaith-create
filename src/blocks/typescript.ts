@@ -101,7 +101,7 @@ pnpm tsc --watch
           files: {
             'greet.ts': `import type { GreetOptions } from './types.ts';
 
-	export function greet(options: GreetOptions | string): void {
+	export const greet = (options: GreetOptions | string): void => {
 		const {
 			logger = console.log.bind(console),
 			message,
@@ -111,7 +111,7 @@ pnpm tsc --watch
 		for (let i = 0; i < times; i += 1) {
 			logger(message);
 		}
-	}
+	};
 	`,
             'index.ts': `export { greet } from './greet.ts';
 export type { GreetOptions } from './types.ts';

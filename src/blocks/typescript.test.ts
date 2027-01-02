@@ -66,7 +66,7 @@ describe(typescript, () => {
               "files": {
                 "greet.ts": "import type { GreetOptions } from './types.ts';
 
-      	export function greet(options: GreetOptions | string): void {
+      	export const greet = (options: GreetOptions | string): void => {
       		const {
       			logger = console.log.bind(console),
       			message,
@@ -76,7 +76,7 @@ describe(typescript, () => {
       		for (let i = 0; i < times; i += 1) {
       			logger(message);
       		}
-      	}
+      	};
       	",
                 "index.ts": "export { greet } from './greet.ts';
       export type { GreetOptions } from './types.ts';
@@ -236,7 +236,7 @@ describe(typescript, () => {
               "files": {
                 "greet.ts": "import type { GreetOptions } from './types.ts';
 
-      	export function greet(options: GreetOptions | string): void {
+      	export const greet = (options: GreetOptions | string): void => {
       		const {
       			logger = console.log.bind(console),
       			message,
@@ -246,7 +246,7 @@ describe(typescript, () => {
       		for (let i = 0; i < times; i += 1) {
       			logger(message);
       		}
-      	}
+      	};
       	",
                 "index.ts": "export { greet } from './greet.ts';
       export type { GreetOptions } from './types.ts';
@@ -535,7 +535,7 @@ describe(typescript, () => {
               "files": {
                 "greet.ts": "import type { GreetOptions } from './types.ts';
 
-      	export function greet(options: GreetOptions | string): void {
+      	export const greet = (options: GreetOptions | string): void => {
       		const {
       			logger = console.log.bind(console),
       			message,
@@ -545,7 +545,7 @@ describe(typescript, () => {
       		for (let i = 0; i < times; i += 1) {
       			logger(message);
       		}
-      	}
+      	};
       	",
                 "index.ts": "export { greet } from './greet.ts';
       export type { GreetOptions } from './types.ts';
