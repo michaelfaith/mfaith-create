@@ -48,14 +48,14 @@ export const eslint: BlockWithProps<EslintProps> = base.createBlock({
     ignores: z.array(z.string()).default([]),
     imports: z.array(packageImportSchema).default([]),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const eslintConfigRaw = intakeFile(files, [
       ['eslint.config.ts', 'eslint.config.mts', 'eslint.config.js', 'eslint.config.mjs'],
     ]);
 
     return eslintConfigRaw ? eslintIntake(eslintConfigRaw[0]) : undefined;
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { explanations, extensions, ignores, imports } = props;
 
     const explanation =
@@ -227,32 +227,30 @@ export default config;
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeDependencies({
-          dependencies: [
-            '@types/eslint',
-            '@typescript-eslint/eslint-plugin',
-            '@typescript-eslint/parser',
-            'eslint-plugin-deprecation',
-            'eslint-plugin-eslint-comments',
-            'eslint-plugin-no-only-tests',
-            'yaml-eslint-parser',
-          ],
-        }),
-        removeFiles({
-          files: ['.eslintrc*', '.eslintignore', 'eslint.config.{cjs,js,mjs}'],
-        }),
-        removeWorkflows({
-          workflows: ['eslint', 'lint'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeDependencies({
+        dependencies: [
+          '@types/eslint',
+          '@typescript-eslint/eslint-plugin',
+          '@typescript-eslint/parser',
+          'eslint-plugin-deprecation',
+          'eslint-plugin-eslint-comments',
+          'eslint-plugin-no-only-tests',
+          'yaml-eslint-parser',
+        ],
+      }),
+      removeFiles({
+        files: ['.eslintrc*', '.eslintignore', 'eslint.config.{cjs,js,mjs}'],
+      }),
+      removeWorkflows({
+        workflows: ['eslint', 'lint'],
+      }),
+    ],
+  }),
 });
 
-function groupByComment(rulesGroups: ExtensionRuleGroup[]) {
+const groupByComment = (rulesGroups: ExtensionRuleGroup[]) => {
   const byComment = new Map<string | undefined, ExtensionRuleGroup>();
   const grouped: typeof rulesGroups = [];
 
@@ -272,10 +270,10 @@ function groupByComment(rulesGroups: ExtensionRuleGroup[]) {
   }
 
   return grouped;
-}
+};
 
-function printExtension(extension: Extension): string {
-  return [
+const printExtension = (extension: Extension): string =>
+  [
     '{',
     extension.extends && `extends: [${extension.extends.join(', ')}],`,
     `files: [${extension.files.map((glob) => JSON.stringify(glob)).join(', ')}],`,
@@ -289,9 +287,8 @@ function printExtension(extension: Extension): string {
   ]
     .filter(Boolean)
     .join('\n');
-}
 
-function printExtensionRules(rules: ExtensionRules): string {
+const printExtensionRules = (rules: ExtensionRules): string => {
   if (!Array.isArray(rules)) {
     return JSON.stringify(rules);
   }
@@ -306,13 +303,12 @@ function printExtensionRules(rules: ExtensionRules): string {
     ]),
     '}',
   ].join('');
-}
+};
 
-function printGroupComment(comment: string | undefined): string {
-  return comment ? `\n\n// ${comment.replaceAll('\n', '\n// ')}\n` : '';
-}
+const printGroupComment = (comment: string | undefined): string =>
+  comment ? `\n\n// ${comment.replaceAll('\n', '\n// ')}\n` : '';
 
-function printPlugins(plugins: ExtensionPlugins): string {
+const printPlugins = (plugins: ExtensionPlugins): string => {
   const lines = ['{'];
   for (const [pluginName, pluginSpecifier] of Object.entries(plugins)) {
     if (pluginName === pluginSpecifier) {
@@ -326,12 +322,10 @@ function printPlugins(plugins: ExtensionPlugins): string {
 
   lines.push('}');
   return lines.join('');
-}
+};
 
 const noQuotesRequiredRegex = /^[A-Z_$][\w$]*$/i;
 
 const doesKeyNeedQuotes = (key: string) => !noQuotesRequiredRegex.test(key);
 
-function processForSort(files: string[]) {
-  return files.join('').replaceAll('{', '');
-}
+const processForSort = (files: string[]) => files.join('').replaceAll('{', '');

@@ -48,7 +48,7 @@ export const bin: BlockWithProps<BinProps> = base.createBlock({
   props: {
     src: binSchema.optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const raw = intakeFileAsJson(files, ['package.json']);
     const { data } = binSchema.safeParse(raw?.bin);
     if (!data) {
@@ -66,7 +66,7 @@ export const bin: BlockWithProps<BinProps> = base.createBlock({
       src,
     };
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { src = './src/bin/index.ts' } = props;
     const { devExports, emoji, packageName, repository } = options;
 

@@ -1,9 +1,9 @@
 const paragraphCloser = '</p>';
 const paragraphStarter = '<p align="center">';
 
-export async function readDescriptionFromReadme(
+export const readDescriptionFromReadme = async (
   getReadme: () => Promise<string>,
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   const readme = await getReadme();
 
   const paragraphStart = readme.indexOf(paragraphStarter);
@@ -20,4 +20,4 @@ export async function readDescriptionFromReadme(
     .slice(paragraphStart + paragraphStarter.length, paragraphEnd)
     .replaceAll(/\s+/gu, ' ')
     .trim();
-}
+};

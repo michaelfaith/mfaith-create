@@ -3,10 +3,10 @@ import JSON5 from 'json5';
 
 import { intakeFile } from './intakeFile.ts';
 
-export function intakeFileAsJson(
+export const intakeFileAsJson = (
   files: IntakeDirectory,
   filePath: string[],
-): Record<string, unknown> | undefined {
+): Record<string, unknown> | undefined => {
   const file = intakeFile(files, filePath);
 
   try {
@@ -14,4 +14,4 @@ export function intakeFileAsJson(
   } catch {
     return undefined;
   }
-}
+};

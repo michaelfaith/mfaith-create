@@ -34,11 +34,11 @@ describe('Docs: Options', () => {
   });
 });
 
-async function splitFileIntoOptions(filePath: string) {
+const splitFileIntoOptions = async (filePath: string) => {
   const text = (await fs.readFile(filePath)).toString();
 
   return text
     .split(/[\r\n]+/)
     .map((line) => /`(?:--)?(\w+)` /.exec(line)?.[1])
     .filter((line) => typeof line === 'string');
-}
+};

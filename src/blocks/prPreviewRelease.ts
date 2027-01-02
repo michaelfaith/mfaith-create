@@ -21,7 +21,7 @@ export const prPreviewRelease: BlockWithProps<PrPreviewReleaseProps> = base.crea
   props: {
     builders: z.array(builderSchema).default([]),
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { builders } = props;
 
     return {

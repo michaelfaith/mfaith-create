@@ -22,11 +22,10 @@ const issueTypes = [
   { color: undefined, description: undefined, id: 2, isEnabled: true, name: 'Task' },
 ];
 
-function createTake(responses: Record<string, unknown>) {
-  return vi.fn((_input: unknown, props?: Record<string, unknown>) =>
+const createTake = (responses: Record<string, unknown>) =>
+  vi.fn((_input: unknown, props?: Record<string, unknown>) =>
     Promise.resolve(responses[props?.endpoint as string]),
   );
-}
 
 describe(readExistingIssueTypes, () => {
   it('returns undefined without sending a request when owner is undefined', async () => {

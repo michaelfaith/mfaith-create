@@ -18,6 +18,7 @@ export { eslintMoreStyling } from './eslintMoreStyling.ts';
 export { eslintNode } from './eslintNode.ts';
 export { eslintPackageJson } from './eslintPackageJson.ts';
 export { eslintPlugin, type EslintPluginProps } from './eslintPlugin.ts';
+export { eslintPreferArrowFunctions } from './eslintPreferArrowFunctions.ts';
 export { eslintRegexp } from './eslintRegexp.ts';
 export { eslintYml } from './eslintYml.ts';
 export { exports, type ExportsProps } from './exports.ts';

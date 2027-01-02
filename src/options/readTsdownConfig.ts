@@ -7,7 +7,7 @@ import { tryParseJson5 } from '../utils/tryParseJson5.ts';
 
 const defineConfig = /defineConfig\(\{(.*)\}\)/;
 
-export async function readTsdownConfig(take: TakeInput): Promise<PartialTsdownConfig> {
+export const readTsdownConfig = async (take: TakeInput): Promise<PartialTsdownConfig> => {
   const tsdownConfigFile =
     swallowError(
       await take(inputFromFile, {
@@ -30,4 +30,4 @@ export async function readTsdownConfig(take: TakeInput): Promise<PartialTsdownCo
   }
 
   return rawData;
-}
+};

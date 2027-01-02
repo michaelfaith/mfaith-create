@@ -23,6 +23,7 @@ export {
   eslintPackageJson as blockEslintPackageJson,
   eslintPlugin as blockEslintPlugin,
   type EslintPluginProps as BlockEslintPluginProps,
+  eslintPreferArrowFunctions as blockEslintPreferArrowFunctions,
   type EslintProps as BlockEslintProps,
   eslintRegexp as blockEslintRegexp,
   eslintYml as blockEslintYml,

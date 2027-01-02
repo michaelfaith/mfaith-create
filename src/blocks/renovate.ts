@@ -39,7 +39,7 @@ export const renovate: BlockWithProps<RenovateProps> = base.createBlock({
     ignoreDeps: ignoreDepsSchema,
     packageRules: packageRulesSchema,
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const configs = configPathsByPrecedence
       .toReversed()
       .map((filePath) => intakeFileAsJson(files, filePath));
@@ -56,7 +56,7 @@ export const renovate: BlockWithProps<RenovateProps> = base.createBlock({
       packageRules: collect('packageRules', packageRulesSchema),
     };
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { customManagers, ignoreDeps, packageRules } = props;
 
     return {
@@ -87,18 +87,16 @@ export const renovate: BlockWithProps<RenovateProps> = base.createBlock({
       },
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: [
-            '.github/renovate.{json5,jsonc}',
-            '.renovaterc',
-            '.renovaterc.{json,json5,jsonc}',
-            'renovate.{json,json5,jsonc}',
-          ],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: [
+          '.github/renovate.{json5,jsonc}',
+          '.renovaterc',
+          '.renovaterc.{json,json5,jsonc}',
+          'renovate.{json,json5,jsonc}',
+        ],
+      }),
+    ],
+  }),
 });

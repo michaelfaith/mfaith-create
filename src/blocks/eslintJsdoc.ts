@@ -8,23 +8,21 @@ export const eslintJsdoc: BlockWithoutProps = base.createBlock({
     name: 'ESLint JSDoc Plugin',
     description: 'Adds linting for JSDoc comments.',
   },
-  produce() {
-    return {
-      extensions: [
-        eslint({
-          extensions: [
-            {
-              extends: [
-                "jsdoc.configs['flat/contents-typescript-error']",
-                "jsdoc.configs['flat/logical-typescript-error']",
-                "jsdoc.configs['flat/stylistic-typescript-error']",
-              ],
-              files: JS_TS_FILES,
-            },
-          ],
-          imports: [{ source: 'eslint-plugin-jsdoc', specifier: 'jsdoc' }],
-        }),
-      ],
-    };
-  },
+  produce: () => ({
+    extensions: [
+      eslint({
+        extensions: [
+          {
+            extends: [
+              "jsdoc.configs['flat/contents-typescript-error']",
+              "jsdoc.configs['flat/logical-typescript-error']",
+              "jsdoc.configs['flat/stylistic-typescript-error']",
+            ],
+            files: JS_TS_FILES,
+          },
+        ],
+        imports: [{ source: 'eslint-plugin-jsdoc', specifier: 'jsdoc' }],
+      }),
+    ],
+  }),
 });

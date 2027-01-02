@@ -32,7 +32,7 @@ export const packageJson: BlockWithProps<PackageJsonProps> = base.createBlock({
     cleanupCommands: z.array(z.string()).default([]),
     properties: packageJsonSchema.default({}),
   },
-  produce({ offline, options, props }) {
+  produce: ({ offline, options, props }) => {
     const dependencies = useLargerVersions(options.packageData?.dependencies, {
       ...options.packageData?.dependencies,
       ...props.properties.dependencies,
@@ -102,11 +102,9 @@ export const packageJson: BlockWithProps<PackageJsonProps> = base.createBlock({
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [removeFiles({ files: ['package-lock.json', 'yarn.lock'] })],
-    };
-  },
+  transition: () => ({
+    extensions: [removeFiles({ files: ['package-lock.json', 'yarn.lock'] })],
+  }),
 });
 
 const processExports = (exports: PackageJson['exports']): PackageJson['exports'] => {

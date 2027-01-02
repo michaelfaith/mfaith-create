@@ -21,7 +21,7 @@ export const githubIssueTypes: BlockWithProps<GithubIssueTypesProps> = base.crea
   props: {
     issueTypes: z.array(outcomeIssueTypeSchema).optional(),
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { existingIssueTypes, owner } = options;
 
     const existingByName = new Map(
@@ -64,12 +64,12 @@ export const githubIssueTypes: BlockWithProps<GithubIssueTypesProps> = base.crea
   },
 });
 
-function createIssueTypeRequests(
+const createIssueTypeRequests = (
   owner: string,
   ownerType: ExistingIssueTypes['ownerType'],
   outcome: OutcomeIssueType,
   existing: IssueType | undefined,
-): CreatedOctokitRequest[] {
+): CreatedOctokitRequest[] => {
   // Any property that isn't specified keeps its existing value
   const parameters = {
     color: outcome.color ?? existing?.color,
@@ -111,4 +111,4 @@ function createIssueTypeRequests(
       type: 'octokit',
     },
   ];
-}
+};

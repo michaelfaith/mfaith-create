@@ -111,7 +111,7 @@ export const tsdown: BlockWithProps<TsdownProps> = base.createBlock({
     excludeFromExports: entrySchema.optional(),
     runInCI: z.array(z.string()).default([]),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const rawData = intakeFileDefineConfig(files, ['tsdown.config.ts']);
     if (!rawData) {
       return undefined;
@@ -127,7 +127,7 @@ export const tsdown: BlockWithProps<TsdownProps> = base.createBlock({
       }),
     };
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { attw, entry, excludeFromExports, additionalConfig: properties, runInCI } = props;
     const { devExports } = options;
 
@@ -250,19 +250,17 @@ export default config;
       },
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeDependencies({
-          dependencies: ['@babel/cli', '@babel/core', '@babel/preset-typescript', 'babel', 'tsup'],
-        }),
-        removeFiles({
-          files: ['.babelrc*', 'babel.config.*', 'dist', 'lib', 'tsup.config.*'],
-        }),
-        removeWorkflows({
-          workflows: ['build', 'tsup'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeDependencies({
+        dependencies: ['@babel/cli', '@babel/core', '@babel/preset-typescript', 'babel', 'tsup'],
+      }),
+      removeFiles({
+        files: ['.babelrc*', 'babel.config.*', 'dist', 'lib', 'tsup.config.*'],
+      }),
+      removeWorkflows({
+        workflows: ['build', 'tsup'],
+      }),
+    ],
+  }),
 });

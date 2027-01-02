@@ -3,8 +3,7 @@ import { inputFromFile } from 'input-from-file';
 
 import { swallowError } from '../utils/swallowError.ts';
 
-export async function readFunding(take: TakeInput): Promise<string | undefined> {
-  return swallowError(await take(inputFromFile, { filePath: '.github/FUNDING.yml' }))
+export const readFunding = async (take: TakeInput): Promise<string | undefined> =>
+  swallowError(await take(inputFromFile, { filePath: '.github/FUNDING.yml' }))
     ?.split(':')[1]
     ?.trim();
-}

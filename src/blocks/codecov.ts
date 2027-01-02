@@ -12,7 +12,7 @@ export const codecov: BlockWithoutProps = base.createBlock({
     description:
       'Uploads test coverage to Codecov from CI and adds a coverage badge to the README.md.',
   },
-  produce({ options }) {
+  produce: ({ options }) => {
     const actionStep = {
       uses: resolveUses('codecov/codecov-action', 'v7', options.workflowsVersions),
       if: `success() && (matrix.os == 'ubuntu-latest')`,
@@ -50,13 +50,11 @@ export const codecov: BlockWithoutProps = base.createBlock({
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: ['.github/codecov.{yaml,yml}', 'codecov.{yaml,yml}'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: ['.github/codecov.{yaml,yml}', 'codecov.{yaml,yml}'],
+      }),
+    ],
+  }),
 });

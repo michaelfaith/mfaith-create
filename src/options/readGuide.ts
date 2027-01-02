@@ -3,7 +3,7 @@ import { inputFromFile } from 'input-from-file';
 
 import type { GuideLink } from '../Options.ts';
 
-export async function readGuide(take: TakeInput): Promise<GuideLink | undefined> {
+export const readGuide = async (take: TakeInput): Promise<GuideLink | undefined> => {
   const development = await take(inputFromFile, {
     filePath: '.github/DEVELOPMENT.md',
   });
@@ -22,4 +22,4 @@ export async function readGuide(take: TakeInput): Promise<GuideLink | undefined>
     href: tag[2],
     title: tag[1],
   };
-}
+};

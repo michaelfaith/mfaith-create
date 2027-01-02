@@ -8,22 +8,18 @@ export const funding: BlockWithoutProps = base.createBlock({
     name: 'Funding',
     description: 'Adds a FUNDING.yml file to show sponsorship options on the GitHub repository.',
   },
-  produce({ options }) {
-    return {
-      files: {
-        '.github': {
-          'FUNDING.yml': options.funding && formatYaml({ github: options.funding }),
-        },
+  produce: ({ options }) => ({
+    files: {
+      '.github': {
+        'FUNDING.yml': options.funding && formatYaml({ github: options.funding }),
       },
-    };
-  },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: ['.github/FUNDING.yaml'],
-        }),
-      ],
-    };
-  },
+    },
+  }),
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: ['.github/FUNDING.yaml'],
+      }),
+    ],
+  }),
 });

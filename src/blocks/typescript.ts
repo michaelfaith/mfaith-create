@@ -41,7 +41,7 @@ export const typescript: BlockWithProps<TypescriptProps> = base.createBlock({
     include: z.array(z.string()).default([]),
     outDir: z.string().optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const raw = intakeFileAsJson(files, ['tsconfig.json']);
     const compilerOptions = withoutMapOptions(
       CompilerOptionsSchema.safeParse(raw?.compilerOptions).data,
@@ -59,7 +59,7 @@ export const typescript: BlockWithProps<TypescriptProps> = base.createBlock({
       ...(include && { include }),
     };
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { compilerOptions, exclude, existingCompilerOptions, include, outDir } = props;
 
     return {
@@ -101,7 +101,7 @@ pnpm tsc --watch
           files: {
             'greet.ts': `import type { GreetOptions } from './types.ts';
 
-	export function greet(options: GreetOptions | string): void {
+	export const greet = (options: GreetOptions | string): void => {
 		const {
 			logger = console.log.bind(console),
 			message,
@@ -111,7 +111,7 @@ pnpm tsc --watch
 		for (let i = 0; i < times; i += 1) {
 			logger(message);
 		}
-	}
+	};
 	`,
             'index.ts': `export { greet } from './greet.ts';
 export type { GreetOptions } from './types.ts';
@@ -190,15 +190,13 @@ greet('Hello, world! ${options.emoji}');
       },
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeWorkflows({
-          workflows: ['tsc'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeWorkflows({
+        workflows: ['tsc'],
+      }),
+    ],
+  }),
 });
 
 const isCaseInsensitiveEqual = (a: unknown, b: unknown) => {

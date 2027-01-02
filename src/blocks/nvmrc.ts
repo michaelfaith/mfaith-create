@@ -8,21 +8,19 @@ export const nvmrc: BlockWithoutProps = base.createBlock({
     name: 'nvmrc',
     description: "Adds an .nvmrc file with the project's pinned Node.js version.",
   },
-  produce({ options }) {
-    return {
-      extensions: [
-        oxfmt({
-          overrides: [{ files: ['.nvmrc'], options: { parser: 'yaml' } }],
-        }),
-        prettier({
-          overrides: [{ files: '.nvmrc', options: { parser: 'yaml' } }],
-        }),
-      ],
-      ...(options.node.pinned && {
-        files: {
-          '.nvmrc': `${options.node.pinned}\n`,
-        },
+  produce: ({ options }) => ({
+    extensions: [
+      oxfmt({
+        overrides: [{ files: ['.nvmrc'], options: { parser: 'yaml' } }],
       }),
-    };
-  },
+      prettier({
+        overrides: [{ files: '.nvmrc', options: { parser: 'yaml' } }],
+      }),
+    ],
+    ...(options.node.pinned && {
+      files: {
+        '.nvmrc': `${options.node.pinned}\n`,
+      },
+    }),
+  }),
 });

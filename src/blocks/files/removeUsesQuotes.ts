@@ -1,3 +1,2 @@
-export function removeUsesQuotes(original: string): string {
-  return original.replaceAll(/ uses: '.+'/gu, (line) => line.replaceAll("'", ''));
-}
+export const removeUsesQuotes = (original: string): string =>
+  original.replaceAll(/ uses: '.+'/gu, (line) => line.replaceAll("'", ''));

@@ -43,7 +43,7 @@ export const oxfmt: BlockWithProps<OxfmtProps> = base.createBlock({
     ignorePatterns: z.array(z.string()).default([]),
     overrides: z.array(overrideSchema).default([]),
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { additionalConfig = {}, ignorePatterns, overrides } = props;
 
     const oxfmtConfig = 'oxfmt.config.ts';
@@ -129,26 +129,19 @@ export default config;
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeDependencies({
-          dependencies: [
-            'eslint-config-prettier',
-            'eslint-plugin-prettier',
-            'prettier',
-            'pretty-quick',
-          ],
-        }),
-        removeFiles({
-          files: [
-            '.prettierrc',
-            '.prettierrc.{c*,js,m*,t*}',
-            '.prettierignore',
-            'prettier.config*',
-          ],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeDependencies({
+        dependencies: [
+          'eslint-config-prettier',
+          'eslint-plugin-prettier',
+          'prettier',
+          'pretty-quick',
+        ],
+      }),
+      removeFiles({
+        files: ['.prettierrc', '.prettierrc.{c*,js,m*,t*}', '.prettierignore', 'prettier.config*'],
+      }),
+    ],
+  }),
 });

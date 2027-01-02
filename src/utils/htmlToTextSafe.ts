@@ -1,7 +1,7 @@
 import { convert } from 'html-to-text';
 
-export function htmlToTextSafe(raw: string): string {
-  return convert(raw, {
+export const htmlToTextSafe = (raw: string): string =>
+  convert(raw, {
     selectors: [
       {
         options: { ignoreHref: true },
@@ -10,4 +10,3 @@ export function htmlToTextSafe(raw: string): string {
     ],
     wordwrap: false,
   });
-}

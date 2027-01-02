@@ -11,46 +11,42 @@ export const eslintPackageJson: BlockWithoutProps = base.createBlock({
     name: 'ESLint package.json Plugin',
     description: 'Adds linting for package.json files.',
   },
-  produce() {
-    return {
-      extensions: [
-        eslint({
-          extensions: [
-            {
-              extends: ['packageJson.configs.recommended', 'packageJson.configs.stylistic'],
-              files: ['package.json'],
-            },
-          ],
-          imports: [
-            {
-              source: 'eslint-plugin-package-json',
-              specifier: 'packageJson',
-            },
-          ],
-        }),
-        packageJson({
-          properties: {
-            scripts: {
-              'lint:package-json': undefined,
-            },
+  produce: () => ({
+    extensions: [
+      eslint({
+        extensions: [
+          {
+            extends: ['packageJson.configs.recommended', 'packageJson.configs.stylistic'],
+            files: ['package.json'],
           },
-        }),
-      ],
-    };
-  },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: ['.npmpackagejsonlintrc*'],
-        }),
-        removeDependencies({
-          dependencies: ['npm-package-json-lint', 'npm-package-json-lint-config-default'],
-        }),
-        removeWorkflows({
-          workflows: ['lint-package-json'],
-        }),
-      ],
-    };
-  },
+        ],
+        imports: [
+          {
+            source: 'eslint-plugin-package-json',
+            specifier: 'packageJson',
+          },
+        ],
+      }),
+      packageJson({
+        properties: {
+          scripts: {
+            'lint:package-json': undefined,
+          },
+        },
+      }),
+    ],
+  }),
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: ['.npmpackagejsonlintrc*'],
+      }),
+      removeDependencies({
+        dependencies: ['npm-package-json-lint', 'npm-package-json-lint-config-default'],
+      }),
+      removeWorkflows({
+        workflows: ['lint-package-json'],
+      }),
+    ],
+  }),
 });

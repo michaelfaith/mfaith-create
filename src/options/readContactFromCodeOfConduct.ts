@@ -6,9 +6,9 @@ const blueskyRegex =
 const emailRegex = /for enforcement at (.[^\n\r@\u2028\u2029]*@.+)\.[\r\n]+All/;
 const urlRegex = /for enforcement at (https?:\/\/.+)\.[\r\n]+All/;
 
-export async function readContactFromCodeOfConduct(
+export const readContactFromCodeOfConduct = async (
   take: TakeInput,
-): Promise<undefined | { bluesky?: string; email?: string; url?: string }> {
+): Promise<undefined | { bluesky?: string; email?: string; url?: string }> => {
   const codeOfConduct = await take(inputFromFile, {
     filePath: '.github/CODE_OF_CONDUCT.md',
   });
@@ -30,4 +30,4 @@ export async function readContactFromCodeOfConduct(
     email: emailMatch?.[1],
     url: urlMatch?.[1],
   };
-}
+};

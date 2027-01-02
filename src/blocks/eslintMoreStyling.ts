@@ -10,32 +10,30 @@ export const eslintMoreStyling: BlockWithoutProps = base.createBlock({
     name: 'ESLint More Styling',
     description: 'Enables additional ESLint rules for consistent code style.',
   },
-  produce() {
-    return {
-      extensions: [
-        eslint({
-          extensions: [
-            {
-              files: JS_TS_FILES,
-              rules: [
-                {
-                  comment: stylisticComment,
-                  entries: {
-                    'logical-assignment-operators': [
-                      'error',
-                      'always',
-                      { enforceForIfStatements: true },
-                    ],
-                    'no-useless-rename': 'error',
-                    'object-shorthand': 'error',
-                    'operator-assignment': 'error',
-                  },
+  produce: () => ({
+    extensions: [
+      eslint({
+        extensions: [
+          {
+            files: JS_TS_FILES,
+            rules: [
+              {
+                comment: stylisticComment,
+                entries: {
+                  'logical-assignment-operators': [
+                    'error',
+                    'always',
+                    { enforceForIfStatements: true },
+                  ],
+                  'no-useless-rename': 'error',
+                  'object-shorthand': 'error',
+                  'operator-assignment': 'error',
                 },
-              ],
-            },
-          ],
-        }),
-      ],
-    };
-  },
+              },
+            ],
+          },
+        ],
+      }),
+    ],
+  }),
 });

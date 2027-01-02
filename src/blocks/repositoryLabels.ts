@@ -17,7 +17,7 @@ export const repositoryLabels: BlockWithProps<RepositoryLabelsProps> = base.crea
   props: {
     additionalLabels: z.array(zLabel).optional(),
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { additionalLabels } = props;
 
     const requiredLabels = new Set(

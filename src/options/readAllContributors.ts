@@ -5,9 +5,9 @@ import { inputFromOctokit } from 'input-from-octokit';
 import { startingOwnerContributions } from '../data/contributions.ts';
 import type { AllContributorContributor, AllContributorsData } from '../types.ts';
 
-export async function readAllContributors(
+export const readAllContributors = async (
   take: TakeInput,
-): Promise<AllContributorContributor[] | undefined> {
+): Promise<AllContributorContributor[] | undefined> => {
   const contributions = (await take(inputFromFileJson, {
     filePath: '.all-contributorsrc',
   })) as AllContributorsData | Error;
@@ -31,4 +31,4 @@ export async function readAllContributors(
       },
     ]
   );
-}
+};

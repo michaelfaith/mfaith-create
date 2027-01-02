@@ -1,9 +1,9 @@
 import type { IntakeDirectory, IntakeFileEntry } from 'bingo-fs';
 
-export function intakeFile(
+export const intakeFile = (
   files: IntakeDirectory,
   filePath: (string | string[])[],
-): IntakeFileEntry | undefined {
+): IntakeFileEntry | undefined => {
   if (!filePath.length) {
     return undefined;
   }
@@ -23,4 +23,4 @@ export function intakeFile(
   return typeof entry === 'object' && !Array.isArray(entry)
     ? intakeFile(entry, filePath.slice(1))
     : undefined;
-}
+};

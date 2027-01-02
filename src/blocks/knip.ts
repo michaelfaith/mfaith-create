@@ -31,7 +31,7 @@ export const knip: BlockWithProps<KnipProps> = base.createBlock({
     ignoreDependencies: stringArraySchema.optional(),
     project: stringArraySchema.optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const knipJson =
       intakeFileExportObject(files, ['knip.config.ts']) ?? intakeFileAsJson(files, ['knip.json']);
     if (!knipJson) {
@@ -44,7 +44,7 @@ export const knip: BlockWithProps<KnipProps> = base.createBlock({
       project: stringArraySchema.safeParse(knipJson.project).data,
     });
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { entry, ignoreDependencies, project } = props;
     return {
       extensions: [
@@ -107,16 +107,14 @@ export default config;
       },
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: ['.knip*', 'knip.{c,j,m}*', 'knip.json*'],
-        }),
-        removeWorkflows({
-          workflows: ['knip', 'lint-knip'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: ['.knip*', 'knip.{c,j,m}*', 'knip.json*'],
+      }),
+      removeWorkflows({
+        workflows: ['knip', 'lint-knip'],
+      }),
+    ],
+  }),
 });

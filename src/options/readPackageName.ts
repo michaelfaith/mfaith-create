@@ -1,11 +1,11 @@
 import type { PartialPackageData } from '../types.ts';
 
-export async function readPackageName(
+export const readPackageName = async (
   getPackageData: () => Promise<PartialPackageData>,
   getRepository: () => Promise<string | undefined>,
   options: { packageName?: string },
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   const packageData = await getPackageData();
 
   return options.packageName ?? packageData.name ?? (await getRepository());
-}
+};

@@ -8,11 +8,11 @@ import JSON5 from 'json5';
 import { tryCatch } from '../../utils/tryCatch.ts';
 import { type ConfigEmoji, configEmojiSchema } from './schemas.ts';
 
-export function eslintPluginIntake(sourceText: string):
-  | {
-      configEmoji: ConfigEmoji;
-    }
-  | undefined {
+interface EslintPluginIntake {
+  configEmoji: ConfigEmoji;
+}
+
+export const eslintPluginIntake = (sourceText: string): EslintPluginIntake | undefined => {
   const ast = tryCatch(() =>
     parseAST(sourceText, {
       comment: true,
@@ -63,4 +63,4 @@ export function eslintPluginIntake(sourceText: string):
       }
     }
   }
-}
+};

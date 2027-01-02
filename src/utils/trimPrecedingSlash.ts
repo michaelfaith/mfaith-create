@@ -1,3 +1,1 @@
-export function trimPrecedingSlash(filePath: string): string {
-  return filePath.replace(/^\.\//, '');
-}
+export const trimPrecedingSlash = (filePath: string): string => filePath.replace(/^\.\//, '');

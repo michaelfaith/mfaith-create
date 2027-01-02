@@ -21,12 +21,10 @@ export const ncc: BlockWithProps<NccProps> = base.createBlock({
   props: {
     entry: z.string().optional(),
   },
-  intake({ options }) {
-    return {
-      entry: options.packageData?.scripts?.['build:release']?.match(/ncc build (.+) -o dist/)?.[1],
-    };
-  },
-  produce({ props }) {
+  intake: ({ options }) => ({
+    entry: options.packageData?.scripts?.['build:release']?.match(/ncc build (.+) -o dist/)?.[1],
+  }),
+  produce: ({ props }) => {
     const { entry = 'src/index.ts' } = props;
 
     return {

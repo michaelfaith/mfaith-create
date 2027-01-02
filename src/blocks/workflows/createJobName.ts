@@ -1,3 +1,2 @@
-export function createJobName(label: string): string {
-  return label.replaceAll(/[?()]/g, '').replaceAll(' ', '_').toLowerCase();
-}
+export const createJobName = (label: string): string =>
+  label.replaceAll(/[?()]/g, '').replaceAll(' ', '_').toLowerCase();

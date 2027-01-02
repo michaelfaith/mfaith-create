@@ -5,63 +5,64 @@ Each can be individually turned off or on.
 
 This table summarizes each block and which base levels they're included in:
 
-| Block                              | Flags                                                                                      | Minimal | Common | Everything |
-| ---------------------------------- | ------------------------------------------------------------------------------------------ | ------- | ------ | ---------- |
-| All Contributors                   | `--add-all-contributors`, `--exclude-all-contributors`                                     |         | ✅     | 💯         |
-| Are The Types Wrong                | `--add-are-the-types-wrong`, `--exclude-are-the-types-wrong`                               |         |        |            |
-| Bin                                | `--add-bin`, `--exclude-bin`                                                               |         |        |            |
-| Contributing Docs                  | `--add-contributing-docs`, `--exclude-contributing-docs`                                   | ✔️      | ✅     | 💯         |
-| Code of Conduct                    | `--add-code-of-conduct`, `--exclude-code-of-conduct`                                       | ✔️      | ✅     | 💯         |
-| Console Fail Test                  | `--add-console-fail-test`, `--exclude-console-fail-test`                                   |         |        | 💯         |
-| CSpell                             | `--add-cspell`, `--exclude-cspell`                                                         |         |        | 💯         |
-| Codecov                            | `--add-codecov`, `--exclude-codecov`                                                       |         | ✅     | 💯         |
-| Development Docs                   | `--add-development-docs`, `--exclude-development-docs`                                     | ✔️      | ✅     | 💯         |
-| ESLint                             | `--add-eslint`, `--exclude-eslint`                                                         | ✔️      | ✅     | 💯         |
-| ESLint Comments Plugin             | `--add-eslint-comments-plugin`, `--exclude-eslint-comments-plugin`                         |         |        | 💯         |
-| ESLint JSDoc Plugin                | `--add-eslint-jsdoc-plugin`, `--exclude-eslint-jsdoc-plugin`                               |         |        | 💯         |
-| ESLint JSONC Plugin                | `--add-eslint-jsonc-plugin`, `--exclude-eslint-jsonc-plugin`                               |         |        | 💯         |
-| ESLint Markdown Plugin             | `--add-eslint-markdown-plugin`, `--exclude-eslint-markdown-plugin`                         |         | ✅     | 💯         |
-| ESLint Markdown Links Plugin       | `--add-eslint-markdown-links-plugin`, `--exclude-eslint-markdown-links-plugin`             |         |        | 💯         |
-| ESLint More Styling                | `--add-eslint-more-styling`, `--exclude-eslint-more-styling`                               |         |        | 💯         |
-| ESLint Node Plugin                 | `--add-eslint-node-plugin`, `--exclude-eslint-node-plugin`                                 |         |        | 💯         |
-| ESLint package.json Plugin         | `--add-eslint-package-json-plugin`, `--exclude-eslint-package-json-plugin`                 |         | ✅     | 💯         |
-| ESLint Perfectionist Plugin        | `--add-eslint-perfectionist-plugin`, `--exclude-eslint-perfectionist-plugin`               |         |        | 💯         |
-| ESLint Plugin                      | `--add-eslint-plugin`, `--exclude-eslint-plugin`                                           |         |        |            |
-| ESLint Regexp Plugin               | `--add-eslint-regexp-plugin`, `--exclude-eslint-regexp-plugin`                             |         |        | 💯         |
-| ESLint YML Plugin                  | `--add-eslint-yml-plugin`, `--exclude-eslint-yml-plugin`                                   |         |        | 💯         |
-| Exports                            | `--add-exports`, `--exclude-exports`                                                       | ✔️      | ✅     | 💯         |
-| Funding                            | `--add-funding`, `--exclude-funding`                                                       |         | ✅     | 💯         |
-| Gitattributes                      | `--add-gitattributes`, `--exclude-gitattributes`                                           | ✔️      | ✅     | 💯         |
-| GitHub Actions CI                  | `--add-github-actions-ci`, `--exclude-github-actions-ci`                                   | ✔️      | ✅     | 💯         |
-| GitHub Issue Templates             | `--add-github-issue-templates`, `--exclude-github-issue-templates`                         | ✔️      | ✅     | 💯         |
-| GitHub Issue Types                 | `--add-github-issue-types`, `--exclude-github-issue-types`                                 | ✔️      | ✅     | 💯         |
-| GitHub PR Template                 | `--add-github-pr-template`, `--exclude-github-pr-template`                                 | ✔️      | ✅     | 💯         |
-| Gitignore                          | `--add-gitignore`, `--exclude-gitignore`                                                   | ✔️      | ✅     | 💯         |
-| Knip                               | `--add-knip`, `--exclude-knip`                                                             |         |        | 💯         |
-| Lint PR                            | `--add-lint-pr`, `--exclude-lint-pr`                                                       |         | ✅     | 💯         |
-| MIT License                        | `--add-mit-license`, `--exclude-mit-license`                                               | ✔️      | ✅     | 💯         |
-| ncc                                | `--add-ncc`, `--exclude-ncc`                                                               |         |        |            |
-| nvmrc                              | `--add-nvmrc`, `--exclude-nvmrc`                                                           |         |        | 💯         |
-| Oxfmt                              | `--add-oxfmt`, `--exclude-oxfmt`                                                           | ✔️      | ✅     | 💯         |
-| Package JSON                       | `--add-package-json`, `--exclude-package-json`                                             | ✔️      | ✅     | 💯         |
-| pnpm Dedupe                        | `--add-pnpm-dedupe`, `--exclude-pnpm-dedupe`                                               |         | ✅     | 💯         |
-| pnpm workspace                     | `--add-pnpm-workspace`, `--exclude-pnpm-workspace`                                         | ✔️      | ✅     | 💯         |
-| Prettier                           | `--add-prettier`, `--exclude-prettier`                                                     |         |        |            |
-| Prettier Plugin Sentences Per Line | `--add-prettier-plugin-sentences-per-line`, `--exclude-prettier-plugin-sentences-per-line` |         |        |            |
-| PR Preview Release                 | `--add-pr-preview-release`, `--exclude-pr-preview-release`                                 |         | ✅     | 💯         |
-| Publish Config                     | `--add-publish-config`, `--exclude-publish-config`                                         | ✔️      | ✅     | 💯         |
-| README.md                          | `--add-readme-md`, `--exclude-readme-md`                                                   | ✔️      | ✅     | 💯         |
-| Release Please                     | `--add-release-please`, `--exclude-release-please`                                         |         | ✅     | 💯         |
-| Renovate                           | `--add-renovate`, `--exclude-renovate`                                                     |         |        | 💯         |
-| Security Docs                      | `--add-security-docs`, `--exclude-security-docs`                                           | ✔️      | ✅     | 💯         |
-| Side Effects                       | `--add-side-effects`, `--exclude-side-effects`                                             | ✔️      | ✅     | 💯         |
-| Templated With                     | `--add-templated-with`, `--exclude-templated-with`                                         | ✔️      | ✅     | 💯         |
-| tsdown                             | `--add-tsdown`, `--exclude-tsdown`                                                         | ✔️      | ✅     | 💯         |
-| TypeScript                         | `--add-typescript`, `--exclude-typescript`                                                 | ✔️      | ✅     | 💯         |
-| Vitest                             | `--add-vitest`, `--exclude-vitest`                                                         |         | ✅     | 💯         |
-| VS Code                            | `--add-vs-code`, `--exclude-vs-code`                                                       |         |        | 💯         |
-| Web-ext                            | `--add-web-ext`, `--exclude-web-ext`                                                       |         |        |            |
-| zizmor                             | `--add-zizmor`, `--exclude-zizmor`                                                         |         |        | 💯         |
+| Block                                | Flags                                                                                          | Minimal | Common | Everything |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- | ------- | ------ | ---------- |
+| All Contributors                     | `--add-all-contributors`, `--exclude-all-contributors`                                         |         | ✅     | 💯         |
+| Are The Types Wrong                  | `--add-are-the-types-wrong`, `--exclude-are-the-types-wrong`                                   |         |        |            |
+| Bin                                  | `--add-bin`, `--exclude-bin`                                                                   |         |        |            |
+| Contributing Docs                    | `--add-contributing-docs`, `--exclude-contributing-docs`                                       | ✔️      | ✅     | 💯         |
+| Code of Conduct                      | `--add-code-of-conduct`, `--exclude-code-of-conduct`                                           | ✔️      | ✅     | 💯         |
+| Console Fail Test                    | `--add-console-fail-test`, `--exclude-console-fail-test`                                       |         |        | 💯         |
+| CSpell                               | `--add-cspell`, `--exclude-cspell`                                                             |         |        | 💯         |
+| Codecov                              | `--add-codecov`, `--exclude-codecov`                                                           |         | ✅     | 💯         |
+| Development Docs                     | `--add-development-docs`, `--exclude-development-docs`                                         | ✔️      | ✅     | 💯         |
+| ESLint                               | `--add-eslint`, `--exclude-eslint`                                                             | ✔️      | ✅     | 💯         |
+| ESLint Comments Plugin               | `--add-eslint-comments-plugin`, `--exclude-eslint-comments-plugin`                             |         |        | 💯         |
+| ESLint JSDoc Plugin                  | `--add-eslint-jsdoc-plugin`, `--exclude-eslint-jsdoc-plugin`                                   |         |        | 💯         |
+| ESLint JSONC Plugin                  | `--add-eslint-jsonc-plugin`, `--exclude-eslint-jsonc-plugin`                                   |         |        | 💯         |
+| ESLint Markdown Plugin               | `--add-eslint-markdown-plugin`, `--exclude-eslint-markdown-plugin`                             |         | ✅     | 💯         |
+| ESLint Markdown Links Plugin         | `--add-eslint-markdown-links-plugin`, `--exclude-eslint-markdown-links-plugin`                 |         |        | 💯         |
+| ESLint More Styling                  | `--add-eslint-more-styling`, `--exclude-eslint-more-styling`                                   |         |        | 💯         |
+| ESLint Node Plugin                   | `--add-eslint-node-plugin`, `--exclude-eslint-node-plugin`                                     |         |        | 💯         |
+| ESLint package.json Plugin           | `--add-eslint-package-json-plugin`, `--exclude-eslint-package-json-plugin`                     |         | ✅     | 💯         |
+| ESLint Perfectionist Plugin          | `--add-eslint-perfectionist-plugin`, `--exclude-eslint-perfectionist-plugin`                   |         |        | 💯         |
+| ESLint Plugin                        | `--add-eslint-plugin`, `--exclude-eslint-plugin`                                               |         |        |            |
+| ESLint Prefer Arrow Functions Plugin | `--add-eslint-prefer-arrow-functions-plugin`, `--exclude-eslint-prefer-arrow-functions-plugin` |         |        | 💯         |
+| ESLint Regexp Plugin                 | `--add-eslint-regexp-plugin`, `--exclude-eslint-regexp-plugin`                                 |         |        | 💯         |
+| ESLint YML Plugin                    | `--add-eslint-yml-plugin`, `--exclude-eslint-yml-plugin`                                       |         |        | 💯         |
+| Exports                              | `--add-exports`, `--exclude-exports`                                                           | ✔️      | ✅     | 💯         |
+| Funding                              | `--add-funding`, `--exclude-funding`                                                           |         | ✅     | 💯         |
+| Gitattributes                        | `--add-gitattributes`, `--exclude-gitattributes`                                               | ✔️      | ✅     | 💯         |
+| GitHub Actions CI                    | `--add-github-actions-ci`, `--exclude-github-actions-ci`                                       | ✔️      | ✅     | 💯         |
+| GitHub Issue Templates               | `--add-github-issue-templates`, `--exclude-github-issue-templates`                             | ✔️      | ✅     | 💯         |
+| GitHub Issue Types                   | `--add-github-issue-types`, `--exclude-github-issue-types`                                     | ✔️      | ✅     | 💯         |
+| GitHub PR Template                   | `--add-github-pr-template`, `--exclude-github-pr-template`                                     | ✔️      | ✅     | 💯         |
+| Gitignore                            | `--add-gitignore`, `--exclude-gitignore`                                                       | ✔️      | ✅     | 💯         |
+| Knip                                 | `--add-knip`, `--exclude-knip`                                                                 |         |        | 💯         |
+| Lint PR                              | `--add-lint-pr`, `--exclude-lint-pr`                                                           |         | ✅     | 💯         |
+| MIT License                          | `--add-mit-license`, `--exclude-mit-license`                                                   | ✔️      | ✅     | 💯         |
+| ncc                                  | `--add-ncc`, `--exclude-ncc`                                                                   |         |        |            |
+| nvmrc                                | `--add-nvmrc`, `--exclude-nvmrc`                                                               |         |        | 💯         |
+| Oxfmt                                | `--add-oxfmt`, `--exclude-oxfmt`                                                               | ✔️      | ✅     | 💯         |
+| Package JSON                         | `--add-package-json`, `--exclude-package-json`                                                 | ✔️      | ✅     | 💯         |
+| pnpm Dedupe                          | `--add-pnpm-dedupe`, `--exclude-pnpm-dedupe`                                                   |         | ✅     | 💯         |
+| pnpm workspace                       | `--add-pnpm-workspace`, `--exclude-pnpm-workspace`                                             | ✔️      | ✅     | 💯         |
+| Prettier                             | `--add-prettier`, `--exclude-prettier`                                                         |         |        |            |
+| Prettier Plugin Sentences Per Line   | `--add-prettier-plugin-sentences-per-line`, `--exclude-prettier-plugin-sentences-per-line`     |         |        |            |
+| PR Preview Release                   | `--add-pr-preview-release`, `--exclude-pr-preview-release`                                     |         | ✅     | 💯         |
+| Publish Config                       | `--add-publish-config`, `--exclude-publish-config`                                             | ✔️      | ✅     | 💯         |
+| README.md                            | `--add-readme-md`, `--exclude-readme-md`                                                       | ✔️      | ✅     | 💯         |
+| Release Please                       | `--add-release-please`, `--exclude-release-please`                                             |         | ✅     | 💯         |
+| Renovate                             | `--add-renovate`, `--exclude-renovate`                                                         |         |        | 💯         |
+| Security Docs                        | `--add-security-docs`, `--exclude-security-docs`                                               | ✔️      | ✅     | 💯         |
+| Side Effects                         | `--add-side-effects`, `--exclude-side-effects`                                                 | ✔️      | ✅     | 💯         |
+| Templated With                       | `--add-templated-with`, `--exclude-templated-with`                                             | ✔️      | ✅     | 💯         |
+| tsdown                               | `--add-tsdown`, `--exclude-tsdown`                                                             | ✔️      | ✅     | 💯         |
+| TypeScript                           | `--add-typescript`, `--exclude-typescript`                                                     | ✔️      | ✅     | 💯         |
+| Vitest                               | `--add-vitest`, `--exclude-vitest`                                                             |         | ✅     | 💯         |
+| VS Code                              | `--add-vs-code`, `--exclude-vs-code`                                                           |         |        | 💯         |
+| Web-ext                              | `--add-web-ext`, `--exclude-web-ext`                                                           |         |        |            |
+| zizmor                               | `--add-zizmor`, `--exclude-zizmor`                                                             |         |        | 💯         |
 
 For example, this uses ncc instead of the default tsdown builder:
 
@@ -322,6 +323,7 @@ Using the _"everything"_ level will gain you comprehensive, strict coverage of a
     - [Testing](#testing)
   - ["Everything" Base Level](#everything-base-level)
     - [Dedupe Check](#dedupe-check)
+    - [Lint Arrow Functions](#lint-arrow-functions)
     - [Lint ESLint](#lint-eslint)
     - [Lint JSDoc](#lint-jsdoc)
     - [Lint JSON](#lint-json)
@@ -336,6 +338,13 @@ Using the _"everything"_ level will gain you comprehensive, strict coverage of a
 ### Dedupe Check
 
 Uses [`pnpm dedupe`](https://pnpm.io/cli/dedupe) to deduplicate package dependencies.
+
+### Lint Arrow Functions
+
+[`eslint-plugin-prefer-arrow-functions`](https://github.com/JamieMason/eslint-plugin-prefer-arrow-functions): Prefers arrow functions over plain functions, except where they aren't equivalent, such as functions that use `this`.
+
+Most existing functions can be converted automatically with `pnpm lint --fix`.
+Review the result, because arrow functions aren't hoisted: a helper declared below the code that calls it may need to be moved above it.
 
 ### Lint ESLint
 

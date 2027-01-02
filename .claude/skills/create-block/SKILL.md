@@ -70,7 +70,7 @@ export const example: BlockWithProps<ExampleProps> = base.createBlock({
   props: {
     ignores: z.array(z.string()).default([]),
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { ignores } = props;
 
     return {

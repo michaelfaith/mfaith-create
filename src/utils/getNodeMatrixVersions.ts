@@ -28,7 +28,7 @@ export type NodeMatrixVersion = string | number;
  *   ^18.17.0 || ^20.0.0
  *     => ["18.17.0", 18, "20.0.0", 20]
  */
-export function getNodeMatrixVersions(range: string): NodeMatrixVersion[] {
+export const getNodeMatrixVersions = (range: string): NodeMatrixVersion[] => {
   const majorVersions = new Map<number, string>();
 
   for (const rawRange of range.split('||')) {
@@ -67,12 +67,12 @@ export function getNodeMatrixVersions(range: string): NodeMatrixVersion[] {
   return [...majorVersions.entries()]
     .sort(([a], [b]) => a - b)
     .flatMap(([major, version]) => [version, major]);
-}
+};
 
 /**
  * Find the minimum version accepted by a comparator set.
  */
-function getMinimumVersion(comparators: readonly SemVerComparator[]): SemVer | undefined {
+const getMinimumVersion = (comparators: readonly SemVerComparator[]): SemVer | undefined => {
   let minimum: SemVer | undefined;
 
   for (const comparator of comparators) {
@@ -88,7 +88,7 @@ function getMinimumVersion(comparators: readonly SemVerComparator[]): SemVer | u
   }
 
   return minimum;
-}
+};
 
 /**
  * Find the first major that is NOT supported by a comparator set.
@@ -99,7 +99,7 @@ function getMinimumVersion(comparators: readonly SemVerComparator[]): SemVer | u
  *
  * Therefore the last supported major is upperMajor - 1.
  */
-function getUpperMajor(comparators: readonly SemVerComparator[]): number | undefined {
+const getUpperMajor = (comparators: readonly SemVerComparator[]): number | undefined => {
   for (const comparator of comparators) {
     if (comparator.operator !== '<' && comparator.operator !== '<=') {
       continue;
@@ -114,4 +114,4 @@ function getUpperMajor(comparators: readonly SemVerComparator[]): number | undef
   }
 
   return undefined;
-}
+};

@@ -16,7 +16,7 @@ export const gitattributes: BlockWithProps<GitattributesProps> = base.createBloc
   props: {
     additionalAttributes: z.array(z.string()).default([]),
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { additionalAttributes } = props;
 
     return {

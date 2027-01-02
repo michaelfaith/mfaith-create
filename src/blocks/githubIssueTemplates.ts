@@ -34,7 +34,7 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
   props: {
     types: issueTemplateTypesSchema.optional(),
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { types } = props;
     return {
       files: {
@@ -241,19 +241,17 @@ export const githubIssueTemplates: BlockWithProps<GithubIssueTemplateProps> = ba
       },
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: [
-            '.github/ISSUE_TEMPLATE.md',
-            '.github/ISSUE_TEMPLATE/01-bug.yaml',
-            '.github/ISSUE_TEMPLATE/02-documentation.yaml',
-            '.github/ISSUE_TEMPLATE/03-feature.yaml',
-            '.github/ISSUE_TEMPLATE/04-tooling.yaml',
-          ],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: [
+          '.github/ISSUE_TEMPLATE.md',
+          '.github/ISSUE_TEMPLATE/01-bug.yaml',
+          '.github/ISSUE_TEMPLATE/02-documentation.yaml',
+          '.github/ISSUE_TEMPLATE/03-feature.yaml',
+          '.github/ISSUE_TEMPLATE/04-tooling.yaml',
+        ],
+      }),
+    ],
+  }),
 });

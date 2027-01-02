@@ -3,12 +3,11 @@ import { z } from 'zod';
 import { base } from '../base.ts';
 import type { BlockWithProps } from './Block.ts';
 
-function printAttributes(attributes: Record<string, number | string>) {
-  return Object.entries(attributes)
+const printAttributes = (attributes: Record<string, number | string>) =>
+  Object.entries(attributes)
     .map(([key, value]) => `${key}="${value}"`)
     .sort()
     .join(' ');
-}
 
 const badgeSchema: z.ZodType<Badge> = z.object({
   alt: z.string(),
@@ -52,7 +51,7 @@ export const readme: BlockWithProps<ReadmeProps> = base.createBlock({
     notices: z.array(z.string()).default([]),
     sections: z.array(z.string()).default([]),
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { badges, defaultUsage, notices, sections } = props;
 
     const explainer =
@@ -88,11 +87,9 @@ ${suffixes.length ? `\n${suffixes.map((suffix) => suffix.trim()).join('\n\n')}` 
   },
 });
 
-function badgeSorter(a: Badge, b: Badge) {
-  return removeEmojis(a.alt).localeCompare(removeEmojis(b.alt));
-}
+const badgeSorter = (a: Badge, b: Badge) => removeEmojis(a.alt).localeCompare(removeEmojis(b.alt));
 
-function formatBadge(badge: Badge) {
+const formatBadge = (badge: Badge) => {
   const image = `<img alt="${badge.alt}" src="${badge.src}" />`;
   const tagged = badge.href ? `<a href="${badge.href}" target="_blank">${image}</a>` : image;
   const commented = badge.comments
@@ -100,20 +97,16 @@ function formatBadge(badge: Badge) {
     : tagged;
 
   return `\t${commented}`;
-}
+};
 
-function formatBadges(badges: Badge[]) {
-  return [...badges].sort(badgeSorter).map(formatBadge).join('\n');
-}
+const formatBadges = (badges: Badge[]) => [...badges].sort(badgeSorter).map(formatBadge).join('\n');
 
-function formatDescription(description: string) {
+const formatDescription = (description: string) => {
   if (!description.includes('. ')) {
     return description;
   }
 
   return '\n  ' + description.replaceAll('. ', '.\n  ') + '\n';
-}
+};
 
-function removeEmojis(text: string) {
-  return text.replaceAll(/\p{Emoji}/gu, '').trim();
-}
+const removeEmojis = (text: string) => text.replaceAll(/\p{Emoji}/gu, '').trim();

@@ -49,7 +49,7 @@ export const prettier: BlockWithProps<PrettierProps> = base.createBlock({
     plugins: z.array(z.string()).default([]),
     runBefore: z.array(z.string()).default([]),
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { additionalConfig = {}, ignores, overrides, plugins, runBefore } = props;
 
     return {
@@ -139,19 +139,17 @@ export default config;
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeDependencies({
-          dependencies: ['eslint-config-prettier', 'eslint-plugin-prettier'],
-        }),
-        removeFiles({
-          files: ['.prettierrc', '.prettierrc.{c*,js,m*,t*}', 'prettier.config*'],
-        }),
-        removeWorkflows({
-          workflows: ['format', 'prettier'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeDependencies({
+        dependencies: ['eslint-config-prettier', 'eslint-plugin-prettier'],
+      }),
+      removeFiles({
+        files: ['.prettierrc', '.prettierrc.{c*,js,m*,t*}', 'prettier.config*'],
+      }),
+      removeWorkflows({
+        workflows: ['format', 'prettier'],
+      }),
+    ],
+  }),
 });

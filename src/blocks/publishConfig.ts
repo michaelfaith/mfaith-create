@@ -21,7 +21,7 @@ export const publishConfig: BlockWithProps<PublishConfigProps> = base.createBloc
     bin: binSchema.optional(),
     exports: z.record(z.string(), z.unknown()).optional(),
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { access, bin, exports } = props;
 
     if (!access && !exports && !bin) {

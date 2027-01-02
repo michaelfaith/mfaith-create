@@ -11,18 +11,16 @@ export const consoleFailTest: BlockWithoutProps = base.createBlock({
     name: 'Console Fail Test',
     description: 'Makes tests fail when they unexpectedly write to the console.',
   },
-  produce() {
-    return {
-      extensions: [
-        packageJson({
-          properties: {
-            devDependencies: getPackageDependencies('console-fail-test'),
-          },
-        }),
-        vitest({
-          setupFiles: [setupFile],
-        }),
-      ],
-    };
-  },
+  produce: () => ({
+    extensions: [
+      packageJson({
+        properties: {
+          devDependencies: getPackageDependencies('console-fail-test'),
+        },
+      }),
+      vitest({
+        setupFiles: [setupFile],
+      }),
+    ],
+  }),
 });

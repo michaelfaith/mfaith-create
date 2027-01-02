@@ -2,14 +2,14 @@ import { formatWorkflowYaml } from '../files/formatWorkflowYaml.ts';
 import { createJobName } from './createJobName.ts';
 import type { SingleJobWorkflow } from './schema.ts';
 
-export function createSingleJobWorkflow({
+export const createSingleJobWorkflow = ({
   concurrency,
   job,
   name,
   on,
   permissions,
-}: SingleJobWorkflow): string {
-  return formatWorkflowYaml({
+}: SingleJobWorkflow): string =>
+  formatWorkflowYaml({
     name,
     on,
     concurrency,
@@ -24,4 +24,3 @@ export function createSingleJobWorkflow({
       },
     },
   });
-}

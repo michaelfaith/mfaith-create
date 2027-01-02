@@ -9,22 +9,20 @@ export const areTheTypesWrong: BlockWithoutProps = base.createBlock({
     name: 'Are the Types Wrong',
     description: 'Enables type validation for builds.',
   },
-  produce() {
-    return {
-      extensions: [
-        packageJson({
-          properties: {
-            devDependencies: getPackageDependencies('@arethetypeswrong/core'),
-          },
-        }),
-        tsdown({
-          attw: {
-            enabled: 'ci-only',
-            level: 'error',
-            profile: 'esm-only',
-          },
-        }),
-      ],
-    };
-  },
+  produce: () => ({
+    extensions: [
+      packageJson({
+        properties: {
+          devDependencies: getPackageDependencies('@arethetypeswrong/core'),
+        },
+      }),
+      tsdown({
+        attw: {
+          enabled: 'ci-only',
+          level: 'error',
+          profile: 'esm-only',
+        },
+      }),
+    ],
+  }),
 });

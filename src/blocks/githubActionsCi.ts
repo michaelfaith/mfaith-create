@@ -46,7 +46,7 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
     jobs: z.array(workflowJobSchema).optional(),
     nodeVersion: z.union([z.number(), z.string()]).optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const nodeVersionInput = intakeActionInput(
       files,
       ['.github', 'actions', 'setup', 'action.yaml'],
@@ -58,7 +58,7 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
 
     return { nodeVersion: String(nodeVersionInput.default) };
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { jobs, nodeVersion = options.node.pinned } = props;
     const { node } = options;
 
@@ -209,19 +209,17 @@ export const githubActionsCi: BlockWithProps<GithubActionsCiProps> = base.create
       },
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: [
-            '.circleci',
-            '.github/actions/setup/action.yaml',
-            '.github/workflows/ci.yaml',
-            '.github/workflows/pr-review-requested.yaml',
-            'travis.{yaml,yml}',
-          ],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: [
+          '.circleci',
+          '.github/actions/setup/action.yaml',
+          '.github/workflows/ci.yaml',
+          '.github/workflows/pr-review-requested.yaml',
+          'travis.{yaml,yml}',
+        ],
+      }),
+    ],
+  }),
 });

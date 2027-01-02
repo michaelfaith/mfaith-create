@@ -4,11 +4,11 @@ import { inputFromOctokit } from 'input-from-octokit';
 
 import type { Label } from '../Options.ts';
 
-export async function readExistingLabels(
+export const readExistingLabels = async (
   take: TakeInput,
   getOwner: () => Promise<string | undefined>,
   getRepository: () => Promise<string | undefined>,
-): Promise<Label[]> {
+): Promise<Label[]> => {
   const [owner, repository] = await Promise.all([getOwner(), getRepository()]);
 
   // When transitioning an existing repo, it should already have labels
@@ -37,4 +37,4 @@ export async function readExistingLabels(
   // ...except, GitHub doesn't have an API for this 🙁.
   // We instead go with the known default labels:
   return githubDefaultLabels;
-}
+};

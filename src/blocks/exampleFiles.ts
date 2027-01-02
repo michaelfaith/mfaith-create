@@ -28,7 +28,7 @@ export const exampleFiles: BlockWithProps<ExampleFilesProps> = base.createBlock(
     files: fileEntrySchema.default({}),
     usage: z.array(z.string()).default([]),
   },
-  setup({ props }) {
+  setup: ({ props }) => {
     const { usage } = props;
 
     return {

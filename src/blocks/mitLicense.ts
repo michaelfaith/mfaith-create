@@ -8,26 +8,25 @@ export const mitLicense: BlockWithoutProps = base.createBlock({
     name: 'MIT License',
     description: 'Licenses the project under the MIT License.',
   },
-  produce({ options }) {
-    return {
-      extensions: [
-        readme({
-          badges: [
-            {
-              alt: 'License: MIT',
-              href: `https://github.com/${options.owner}/${options.repository}/blob/main/LICENSE.md`,
-              src: 'https://img.shields.io/badge/license-MIT-21bb42.svg',
-            },
-          ],
-        }),
-        packageJson({
-          properties: {
-            license: 'MIT',
+  produce: ({ options }) => ({
+    extensions: [
+      readme({
+        badges: [
+          {
+            alt: 'License: MIT',
+            href: `https://github.com/${options.owner}/${options.repository}/blob/main/LICENSE.md`,
+            src: 'https://img.shields.io/badge/license-MIT-21bb42.svg',
           },
-        }),
-      ],
-      files: {
-        'LICENSE.md': `# MIT License
+        ],
+      }),
+      packageJson({
+        properties: {
+          license: 'MIT',
+        },
+      }),
+    ],
+    files: {
+      'LICENSE.md': `# MIT License
 
 Copyright © ${new Date().getFullYear()} ${options.author}
 
@@ -50,7 +49,6 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 `,
-      },
-    };
-  },
+    },
+  }),
 });

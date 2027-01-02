@@ -2,23 +2,21 @@ import packageData from '../../package.json' with { type: 'json' };
 
 export { packageData };
 
-export function getPackageDependencies(...names: string[]): Record<string, string> {
-  return Object.fromEntries(
+export const getPackageDependencies = (...names: string[]): Record<string, string> =>
+  Object.fromEntries(
     names.map((name) => {
       return [name, getPackageDependency(name)];
     }),
   );
-}
 
-export function getPackageDevDependencies(...names: string[]): Record<string, string> {
-  return Object.fromEntries(
+export const getPackageDevDependencies = (...names: string[]): Record<string, string> =>
+  Object.fromEntries(
     names.map((name) => {
       return [name, getVersionForDevDependency(name)];
     }),
   );
-}
 
-function getPackageDependency(name: string): string {
+const getPackageDependency = (name: string): string => {
   const version = getPackageInner('devDependencies', name) ?? getPackageInner('dependencies', name);
 
   if (!version) {
@@ -26,17 +24,16 @@ function getPackageDependency(name: string): string {
   }
 
   return version;
-}
+};
 
-function getVersionForDevDependency(name: string): string {
-  return getPackageDependency(name).replace(/^[\^~]/, '');
-}
+const getVersionForDevDependency = (name: string): string =>
+  getPackageDependency(name).replace(/^[\^~]/, '');
 
-function getPackageInner(
+const getPackageInner = (
   key: 'dependencies' | 'devDependencies',
   name: string,
-): string | undefined {
+): string | undefined => {
   const inner: Partial<Record<string, string>> = packageData[key];
 
   return inner[name];
-}
+};

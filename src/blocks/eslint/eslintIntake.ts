@@ -13,12 +13,59 @@ type ConfigExport = TSESTree.ExportDefaultDeclaration & {
   declaration: TSESTree.CallExpression;
 };
 
-export function eslintIntake(sourceText: string):
-  | {
-      ignores: string[];
-      rules: ExtensionRuleGroup[];
+interface CollectedRule {
+  entry: RuleOptions;
+  name: string;
+}
+
+interface EslintIntake {
+  ignores: string[];
+  rules: ExtensionRuleGroup[];
+}
+
+const areArraysEqual = <T>(a: T[], b: T[]): boolean => {
+  if (a.length !== b.length) {
+    return false;
+  }
+
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      return false;
     }
-  | undefined {
+  }
+
+  return true;
+};
+
+const collectRuleFromProperty = (
+  sourceText: string,
+  property: TSESTree.ObjectLiteralElement,
+): CollectedRule | undefined => {
+  if (
+    property.type !== AST_NODE_TYPES.Property ||
+    property.key.type !== AST_NODE_TYPES.Literal ||
+    typeof property.key.value !== 'string'
+  ) {
+    return undefined;
+  }
+
+  const name = property.key.value;
+
+  const { data } = ruleOptionsSchema.safeParse(
+    JSON5.parse(sourceText.slice(...property.value.range)),
+  );
+
+  return data && { entry: data, name };
+};
+
+const nodeIsConfigFunction = (node: TSESTree.Node): boolean =>
+  node.type === AST_NODE_TYPES.MemberExpression &&
+  node.object.type === AST_NODE_TYPES.Identifier &&
+  node.object.name === 'tseslint' &&
+  node.property.type === AST_NODE_TYPES.Identifier &&
+  node.property.name === 'config';
+
+export const eslintIntake = (sourceText: string): EslintIntake | undefined => {
   const ast = tryCatch(() =>
     parseAST(sourceText, {
       comment: true,
@@ -53,43 +100,6 @@ export function eslintIntake(sourceText: string):
 
   return { ignores, rules };
 
-  function areArraysEqual<T>(a: T[], b: T[]): boolean {
-    if (a.length !== b.length) {
-      return false;
-    }
-
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] !== b[i]) {
-        return false;
-      }
-    }
-
-    return true;
-  }
-
-  function collectRuleFromProperty(property: TSESTree.ObjectLiteralElement):
-    | {
-        entry: RuleOptions;
-        name: string;
-      }
-    | undefined {
-    if (
-      property.type !== AST_NODE_TYPES.Property ||
-      property.key.type !== AST_NODE_TYPES.Literal ||
-      typeof property.key.value !== 'string'
-    ) {
-      return undefined;
-    }
-
-    const name = property.key.value;
-
-    const { data } = ruleOptionsSchema.safeParse(
-      JSON5.parse(sourceText.slice(...property.value.range)),
-    );
-
-    return data && { entry: data, name };
-  }
-
   function collectRulesObjectGroups(
     sourceText: string,
     rulesObject: TSESTree.ObjectExpression,
@@ -110,7 +120,7 @@ export function eslintIntake(sourceText: string):
         break;
       }
 
-      const rule = collectRuleFromProperty(property);
+      const rule = collectRuleFromProperty(sourceText, property);
       if (!rule) {
         return undefined;
       }
@@ -178,14 +188,4 @@ export function eslintIntake(sourceText: string):
       nodeIsConfigFunction(node.declaration.callee)
     );
   }
-
-  function nodeIsConfigFunction(node: TSESTree.Node): boolean {
-    return (
-      node.type === AST_NODE_TYPES.MemberExpression &&
-      node.object.type === AST_NODE_TYPES.Identifier &&
-      node.object.name === 'tseslint' &&
-      node.property.type === AST_NODE_TYPES.Identifier &&
-      node.property.name === 'config'
-    );
-  }
-}
+};

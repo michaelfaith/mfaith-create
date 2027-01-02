@@ -1,11 +1,11 @@
 import type { TakeInput } from 'bingo';
 import { inputFromOctokit } from 'input-from-octokit';
 
-export async function readRulesetId(
+export const readRulesetId = async (
   take: TakeInput,
   getOwner: () => Promise<string | undefined>,
   getRepository: () => Promise<string | undefined>,
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   const [owner, repository] = await Promise.all([getOwner(), getRepository()]);
 
   const rulesets =
@@ -20,4 +20,4 @@ export async function readRulesetId(
       : undefined;
 
   return rulesets?.find((ruleset) => ruleset.name === 'Branch protection for main')?.id;
-}
+};

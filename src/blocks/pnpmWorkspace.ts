@@ -47,7 +47,7 @@ export const pnpmWorkspace: BlockWithProps<PnpmWorkspaceProps> = base.createBloc
     approveSkills: z.array(z.string()).default([]),
     config: pnpmWorkspaceSchema.optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const existingWorkspace = intakeFileAsYaml(files, ['pnpm-workspace.yaml']) as
       | PnpmWorkspace
       | undefined;
@@ -59,7 +59,7 @@ export const pnpmWorkspace: BlockWithProps<PnpmWorkspaceProps> = base.createBloc
       config: existingWorkspace,
     };
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { approveSkills, config } = props;
 
     // Existing decisions are spread last, so that skills a user has declined stay declined.

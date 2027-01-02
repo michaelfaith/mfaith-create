@@ -17,7 +17,7 @@ export const removeWorkflows: BlockWithProps<RemoveWorkflowsProps> = base.create
   props: {
     workflows: z.array(z.string()).optional(),
   },
-  transition({ props }) {
+  transition: ({ props }) => {
     const { workflows } = props;
 
     return {

@@ -6,11 +6,10 @@ export const githubPrTemplate: BlockWithoutProps = base.createBlock({
     name: 'GitHub PR Template',
     description: 'Creates a GitHub PR Template for the repo.',
   },
-  produce({ options }) {
-    return {
-      files: {
-        '.github': {
-          'pull_request_template.md': `<!-- 👋 Hi, thanks for contributing to ${options.packageName || options.repository}! ${options.emoji}
+  produce: ({ options }) => ({
+    files: {
+      '.github': {
+        'pull_request_template.md': `<!-- 👋 Hi, thanks for contributing to ${options.packageName || options.repository}! ${options.emoji}
 Please fill out all fields below and make sure each item is true and [x] checked.
 Otherwise we may not be able to review your PR. -->
 
@@ -24,8 +23,7 @@ Otherwise we may not be able to review your PR. -->
 
 <!-- Description of what behaviors were changed and how this code change does that. -->
 `,
-        },
       },
-    };
-  },
+    },
+  }),
 });

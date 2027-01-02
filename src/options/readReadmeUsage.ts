@@ -1,8 +1,8 @@
 const startUsage = '## Usage';
 
-export async function readReadmeUsage(
+export const readReadmeUsage = async (
   getReadme: () => Promise<string>,
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   const readme = await getReadme();
 
   const indexOfUsage = readme.indexOf(startUsage);
@@ -21,4 +21,4 @@ export async function readReadmeUsage(
   const usage = readme.slice(offset, indexOfNextKnownHeading + offset).trim();
 
   return usage || undefined;
-}
+};
