@@ -15,15 +15,12 @@ const getRepositoryFromPackageData = async (
   return undefined;
 };
 
-export async function readRepository(
+export const readRepository = async (
   getGitDefaults: () => Promise<GitUrl | undefined>,
   getPackageData: () => Promise<PartialPackageData>,
   options: { directory?: string; repository?: string },
-): Promise<string | undefined> {
-  return (
-    options.repository ??
-    (await getGitDefaults())?.name ??
-    (await getRepositoryFromPackageData(getPackageData)) ??
-    options.directory
-  );
-}
+): Promise<string | undefined> =>
+  options.repository ??
+  (await getGitDefaults())?.name ??
+  (await getRepositoryFromPackageData(getPackageData)) ??
+  options.directory;

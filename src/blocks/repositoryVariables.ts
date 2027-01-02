@@ -26,13 +26,11 @@ export const blockRepositoryVariables: BlockWithProps<BlockRepositoryVariablesPr
     props: {
       variables: z.array(variableSchema).default([]),
     },
-    produce({ options, props }) {
-      return {
-        suggestions: getInstallationSuggestions(
-          'populate the variable',
-          props.variables.map((variable) => `${variable.name} (${variable.description})`),
-          `https://github.com/${options.owner}/${options.repository}/settings/variables/actions`,
-        ),
-      };
-    },
+    produce: ({ options, props }) => ({
+      suggestions: getInstallationSuggestions(
+        'populate the variable',
+        props.variables.map((variable) => `${variable.name} (${variable.description})`),
+        `https://github.com/${options.owner}/${options.repository}/settings/variables/actions`,
+      ),
+    }),
   });

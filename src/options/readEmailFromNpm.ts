@@ -2,9 +2,8 @@ import type { UserInfo } from 'npm-user';
 
 import type { PackageAuthor } from './readPackageAuthor.ts';
 
-export async function readEmailFromNpm(
+export const readEmailFromNpm = async (
   getNpmDefaults: () => Promise<undefined | UserInfo>,
   getPackageAuthor: () => Promise<PackageAuthor>,
-): Promise<string | undefined> {
-  return (await getNpmDefaults())?.email ?? (await getPackageAuthor()).email;
-}
+): Promise<string | undefined> =>
+  (await getNpmDefaults())?.email ?? (await getPackageAuthor()).email;

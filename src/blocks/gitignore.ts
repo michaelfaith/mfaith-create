@@ -16,7 +16,7 @@ export const gitignore: BlockWithProps<GitignoreProps> = base.createBlock({
   props: {
     ignores: z.array(z.string()).default([]),
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { ignores } = props;
 
     return {

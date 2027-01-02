@@ -49,7 +49,7 @@ const testSchema = z
   })
   .partial();
 
-function intakeFromConfig(files: IntakeDirectory) {
+const intakeFromConfig = (files: IntakeDirectory) => {
   const rawData = intakeFileDefineConfig(files, ['vitest.config.ts']);
   if (typeof rawData?.test !== 'object') {
     return undefined;
@@ -66,7 +66,7 @@ function intakeFromConfig(files: IntakeDirectory) {
     exclude: parsedData.exclude,
     setupFiles: parsedData.setupFiles,
   };
-}
+};
 
 export interface VitestProps {
   actionSteps?: Step[] | undefined;
@@ -92,13 +92,11 @@ export const vitest: BlockWithProps<VitestProps> = base.createBlock({
     permissions: workflowPermissionsSchema.optional(),
     setupFiles: z.array(z.string()).default([]),
   },
-  intake({ files, options }) {
-    return {
-      ...intakeFromConfig(files),
-      flags: options.packageData?.scripts?.test?.match(/^vitest (.+)/)?.[1].split(' '),
-    };
-  },
-  produce({ options, props }) {
+  intake: ({ files, options }) => ({
+    ...intakeFromConfig(files),
+    flags: options.packageData?.scripts?.test?.match(/^vitest (.+)/)?.[1].split(' '),
+  }),
+  produce: ({ options, props }) => {
     const { actionSteps, coverage, environment, exclude, permissions, setupFiles } = props;
     const { node } = options;
 
@@ -326,25 +324,23 @@ export default config;
       },
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeDependencies({
-          dependencies: [
-            '@vitest/coverage-istanbul',
-            'eslint-plugin-jest',
-            'eslint-plugin-mocha',
-            'eslint-plugin-vitest',
-            'jest mocha',
-          ],
-        }),
-        removeFiles({
-          files: ['.mocha*', 'jest.config.*', 'vitest.config.{c,j,m}*'],
-        }),
-        removeWorkflows({
-          workflows: ['test'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeDependencies({
+        dependencies: [
+          '@vitest/coverage-istanbul',
+          'eslint-plugin-jest',
+          'eslint-plugin-mocha',
+          'eslint-plugin-vitest',
+          'jest mocha',
+        ],
+      }),
+      removeFiles({
+        files: ['.mocha*', 'jest.config.*', 'vitest.config.{c,j,m}*'],
+      }),
+      removeWorkflows({
+        workflows: ['test'],
+      }),
+    ],
+  }),
 });

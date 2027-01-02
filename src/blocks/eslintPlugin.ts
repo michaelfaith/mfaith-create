@@ -26,14 +26,14 @@ export const eslintPlugin: BlockWithProps<EslintPluginProps> = base.createBlock(
   props: {
     configEmoji: configEmojiSchema.optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const docGeneratorConfigRaw = intakeFile(files, [
       ['.eslint-doc-generatorrc.js', '.eslint-doc-generatorrc.mjs'],
     ]);
 
     return docGeneratorConfigRaw ? eslintPluginIntake(docGeneratorConfigRaw[0]) : undefined;
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { configEmoji } = props;
     const configFileName = '.eslint-doc-generatorrc.js';
     const pluginName = options.repository
@@ -169,7 +169,7 @@ export default config;
       ],
     };
   },
-  setup({ options }) {
+  setup: ({ options }) => {
     const pluginName = options.repository.replace('eslint-plugin-', '');
 
     return {

@@ -3,9 +3,9 @@ export const indicatorsTemplatedBy: RegExp[] = [
   /<!-- You can remove this notice/,
 ];
 
-export async function readReadmeFootnotes(
+export const readReadmeFootnotes = async (
   getReadme: () => Promise<string>,
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   const readme = await getReadme();
   if (!readme) {
     return undefined;
@@ -22,4 +22,4 @@ export async function readReadmeFootnotes(
   const indexOfNextLine = readme.indexOf('\n', indexOfLastTemplatedBy);
 
   return readme.slice(indexOfNextLine).trim() || undefined;
-}
+};

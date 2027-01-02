@@ -8,19 +8,17 @@ export const eslintRegexp: BlockWithoutProps = base.createBlock({
     name: 'ESLint RegExp Plugin',
     description: 'Adds linting for regular expressions.',
   },
-  produce() {
-    return {
-      extensions: [
-        eslint({
-          extensions: [
-            {
-              extends: [`regexp.configs['flat/recommended']`],
-              files: JS_TS_FILES,
-            },
-          ],
-          imports: [{ source: 'eslint-plugin-regexp', specifier: '* as regexp' }],
-        }),
-      ],
-    };
-  },
+  produce: () => ({
+    extensions: [
+      eslint({
+        extensions: [
+          {
+            extends: [`regexp.configs['flat/recommended']`],
+            files: JS_TS_FILES,
+          },
+        ],
+        imports: [{ source: 'eslint-plugin-regexp', specifier: '* as regexp' }],
+      }),
+    ],
+  }),
 });

@@ -37,7 +37,7 @@ export const cspell: BlockWithProps<CspellProps> = base.createBlock({
     description: 'Sets up CSpell to check spelling across the project.',
   },
   props,
-  intake({ files }) {
+  intake: ({ files }) => {
     const cspellJson = intakeFile(files, ['cspell.json']);
     if (!cspellJson) {
       return undefined;
@@ -50,7 +50,7 @@ export const cspell: BlockWithProps<CspellProps> = base.createBlock({
 
     return data;
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { dictionaries, ignorePaths, words } = props;
 
     const allWords = Array.from(new Set([...(options.words ?? []), ...words])).sort();
@@ -108,7 +108,7 @@ export const cspell: BlockWithProps<CspellProps> = base.createBlock({
       },
     };
   },
-  setup({ options }) {
+  setup: ({ options }) => {
     const wordArgs = getObjectStringsDeep(options)
       .map((word) => `--words "${word.replaceAll(`"`, ' ')}"`)
       .join(' ');
@@ -122,13 +122,11 @@ export const cspell: BlockWithProps<CspellProps> = base.createBlock({
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeWorkflows({
-          workflows: ['lint-spelling', 'spelling'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeWorkflows({
+        workflows: ['lint-spelling', 'spelling'],
+      }),
+    ],
+  }),
 });

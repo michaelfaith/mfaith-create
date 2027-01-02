@@ -25,13 +25,11 @@ export const githubApps: BlockWithProps<GithubAppsProps> = base.createBlock({
   props: {
     apps: z.array(appInfoSchema).default([]),
   },
-  produce({ options, props }) {
-    return {
-      suggestions: getInstallationSuggestions(
-        'enable the GitHub app',
-        props.apps.map((app) => `${app.name} (${app.url})`),
-        `https://github.com/${options.owner}/${options.repository}/settings/installations`,
-      ),
-    };
-  },
+  produce: ({ options, props }) => ({
+    suggestions: getInstallationSuggestions(
+      'enable the GitHub app',
+      props.apps.map((app) => `${app.name} (${app.url})`),
+      `https://github.com/${options.owner}/${options.repository}/settings/installations`,
+    ),
+  }),
 });

@@ -5,10 +5,10 @@ import { swallowError } from '../utils/swallowError.ts';
 
 const numberRegex = /\d/u;
 
-export async function readNode(
+export const readNode = async (
   getNvmrc: () => Promise<Error | string>,
   getPackageData: () => Promise<PartialPackageData>,
-): Promise<NodeVersions> {
+): Promise<NodeVersions> => {
   const { engines } = await getPackageData();
 
   return {
@@ -16,4 +16,4 @@ export async function readNode(
       (engines?.node && numberRegex.test(engines.node) && engines.node) || defaults.node.supported,
     pinned: swallowError(await getNvmrc())?.trim() || defaults.node.pinned,
   };
-}
+};

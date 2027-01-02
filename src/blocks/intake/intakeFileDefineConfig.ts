@@ -3,10 +3,10 @@ import type { IntakeDirectory } from 'bingo-fs';
 import { tryParseJson5 } from '../../utils/tryParseJson5.ts';
 import { intakeFile } from './intakeFile.ts';
 
-export function intakeFileDefineConfig(
+export const intakeFileDefineConfig = (
   files: IntakeDirectory,
   filePath: (string | string[])[],
-): Record<string, unknown> | undefined {
+): Record<string, unknown> | undefined => {
   const file = intakeFile(files, filePath);
   if (!file) {
     return undefined;
@@ -24,4 +24,4 @@ export function intakeFileDefineConfig(
   }
 
   return rawData;
-}
+};

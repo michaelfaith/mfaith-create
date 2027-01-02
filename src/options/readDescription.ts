@@ -5,11 +5,11 @@ import type { PartialPackageData } from '../types.ts';
 import { htmlToTextSafe } from '../utils/htmlToTextSafe.ts';
 import { readDescriptionFromReadme } from './readDescriptionFromReadme.ts';
 
-export async function readDescription(
+export const readDescription = async (
   getPackageData: () => Promise<PartialPackageData>,
   getReadme: () => Promise<string>,
   getRepository: () => Promise<string | undefined>,
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   // If we there is no package.json yet, this is probably setup mode.
   const { description: fromPackageJson } = await getPackageData();
   if (!fromPackageJson) {
@@ -40,4 +40,4 @@ export async function readDescription(
 
   // Otherwise, if they do match, the README.md may have more rich HTML text.
   return fromReadme;
-}
+};

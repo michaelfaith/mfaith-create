@@ -1,8 +1,8 @@
 const lastTagMatchers = [`">`, '/p>', '/>'];
 
-export async function readReadmeExplainer(
+export const readReadmeExplainer = async (
   getReadme: () => Promise<string>,
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   const readme = await getReadme();
 
   const indexOfFirstH2 = readme.indexOf('##');
@@ -16,9 +16,9 @@ export async function readReadmeExplainer(
   const endingIndex = indexOfUsageH2 ?? /## (?:Contrib|Develop)/.exec(readme)?.index;
 
   return readme.slice(indexOfLastTag + lastTagMatcher.length, endingIndex).trim();
-}
+};
 
-function lastLastIndexOf(text: string, matchers: string[]) {
+const lastLastIndexOf = (text: string, matchers: string[]) => {
   let pair: [number, string | undefined] = [-1, undefined];
 
   for (const matcher of matchers) {
@@ -29,4 +29,4 @@ function lastLastIndexOf(text: string, matchers: string[]) {
   }
 
   return pair;
-}
+};

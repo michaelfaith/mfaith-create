@@ -3,9 +3,9 @@ import { indicatorsTemplatedBy } from './readReadmeFootnotes.ts';
 const indicatorAfterAllContributors = /<!--\s*ALL-CONTRIBUTORS-LIST:END\s*-->/;
 const indicatorAfterAllContributorsSpellCheck = /<!--\s*spellchecker:\s*enable\s*-->/;
 
-export async function readReadmeAdditional(
+export const readReadmeAdditional = async (
   getReadme: () => Promise<string>,
-): Promise<string | undefined> {
+): Promise<string | undefined> => {
   const readme = await getReadme();
   if (!readme) {
     return undefined;
@@ -26,4 +26,4 @@ export async function readReadmeAdditional(
   return readme
     .slice(indexAfterContributors.index + indexAfterContributors[0].length, indexOfFirstTemplatedBy)
     .trim();
-}
+};

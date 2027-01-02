@@ -1,9 +1,9 @@
-export function getInstallationSuggestions(
+export const getInstallationSuggestions = (
   description: string,
   entries: string[],
   url: string,
-): string[] | undefined {
-  return entries.length
+): string[] | undefined =>
+  entries.length
     ? [
         [
           `- ${description}`,
@@ -13,4 +13,3 @@ export function getInstallationSuggestions(
         ].join(''),
       ]
     : undefined;
-}

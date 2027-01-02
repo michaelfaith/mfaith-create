@@ -8,9 +8,9 @@ export interface PackageAuthor {
   url?: string | undefined;
 }
 
-export async function readPackageAuthor(
+export const readPackageAuthor = async (
   getPackageDataFull: () => Promise<PartialPackageData>,
-): Promise<PackageAuthor> {
+): Promise<PackageAuthor> => {
   const packageData = await getPackageDataFull();
 
   switch (typeof packageData.author) {
@@ -23,4 +23,4 @@ export async function readPackageAuthor(
     default:
       return {};
   }
-}
+};

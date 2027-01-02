@@ -9,6 +9,7 @@ import { eslintJsonc } from '../blocks/eslintJsonc.ts';
 import { eslintMarkdownLinks } from '../blocks/eslintMarkdownLinks.ts';
 import { eslintMoreStyling } from '../blocks/eslintMoreStyling.ts';
 import { eslintNode } from '../blocks/eslintNode.ts';
+import { eslintPreferArrowFunctions } from '../blocks/eslintPreferArrowFunctions.ts';
 import { eslintRegexp } from '../blocks/eslintRegexp.ts';
 import { eslintYml } from '../blocks/eslintYml.ts';
 import { knip } from '../blocks/knip.ts';
@@ -34,6 +35,7 @@ export const presetEverything: Preset<OptionsShape> = base.createPreset({
     eslintMarkdownLinks,
     eslintMoreStyling,
     eslintNode,
+    eslintPreferArrowFunctions,
     eslintRegexp,
     eslintYml,
     knip,

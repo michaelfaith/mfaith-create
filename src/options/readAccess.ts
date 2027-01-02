@@ -1,7 +1,5 @@
 import type { PartialPackageData } from '../types.ts';
 
-export async function readAccess(
+export const readAccess = async (
   getPackageData: () => Promise<PartialPackageData | undefined>,
-): Promise<'public' | 'restricted'> {
-  return (await getPackageData())?.publishConfig?.access ?? 'public';
-}
+): Promise<'public' | 'restricted'> => (await getPackageData())?.publishConfig?.access ?? 'public';

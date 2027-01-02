@@ -40,11 +40,13 @@ export interface Section {
   innerSections?: InnerSection[] | undefined;
 }
 
-function printInnerSection(innerSection: InnerSection) {
-  return [`### ${innerSection.heading}`, ``, innerSection.contents];
-}
+const printInnerSection = (innerSection: InnerSection) => [
+  `### ${innerSection.heading}`,
+  ``,
+  innerSection.contents,
+];
 
-function printSection(heading: string, section: Section) {
+const printSection = (heading: string, section: Section) => {
   const innerSections = section.innerSections?.flatMap(printInnerSection) ?? [];
 
   if (section.contents === undefined) {
@@ -65,7 +67,7 @@ function printSection(heading: string, section: Section) {
     ...(contents.after ?? []),
     ...innerSections,
   ];
-}
+};
 
 export interface DevelopmentDocsProps {
   hints: string[];
@@ -81,7 +83,7 @@ export const developmentDocs: BlockWithProps<DevelopmentDocsProps> = base.create
     hints: z.array(z.string()).default([]),
     sections: z.record(z.string(), sectionSchema).default({}),
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const lines = [
       `# Development`,
       ``,
@@ -115,9 +117,7 @@ export const developmentDocs: BlockWithProps<DevelopmentDocsProps> = base.create
       },
     };
   },
-  transition() {
-    return {
-      extensions: [removeFiles({ files: ['DEVELOPMENT.md'] })],
-    };
-  },
+  transition: () => ({
+    extensions: [removeFiles({ files: ['DEVELOPMENT.md'] })],
+  }),
 });

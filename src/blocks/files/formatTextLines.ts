@@ -1,3 +1,2 @@
-export function formatTextLines(lines: (string | undefined)[]): string {
-  return [...lines.filter(Boolean), ''].join('\n');
-}
+export const formatTextLines = (lines: (string | undefined)[]): string =>
+  [...lines.filter(Boolean), ''].join('\n');

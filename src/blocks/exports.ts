@@ -43,7 +43,7 @@ export const exports: BlockWithProps<ExportsProps> = base.createBlock({
       },
     }),
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { exports } = props;
     const { devExports } = options;
 

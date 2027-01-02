@@ -9,30 +9,26 @@ export const pnpmDedupe: BlockWithoutProps = base.createBlock({
     name: 'pnpm Dedupe',
     description: 'Deduplicates dependencies with pnpm and checks for duplicates in CI.',
   },
-  produce() {
-    return {
-      extensions: [
-        githubActionsCi({
-          jobs: [
-            {
-              name: 'Dedupe Check',
-              steps: [{ run: 'pnpm dedupe --check' }],
-            },
-          ],
-        }),
-        packageJson({
-          cleanupCommands: ['pnpm dedupe --prefer-offline'],
-        }),
-      ],
-    };
-  },
-  transition() {
-    return {
-      extensions: [
-        removeWorkflows({
-          workflows: ['lint-packages'],
-        }),
-      ],
-    };
-  },
+  produce: () => ({
+    extensions: [
+      githubActionsCi({
+        jobs: [
+          {
+            name: 'Dedupe Check',
+            steps: [{ run: 'pnpm dedupe --check' }],
+          },
+        ],
+      }),
+      packageJson({
+        cleanupCommands: ['pnpm dedupe --prefer-offline'],
+      }),
+    ],
+  }),
+  transition: () => ({
+    extensions: [
+      removeWorkflows({
+        workflows: ['lint-packages'],
+      }),
+    ],
+  }),
 });

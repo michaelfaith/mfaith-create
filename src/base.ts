@@ -44,7 +44,7 @@ import { readWorkflowsVersions } from './options/readWorkflowsVersions.ts';
 
 export const base: Base<OptionsShape> = createBase({
   options: optionsShape,
-  prepare({ options, take }) {
+  prepare: ({ options, take }) => {
     const getAccess = lazyValue(async () => await readAccess(getPackageData));
 
     const getAllContributors = lazyValue(async () => await readAllContributors(take));

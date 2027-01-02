@@ -12,10 +12,10 @@ interface IssueTypeResponse {
   name: string;
 }
 
-export async function readExistingIssueTypes(
+export const readExistingIssueTypes = async (
   take: TakeInput,
   getOwner: () => Promise<string | undefined>,
-): Promise<ExistingIssueTypes | undefined> {
+): Promise<ExistingIssueTypes | undefined> => {
   const owner = await getOwner();
 
   if (!owner) {
@@ -51,4 +51,4 @@ export async function readExistingIssueTypes(
       ownerType,
     }
   );
-}
+};

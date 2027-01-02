@@ -7,11 +7,10 @@ export const contributingDocs: BlockWithoutProps = base.createBlock({
     name: 'Contributing Docs',
     description: 'Adds a CONTRIBUTING.md guide for reporting issues and sending pull requests.',
   },
-  produce({ options }) {
-    return {
-      files: {
-        '.github': {
-          'CONTRIBUTING.md': `# Contributing
+  produce: ({ options }) => ({
+    files: {
+      '.github': {
+        'CONTRIBUTING.md': `# Contributing
 
 Thanks for your interest in contributing to \`${options.packageName}\`! ${options.emoji}
 
@@ -149,13 +148,10 @@ Maintainers want to know what you think.
 > [!NOTE]
 > This policy is based on the [Human Voice policy, version 1.0.0](https://ai-policy.dev/policies/human-voice/1.0.0).
 `,
-        },
       },
-    };
-  },
-  transition() {
-    return {
-      extensions: [removeFiles({ files: ['CONTRIBUTING.md'] })],
-    };
-  },
+    },
+  }),
+  transition: () => ({
+    extensions: [removeFiles({ files: ['CONTRIBUTING.md'] })],
+  }),
 });

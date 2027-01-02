@@ -19,14 +19,14 @@ export const sideEffects: BlockWithProps<SideEffectsProps> = base.createBlock({
   props: {
     sideEffects: sideEffectsSchema.optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const { data: sideEffects } = sideEffectsSchema.safeParse(
       intakeFileAsJson(files, ['package.json'])?.sideEffects,
     );
 
     return sideEffects === undefined ? undefined : { sideEffects };
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { sideEffects = false } = props;
 
     return {

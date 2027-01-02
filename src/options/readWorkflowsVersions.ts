@@ -3,7 +3,7 @@ import { inputFromFiles } from 'input-from-file';
 
 import type { WorkflowsVersions } from '../Options.ts';
 
-export async function readWorkflowsVersions(take: TakeInput): Promise<WorkflowsVersions> {
+export const readWorkflowsVersions = async (take: TakeInput): Promise<WorkflowsVersions> => {
   const workflowsVersions: WorkflowsVersions = {};
 
   let allFileContent: string[] | Error;
@@ -52,4 +52,4 @@ export async function readWorkflowsVersions(take: TakeInput): Promise<WorkflowsV
   }
 
   return workflowsVersions;
-}
+};

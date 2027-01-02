@@ -12,7 +12,9 @@ const knownHeadings = new Set([
   'type checking',
 ]);
 
-export async function readDevelopmentDocumentation(take: TakeInput): Promise<string | undefined> {
+export const readDevelopmentDocumentation = async (
+  take: TakeInput,
+): Promise<string | undefined> => {
   const existing = swallowError(
     await take(inputFromFile, {
       filePath: '.github/DEVELOPMENT.md',
@@ -26,12 +28,11 @@ export async function readDevelopmentDocumentation(take: TakeInput): Promise<str
     .split(/\n\n(?=##\s)/)
     .filter((section) => !knownHeadings.has(parseHeading(section)))
     .join('\n\n');
-}
+};
 
-function parseHeading(section: string) {
-  return section
+const parseHeading = (section: string) =>
+  section
     .split('\n')[0]
     .replace(/^#+\s+/, '')
     .trim()
     .toLowerCase();
-}

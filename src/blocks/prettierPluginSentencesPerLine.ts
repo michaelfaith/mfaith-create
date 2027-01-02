@@ -8,13 +8,11 @@ export const prettierPluginSentencesPerLine: BlockWithoutProps = base.createBloc
     description:
       'Adds a Prettier plugin that puts each sentence in Markdown files on its own line.',
   },
-  produce() {
-    return {
-      extensions: [
-        prettier({
-          plugins: ['prettier-plugin-sentences-per-line'],
-        }),
-      ],
-    };
-  },
+  produce: () => ({
+    extensions: [
+      prettier({
+        plugins: ['prettier-plugin-sentences-per-line'],
+      }),
+    ],
+  }),
 });

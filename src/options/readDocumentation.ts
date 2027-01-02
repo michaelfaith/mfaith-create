@@ -1,12 +1,12 @@
 import type { Documentation } from '../Options.ts';
 
-export async function readDocumentation(
+export const readDocumentation = async (
   getDevelopmentDocumentation: () => Promise<string | undefined>,
   getReadmeAdditional: () => Promise<string | undefined>,
   getReadmeExplainer: () => Promise<string | undefined>,
   getReadmeFootnotes: () => Promise<string | undefined>,
   getReadmeUsage: () => Promise<string | undefined>,
-): Promise<Documentation> {
+): Promise<Documentation> => {
   const [additional, explainer, footnotes, development, usage] = await Promise.all([
     getReadmeAdditional(),
     getReadmeExplainer(),
@@ -24,4 +24,4 @@ export async function readDocumentation(
       usage,
     },
   };
-}
+};

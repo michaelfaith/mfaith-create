@@ -5,9 +5,9 @@ const graphemeSegmenter = new Intl.Segmenter(undefined, {
 const pictographicPattern = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
 const keyCapPattern = /\p{Emoji}\uFE0F?\u20E3/u;
 
-export async function readEmoji(
+export const readEmoji = async (
   getDescription: () => Promise<string | undefined>,
-): Promise<string> {
+): Promise<string> => {
   const description = await getDescription();
 
   return (
@@ -15,4 +15,4 @@ export async function readEmoji(
       (grapheme) => pictographicPattern.test(grapheme) || keyCapPattern.test(grapheme),
     ) ?? '✨'
   );
-}
+};

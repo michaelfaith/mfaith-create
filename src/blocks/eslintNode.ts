@@ -8,30 +8,28 @@ export const eslintNode: BlockWithoutProps = base.createBlock({
     name: 'ESLint Node Plugin',
     description: 'Adds linting for Node.js-specific issues, such as using unsupported features.',
   },
-  produce() {
-    return {
-      extensions: [
-        eslint({
-          extensions: [
-            {
-              extends: ['n.configs["flat/recommended"]'],
-              files: JS_TS_FILES,
+  produce: () => ({
+    extensions: [
+      eslint({
+        extensions: [
+          {
+            extends: ['n.configs["flat/recommended"]'],
+            files: JS_TS_FILES,
+          },
+          {
+            extends: ['tseslint.configs.disableTypeChecked'],
+            files: ['**/*.md/*.ts'],
+            rules: { 'n/no-missing-import': 'off' },
+          },
+          {
+            files: ['./eslint.config.ts', './**/*.test.*'],
+            rules: {
+              'n/no-unsupported-features/node-builtins': 'off',
             },
-            {
-              extends: ['tseslint.configs.disableTypeChecked'],
-              files: ['**/*.md/*.ts'],
-              rules: { 'n/no-missing-import': 'off' },
-            },
-            {
-              files: ['./eslint.config.ts', './**/*.test.*'],
-              rules: {
-                'n/no-unsupported-features/node-builtins': 'off',
-              },
-            },
-          ],
-          imports: [{ source: 'eslint-plugin-n', specifier: 'n' }],
-        }),
-      ],
-    };
-  },
+          },
+        ],
+        imports: [{ source: 'eslint-plugin-n', specifier: 'n' }],
+      }),
+    ],
+  }),
 });

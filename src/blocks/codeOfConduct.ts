@@ -7,11 +7,10 @@ export const codeOfConduct: BlockWithoutProps = base.createBlock({
     name: 'Code of Conduct',
     description: 'Adds a Code of Conduct based on the Contributor Covenant.',
   },
-  produce({ options }) {
-    return {
-      files: {
-        '.github': {
-          'CODE_OF_CONDUCT.md': `# Code of Conduct
+  produce: ({ options }) => ({
+    files: {
+      '.github': {
+        'CODE_OF_CONDUCT.md': `# Code of Conduct
 
 ## Our Pledge
 
@@ -146,21 +145,18 @@ Translations are available at
 [faq]: https://www.contributor-covenant.org/faq
 [translations]: https://www.contributor-covenant.org/translations
 `,
-        },
       },
-    };
-  },
-  transition() {
-    return {
-      extensions: [removeFiles({ files: ['CODE_OF_CONDUCT.md'] })],
-    };
-  },
+    },
+  }),
+  transition: () => ({
+    extensions: [removeFiles({ files: ['CODE_OF_CONDUCT.md'] })],
+  }),
 });
 
-function formatContact(contact: { bluesky?: string; email?: string; url?: string }) {
+const formatContact = (contact: { bluesky?: string; email?: string; url?: string }) => {
   if (contact.bluesky) {
     return `on [Bluesky](https://bsky.app/profile/${contact.bluesky})`;
   } else {
     return `at ${contact.url || contact.email}`;
   }
-}
+};

@@ -45,12 +45,10 @@ const defaultExtensions = [
   }),
 ];
 
-function createOptions(
+const createOptions = (
   existingIssueTypes: IssueType[],
   ownerType: ExistingIssueTypes['ownerType'] = 'organization',
-) {
-  return { ...optionsBase, existingIssueTypes: { issueTypes: existingIssueTypes, ownerType } };
-}
+) => ({ ...optionsBase, existingIssueTypes: { issueTypes: existingIssueTypes, ownerType } });
 
 describe(githubIssueTypes, () => {
   it('does not send requests when existing issue types are unavailable', () => {

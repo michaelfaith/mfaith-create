@@ -8,7 +8,7 @@ export const repositorySettings: BlockWithoutProps = base.createBlock({
     description:
       'Configures GitHub repository settings, such as squash merging and secret scanning.',
   },
-  produce({ options }) {
+  produce: ({ options }) => {
     const description = htmlToTextSafe(options.description);
 
     return {

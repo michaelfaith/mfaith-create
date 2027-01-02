@@ -3,7 +3,7 @@ import * as fs from 'node:fs/promises';
 import type { Logo } from '../Options.ts';
 import { readLogoSizing } from './readLogoSizing.ts';
 
-export async function readLogo(getReadme: () => Promise<string>): Promise<Logo | undefined> {
+export const readLogo = async (getReadme: () => Promise<string>): Promise<Logo | undefined> => {
   const tag = /\n<img.+src=.+>/.exec(await getReadme())?.[0];
 
   if (!tag) {
@@ -42,4 +42,4 @@ export async function readLogo(getReadme: () => Promise<string>): Promise<Logo |
       src,
     };
   }
-}
+};

@@ -17,18 +17,14 @@ export const removeDependencies: BlockWithProps<RemoveDependenciesProps> = base.
   props: {
     dependencies: z.array(z.string()).optional(),
   },
-  transition({ props }) {
-    return {
-      scripts: props.dependencies
-        ? [
-            {
-              commands: [
-                `node ${resolveBin('remove-dependencies')} ${props.dependencies.join(' ')}`,
-              ],
-              phase: CommandPhase.Process,
-            },
-          ]
-        : undefined,
-    };
-  },
+  transition: ({ props }) => ({
+    scripts: props.dependencies
+      ? [
+          {
+            commands: [`node ${resolveBin('remove-dependencies')} ${props.dependencies.join(' ')}`],
+            phase: CommandPhase.Process,
+          },
+        ]
+      : undefined,
+  }),
 });

@@ -18,56 +18,52 @@ export const repositoryBranchRuleset: BlockWithProps<RepositoryBranchRulesetProp
     props: {
       requiredStatusChecks: z.array(z.string()).optional(),
     },
-    setup({ options, props }) {
-      return {
-        requests: [
-          {
-            endpoint: 'POST /repos/{owner}/{repo}/rulesets',
-            parameters: createRulesetParameters(props.requiredStatusChecks, options),
-            type: 'octokit',
+    setup: ({ options, props }) => ({
+      requests: [
+        {
+          endpoint: 'POST /repos/{owner}/{repo}/rulesets',
+          parameters: createRulesetParameters(props.requiredStatusChecks, options),
+          type: 'octokit',
+        },
+      ],
+    }),
+    transition: ({ options, props }) => ({
+      requests: [
+        {
+          endpoint: 'DELETE /repos/{owner}/{repo}/branches/{branch}/protection',
+          parameters: {
+            branch: 'main',
+            owner: options.owner,
+            repo: options.repository,
           },
-        ],
-      };
-    },
-    transition({ options, props }) {
-      return {
-        requests: [
-          {
-            endpoint: 'DELETE /repos/{owner}/{repo}/branches/{branch}/protection',
-            parameters: {
-              branch: 'main',
-              owner: options.owner,
-              repo: options.repository,
+          silent: true,
+          type: 'octokit',
+        },
+        options.rulesetId
+          ? {
+              endpoint: 'PUT /repos/{owner}/{repo}/rulesets/{ruleset_id}',
+              parameters: createRulesetParameters(
+                props.requiredStatusChecks,
+                options,
+                options.rulesetId,
+              ),
+              type: 'octokit',
+            }
+          : {
+              endpoint: 'POST /repos/{owner}/{repo}/rulesets',
+              parameters: createRulesetParameters(props.requiredStatusChecks, options),
+              type: 'octokit',
             },
-            silent: true,
-            type: 'octokit',
-          },
-          options.rulesetId
-            ? {
-                endpoint: 'PUT /repos/{owner}/{repo}/rulesets/{ruleset_id}',
-                parameters: createRulesetParameters(
-                  props.requiredStatusChecks,
-                  options,
-                  options.rulesetId,
-                ),
-                type: 'octokit',
-              }
-            : {
-                endpoint: 'POST /repos/{owner}/{repo}/rulesets',
-                parameters: createRulesetParameters(props.requiredStatusChecks, options),
-                type: 'octokit',
-              },
-        ],
-      };
-    },
+      ],
+    }),
   });
 
-function createRulesetParameters(
+const createRulesetParameters = (
   contexts: string[] | undefined,
   options: BaseOptions,
   rulesetId?: string,
-) {
-  return {
+) =>
+  ({
     bypass_actors: [
       {
         // This *seems* to be the Repository Admin role always?
@@ -113,5 +109,4 @@ function createRulesetParameters(
     ],
     ruleset_id: rulesetId === undefined ? rulesetId : Number(rulesetId),
     target: 'branch',
-  } satisfies CreatedOctokitRequest['parameters'];
-}
+  }) satisfies CreatedOctokitRequest['parameters'];

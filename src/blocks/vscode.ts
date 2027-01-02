@@ -39,7 +39,7 @@ export const vscode: BlockWithProps<VscodeProps> = base.createBlock({
     settings: z.record(z.string(), z.unknown()).default({}),
     tasks: z.array(taskSchema).optional(),
   },
-  produce({ props }) {
+  produce: ({ props }) => {
     const { debuggers, extensions, settings, tasks } = props;
 
     return {

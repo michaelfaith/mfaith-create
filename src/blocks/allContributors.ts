@@ -18,7 +18,7 @@ export const allContributors: BlockWithoutProps = base.createBlock({
     description:
       'Tracks contributions with All Contributors and displays them in a table in the README.md.',
   },
-  produce({ options }) {
+  produce: ({ options }) => {
     const contributions = options.contributors?.length;
     const ownerContributions = Array.from(
       new Set(
@@ -142,19 +142,17 @@ export const allContributors: BlockWithoutProps = base.createBlock({
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: ['.github/workflows/contributors.yml'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: ['.github/workflows/contributors.yml'],
+      }),
+    ],
+  }),
 });
 
-function printAllContributorsTable(contributors: Contributor[]) {
-  return [
+const printAllContributorsTable = (contributors: Contributor[]) =>
+  [
     `## Contributors`,
     ``,
     `<!-- spellchecker: disable -->`,
@@ -187,10 +185,9 @@ function printAllContributorsTable(contributors: Contributor[]) {
     `<!-- ALL-CONTRIBUTORS-LIST:END -->`,
     `<!-- spellchecker: enable -->`,
   ].join('\n');
-}
 
-function printContributorCell(contributor: Contributor) {
-  return [
+const printContributorCell = (contributor: Contributor) =>
+  [
     '      <td align="center" valign="top" width="14.28%">',
     `<a href="${contributor.profile}">`,
     `<img src="${contributor.avatar_url}&size=100" width="100px" height="100px" alt="${contributor.name}"/>`,
@@ -224,4 +221,3 @@ function printContributorCell(contributor: Contributor) {
       .join(' '),
     '</td>',
   ].join('');
-}

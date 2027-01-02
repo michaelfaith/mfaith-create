@@ -8,7 +8,7 @@ const options: DumpOptions = {
     represent: () => '~',
   }),
   // https://github.com/nodeca/js-yaml/pull/515
-  transform(documents) {
+  transform: (documents) => {
     visit(documents, (node) => {
       if (node.kind === 'scalar' && node.value.includes('\n\t\t')) {
         node.value = node.value
@@ -20,6 +20,5 @@ const options: DumpOptions = {
   },
 };
 
-export function formatYaml(value: unknown): string {
-  return dump(value, options).replaceAll(/\n(\S)/g, '\n\n$1');
-}
+export const formatYaml = (value: unknown): string =>
+  dump(value, options).replaceAll(/\n(\S)/g, '\n\n$1');

@@ -15,12 +15,12 @@ const semverCoercions = new CachedFactory((version: string) => {
  * @param workflowsVersions The set of action versions that were detected on initial read.
  * @param preferHash Whether to prefer hashes for the version, if available. Composite actions should still have hashes, while workflows should not (actions.lock has them now).
  */
-export function resolveUses(
+export const resolveUses = (
   action: string,
   version: string,
   workflowsVersions?: WorkflowsVersions,
   preferHash = false,
-): string {
+): string => {
   if (!workflowsVersions || !(action in workflowsVersions)) {
     return `${action}@${version}`;
   }
@@ -44,4 +44,4 @@ export function resolveUses(
   return atBiggestVersion.hash && preferHash
     ? `${action}@${atBiggestVersion.hash} # ${biggestVersion}`
     : `${action}@${biggestVersion}`;
-}
+};

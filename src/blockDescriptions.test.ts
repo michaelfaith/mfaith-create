@@ -3,6 +3,9 @@ import * as fs from 'node:fs/promises';
 import type { Block } from 'bingo-stratum';
 import { describe, expect, test } from 'vitest';
 
+const isBlock = (value: unknown): value is Block =>
+  typeof value === 'function' && 'produce' in value;
+
 const blocks = await loadBlocks();
 
 // This test ensures every block has a description, including internal ones that aren't exported.
@@ -35,8 +38,4 @@ async function loadBlocks() {
   );
 
   return loaded.flat();
-}
-
-function isBlock(value: unknown): value is Block {
-  return typeof value === 'function' && 'produce' in value;
 }

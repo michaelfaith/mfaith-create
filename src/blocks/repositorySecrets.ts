@@ -25,13 +25,11 @@ export const repositorySecrets: BlockWithProps<RepositorySecretsProps> = base.cr
   props: {
     secrets: z.array(secretSchema).default([]),
   },
-  produce({ options, props }) {
-    return {
-      suggestions: getInstallationSuggestions(
-        'populate the secret',
-        props.secrets.map((secret) => `${secret.name} (${secret.description})`),
-        `https://github.com/${options.owner}/${options.repository}/settings/secrets/actions`,
-      ),
-    };
-  },
+  produce: ({ options, props }) => ({
+    suggestions: getInstallationSuggestions(
+      'populate the secret',
+      props.secrets.map((secret) => `${secret.name} (${secret.description})`),
+      `https://github.com/${options.owner}/${options.repository}/settings/secrets/actions`,
+    ),
+  }),
 });

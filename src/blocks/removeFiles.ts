@@ -17,17 +17,15 @@ export const removeFiles: BlockWithProps<RemoveFilesProps> = base.createBlock({
   props: {
     files: z.array(z.string()).optional(),
   },
-  transition({ props }) {
-    return {
-      scripts: props.files
-        ? [
-            {
-              commands: [`node ${resolveBin('trash-cli', 'trash')} ${props.files.join(' ')}`],
-              phase: CommandPhase.Migrations,
-              silent: true,
-            },
-          ]
-        : undefined,
-    };
-  },
+  transition: ({ props }) => ({
+    scripts: props.files
+      ? [
+          {
+            commands: [`node ${resolveBin('trash-cli', 'trash')} ${props.files.join(' ')}`],
+            phase: CommandPhase.Migrations,
+            silent: true,
+          },
+        ]
+      : undefined,
+  }),
 });

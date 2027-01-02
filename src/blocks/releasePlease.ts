@@ -34,7 +34,7 @@ export const releasePlease: BlockWithProps<ReleasePleaseProps> = base.createBloc
     builders: z.array(builderSchema).default([]),
     currentVersion: z.string().optional(),
   },
-  intake({ files }) {
+  intake: ({ files }) => {
     const releasePleaseManifest = intakeFileAsJson(files, [
       '.github',
       'release-please',
@@ -49,7 +49,7 @@ export const releasePlease: BlockWithProps<ReleasePleaseProps> = base.createBloc
 
     return undefined;
   },
-  produce({ options, props }) {
+  produce: ({ options, props }) => {
     const { builders, currentVersion } = props;
 
     const version = currentVersion ?? options.version ?? '0.0.0';
@@ -298,13 +298,11 @@ Cheers! 📦🚀`,
       ],
     };
   },
-  transition() {
-    return {
-      extensions: [
-        removeFiles({
-          files: ['.github/workflows/post-release.{yaml,yml}', '.github/workflows/release.yaml'],
-        }),
-      ],
-    };
-  },
+  transition: () => ({
+    extensions: [
+      removeFiles({
+        files: ['.github/workflows/post-release.{yaml,yml}', '.github/workflows/release.yaml'],
+      }),
+    ],
+  }),
 });

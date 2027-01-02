@@ -18,6 +18,7 @@ import markdownLinks from 'eslint-plugin-markdown-links';
 import n from 'eslint-plugin-n';
 import packageJson from 'eslint-plugin-package-json';
 import perfectionist from 'eslint-plugin-perfectionist';
+import preferArrowFunctions from 'eslint-plugin-prefer-arrow-functions';
 import * as regexp from 'eslint-plugin-regexp';
 import yml from 'eslint-plugin-yml';
 import { type ConfigObject, defineConfig, globalIgnores } from 'eslint/config';
@@ -41,6 +42,7 @@ const config: ConfigObject[] = defineConfig(
       jsdoc.configs['flat/logical-typescript-error'],
       jsdoc.configs['flat/stylistic-typescript-error'],
       n.configs['flat/recommended'],
+      preferArrowFunctions.configs.all,
       regexp.configs['flat/recommended'],
       tseslint.configs.strictTypeChecked,
       tseslint.configs.stylisticTypeChecked,
