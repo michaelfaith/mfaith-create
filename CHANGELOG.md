@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.11](https://github.com/michaelfaith/mfaith-create/compare/v0.12.10...v0.12.11) (2027-01-02)
+
+
+### 🚀 Features
+
+* **EslintPreferArrowFunctions:** add block for preferring arrow functions ([#830](https://github.com/michaelfaith/mfaith-create/issues/830)) ([cfa208f](https://github.com/michaelfaith/mfaith-create/commit/cfa208f42a61063dcff6e7e08c24b2a83f53c464))
+* **zizmor:** add block for scanning GitHub Actions workflows ([#825](https://github.com/michaelfaith/mfaith-create/issues/825)) ([9871c61](https://github.com/michaelfaith/mfaith-create/commit/9871c6180cbc45e8831e0826bdf024dbdd416df8))
+
 ## [0.12.10](https://github.com/michaelfaith/mfaith-create/compare/v0.12.9...v0.12.10) (2026-12-30)
 
 
